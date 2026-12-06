@@ -498,7 +498,8 @@
                 }
 
                 const sampleRate = audioContext.sampleRate;
-                const duration = 2.2; // วินาที
+                // เพิ่มระยะเวลาเสียงอ้างอิงเป็น 6.6 วินาที (ยาวขึ้น 3 เท่าจากเดิม 2.2 วินาที)
+                const duration = 6.6;
                 const totalSamples = Math.floor(sampleRate * duration);
                 const buffer = audioContext.createBuffer(1, totalSamples, sampleRate);
                 const data = buffer.getChannelData(0);
@@ -512,9 +513,9 @@
                     delayLine[i] = Math.random() * 2 - 1;
                 }
 
-                // ตัวกรอง Low-pass วนซ้ำ (จำลองการสั่นและค่อยๆ เงียบของสายโลหะ)
+                // ตัวกรอง Low-pass วนซ้ำ (ปรับค่า decay ให้สายกังวานนานขึ้นสมจริงตามระยะเวลา 3 เท่า)
                 let ptr = 0;
-                const decay = 0.996;
+                const decay = Math.pow(0.996, 1 / 3);
                 for (let i = 0; i < totalSamples; i++) {
                     const currentSample = delayLine[ptr];
                     const nextPtr = (ptr + 1) % period;
@@ -531,7 +532,7 @@
                 const source = audioContext.createBufferSource();
                 source.buffer = buffer;
 
-                // เพิ่ม Gain เพื่อปรับระดับเสียงให้พอดี
+                // เพิ่ม Gain เพื่อปรับระดับเสียงให้พอดีและค่อยๆ เฟดลงจนจบ 6.6 วินาที
                 const gainNode = audioContext.createGain();
                 gainNode.gain.setValueAtTime(0.45, audioContext.currentTime);
                 gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
