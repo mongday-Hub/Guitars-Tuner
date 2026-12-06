@@ -1,8 +1,8 @@
 {
   "name": "Pro Guitar Tuner",
   "short_name": "Guitar Tuner",
-  "start_url": "/guitar-tuner/index.html",
-  "scope": "/guitar-tuner/",
+  "start_url": "/Guitars-Tuner/index.html",
+  "scope": "/Guitars-Tuner/",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
