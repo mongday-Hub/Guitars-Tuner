@@ -1713,12 +1713,6 @@
                 renderGuitarStringButtons();
             });
 
-            autoDetectBtnEl.addEventListener("click", function () {
-                lockedStringIndex = null;
-                chimePlayedForLock = false;
-                updateTargetBadgeUI();
-                renderGuitarStringButtons();
-            });
 
             micToggleBtnEl.addEventListener("click", function () {
                 if (isMicRunning) {
@@ -2899,101 +2893,6 @@
                 progressionSelectEl.value = prev;
             }
 
-            function stopProgressionPlayback() {
-                isProgressionPlaying = false;
-                if (progressionIntervalId) {
-                    clearInterval(progressionIntervalId);
-                    progressionIntervalId = null;
-                }
-                playProgressionTextEl.textContent = t("playProgBtn");
-                playProgressionBtnEl.className = "w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 shadow-lg shadow-teal-950/70 flex items-center justify-center gap-2 transition active:scale-[0.98]";
-                const cards = progressionCardsGridEl.querySelectorAll(".prog-chord-card");
-                cards.forEach(function (c) {
-                    c.classList.remove("ring-2", "ring-emerald-400", "bg-emerald-950/70", "scale-[1.03]");
-                });
-            }
-
-            function getChordFretsForProgressionItem(chordRootName, qualKey) {
-                const voicings = buildChordVoicings(chordRootName, qualKey);
-                return voicings.length > 0 ? voicings[0].frets : [-1, 3, 2, 0, 1, 0];
-            }
-
-            function renderProgressionsSubView() {
-                const recipe = PROGRESSION_RECIPES[currentProgressionKey] || PROGRESSION_RECIPES.pop;
-                const info = t("progressionsList")[currentProgressionKey];
-                const rootPc = KEY_TO_PITCH_CLASS[sharedSelectedKey];
-
-                progTitleTextEl.textContent = info.name;
-                progKeyBadgeEl.textContent = "Key " + sharedSelectedKey;
-                progDescTextEl.textContent = info.desc;
-
-                progressionCardsGridEl.innerHTML = "";
-                progressionCardsGridEl.className = recipe.length > 4
-                    ? "flex-1 min-h-0 grid grid-cols-4 gap-1 my-0.5 items-center"
-                    : "flex-1 min-h-0 grid grid-cols-4 gap-1.5 my-1 items-center";
-
-                recipe.forEach(function (stepObj, idx) {
-                    const chordPc = (rootPc + stepObj.semi) % 12;
-                    const chordNoteName = NOTE_SHARPS[chordPc];
-                    const qualDef = CHORD_QUALITIES[stepObj.qual] || CHORD_QUALITIES.major;
-                    const fullChordLabel = chordNoteName + qualDef.suffix;
-                    const fretsToStrum = getChordFretsForProgressionItem(chordNoteName, stepObj.qual);
-
-                    const card = document.createElement("button");
-                    card.type = "button";
-                    card.dataset.step = String(idx);
-                    card.className = "prog-chord-card h-full max-h-24 rounded-xl bg-studio-bg/95 hover:bg-sky-950/60 border border-sky-500/35 px-1.5 py-1 flex flex-col items-center justify-center transition active:scale-95 shadow";
-                    card.innerHTML =
-                        '<span class="font-mono text-[10px] font-bold text-amber-300">' + stepObj.roman + "</span>" +
-                        '<span class="font-mono text-sm sm:text-base font-extrabold text-white leading-tight mt-0.5">' + fullChordLabel + "</span>" +
-                        '<span class="text-[9px] text-cyan-300/80 mt-0.5">♪</span>';
-
-                    card.addEventListener("click", function () {
-                        strumFretArray(fretsToStrum);
-                        card.classList.add("ring-2", "ring-cyan-400", "scale-[1.03]");
-                        setTimeout(function () {
-                            card.classList.remove("ring-2", "ring-cyan-400", "scale-[1.03]");
-                        }, 350);
-                    });
-
-                    progressionCardsGridEl.appendChild(card);
-                });
-            }
-
-            function startProgressionPlayback() {
-                stopProgressionPlayback();
-                const recipe = PROGRESSION_RECIPES[currentProgressionKey] || PROGRESSION_RECIPES.pop;
-                const rootPc = KEY_TO_PITCH_CLASS[sharedSelectedKey];
-                isProgressionPlaying = true;
-                progressionStepIdx = 0;
-
-                playProgressionTextEl.textContent = t("stopProgBtn");
-                playProgressionBtnEl.className = "w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-rose-600 via-red-500 to-pink-600 hover:from-rose-500 hover:to-pink-500 shadow-lg shadow-rose-950/70 flex items-center justify-center gap-2 transition active:scale-[0.98]";
-
-                function triggerCurrentStep() {
-                    if (!isProgressionPlaying) return;
-                    const stepObj = recipe[progressionStepIdx % recipe.length];
-                    const chordPc = (rootPc + stepObj.semi) % 12;
-                    const chordNoteName = NOTE_SHARPS[chordPc];
-                    const fretsToStrum = getChordFretsForProgressionItem(chordNoteName, stepObj.qual);
-
-                    strumFretArray(fretsToStrum);
-
-                    const cards = progressionCardsGridEl.querySelectorAll(".prog-chord-card");
-                    cards.forEach(function (c, i) {
-                        if (i === (progressionStepIdx % recipe.length)) {
-                            c.classList.add("ring-2", "ring-emerald-400", "bg-emerald-950/70", "scale-[1.03]");
-                        } else {
-                            c.classList.remove("ring-2", "ring-emerald-400", "bg-emerald-950/70", "scale-[1.03]");
-                        }
-                    });
-
-                    progressionStepIdx++;
-                }
-
-                triggerCurrentStep();
-                progressionIntervalId = setInterval(triggerCurrentStep, 1450);
-            }
 
             function renderChordLibrary() {
                 chordKeyButtonsEl.innerHTML = "";
