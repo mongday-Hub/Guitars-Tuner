@@ -1,1510 +1,1849 @@
-```html
 <!DOCTYPE html>
-<html lang="th" class="dark">
+<html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#0b1120">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Pro Guitar Studio - ตั้งสายกีตาร์ • เมโทรนอม • สเกล • คอร์ด</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Prompt', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        studio: {
-                            bg: '#0b1120',
-                            panel: '#131d33',
-                            card: '#1a2744',
-                            border: '#2b3e63'
-                        }
-                    }
-                }
-            }
-        };
-    </script>
-    <style>
-        html, body {
-            height: 100dvh;
-            max-height: 100dvh;
-            overflow: hidden;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        body {
-            background:
-                radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.14), transparent 36%),
-                radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.15), transparent 38%),
-                radial-gradient(circle at 50% 92%, rgba(14, 165, 233, 0.14), transparent 42%),
-                #0b1120;
-            color: #f8fafc;
-            font-family: 'Prompt', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .in-tune-glow {
-            box-shadow: 0 0 32px rgba(16, 185, 129, 0.42), inset 0 0 18px rgba(6, 182, 212, 0.22);
-            border-color: #10b981 !important;
-        }
-        input[type=range] {
-            -webkit-appearance: none;
-            appearance: none;
-            background: transparent;
-        }
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            height: 20px;
-            width: 20px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #34d399, #06b6d4);
-            cursor: pointer;
-            margin-top: -7px;
-            box-shadow: 0 0 10px rgba(16, 185, 129, 0.75);
-            border: 2px solid #ffffff;
-        }
-        input[type=range]::-webkit-slider-runnable-track {
-            width: 100%;
-            height: 6px;
-            cursor: pointer;
-            background: #2b3e63;
-            border-radius: 999px;
-        }
-        #bpmSlider::-webkit-slider-thumb {
-            background: linear-gradient(135deg, #fbbf24, #f43f5e);
-            box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        .nav-tab-btn[data-tab="tuner"].active {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(6, 182, 212, 0.24));
-            border-color: #10b981;
-            color: #6ee7b7;
-            box-shadow: 0 0 16px rgba(16, 185, 129, 0.28);
-        }
-        .nav-tab-btn[data-tab="metronome"].active {
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(244, 63, 94, 0.24));
-            border-color: #f59e0b;
-            color: #fcd34d;
-            box-shadow: 0 0 16px rgba(245, 158, 11, 0.28);
-        }
-        .nav-tab-btn[data-tab="scale"].active {
-            background: linear-gradient(135deg, rgba(168, 85, 247, 0.36), rgba(236, 72, 153, 0.24));
-            border-color: #a855f7;
-            color: #e9d5ff;
-            box-shadow: 0 0 16px rgba(168, 85, 247, 0.3);
-        }
-        .nav-tab-btn[data-tab="chord"].active {
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.36), rgba(6, 182, 212, 0.24));
-            border-color: #38bdf8;
-            color: #bae6fd;
-            box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Pro Guitar Studio</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#090d16">
+<link rel="apple-touch-icon" href="icon-512.png">
+<style>
+  :root {
+    --bg-main: #090d16;
+    --bg-card: #111827;
+    --bg-card-2: #182235;
+    --border: rgba(255, 255, 255, 0.09);
+    --text-main: #f8fafc;
+    --text-sub: #94a3b8;
+    --accent: #10b981;
+    --accent-2: #06b6d4;
+    --warn: #f59e0b;
+    --danger: #f43f5e;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-top: env(safe-area-inset-top, 0px);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100dvh;
+    padding-top: var(--safe-top);
+    overflow: hidden;
+    background: radial-gradient(circle at top center, rgba(16, 185, 129, 0.12), transparent 45%), var(--bg-main);
+  }
+
+  .top-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(12px);
+    z-index: 20;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    color: #041019;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--text-sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .lang-switch {
+    display: flex;
+    background: var(--bg-card-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2px;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .lang-btn.active {
+    background: var(--accent);
+    color: #041019;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--bg-card-2);
+    color: var(--text-main);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  .main-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+    padding: 8px 12px;
+  }
+
+  .tab-panel {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  .tab-panel.active {
+    display: flex;
+  }
+
+  .card {
+    background: rgba(17, 24, 39, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 10px 12px;
+  }
+
+  .row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .label-sm {
+    font-size: 12px;
+    color: var(--text-sub);
+    font-weight: 600;
+  }
+
+  select.ctrl-select {
+    background: var(--bg-card-2);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    outline: none;
+  }
+
+  .pill-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-card-2);
+    color: var(--text-main);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .pill-btn.active {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: #10b981;
+    color: #34d399;
+  }
+
+  .tuner-gauge-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 4px 0;
+  }
+
+  .tuner-svg {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    max-height: 175px;
+  }
+
+  .note-readout {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: -6px;
+  }
+
+  .big-note {
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1;
+    color: #ffffff;
+  }
+
+  .freq-badge {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-2);
+    background: rgba(6, 182, 212, 0.14);
+    padding: 3px 8px;
+    border-radius: 8px;
+  }
+
+  .status-line {
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 4px;
+    min-height: 20px;
+    text-align: center;
+  }
+
+  .hold-bar-track {
+    width: 82%;
+    max-width: 260px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin-top: 5px;
+  }
+
+  .hold-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #34d399);
+    transition: width 0.05s linear;
+  }
+
+  .strings-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+
+  .string-box {
+    background: var(--bg-card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .string-box.locked {
+    border-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.16);
+  }
+
+  .string-box.matched {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.18);
+  }
+
+  .string-note-btn {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 800;
+    padding: 2px 0;
+    cursor: pointer;
+  }
+
+  .string-freq {
+    font-size: 10px;
+    color: var(--text-sub);
+  }
+
+  .string-tone-btn {
+    width: 30px;
+    height: 26px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.05);
+    color: #38bdf8;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  .string-tone-btn.playing {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #38bdf8;
+  }
+
+  .primary-action-btn {
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 11px 14px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #041019;
+  }
+
+  .primary-action-btn.stop {
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
+    color: #ffffff;
+  }
+
+  /* Metronome Pendulum */
+  .metro-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .pendulum-svg {
+    width: 100%;
+    max-width: 290px;
+    height: auto;
+    max-height: 175px;
+  }
+
+  .bpm-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .bpm-num {
+    font-size: 32px;
+    font-weight: 900;
+    min-width: 78px;
+    text-align: center;
+    color: #fbbf24;
+  }
+
+  .step-btn {
+    width: 38px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-card-2);
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .beat-dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 6px;
+  }
+
+  .beat-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .beat-dot.active {
+    background: #fbbf24;
+    box-shadow: 0 0 12px #fbbf24;
+    transform: scale(1.15);
+  }
+
+  .beat-dot.accent.active {
+    background: #f43f5e;
+    box-shadow: 0 0 12px #f43f5e;
+  }
+
+  /* Scale Fretboard */
+  .fretboard-card {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .fretboard {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 4px;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 6px 0;
+    padding: 6px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #1e150e, #2b1e14);
+    border: 1px solid rgba(251, 191, 36, 0.25);
+  }
+
+  .fret-string-row {
+    display: grid;
+    grid-template-columns: repeat(13, 1fr);
+    gap: 2px;
+    align-items: center;
+  }
+
+  .fret-cell {
+    height: 100%;
+    min-height: 22px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-sub);
+    font-size: 10px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .fret-cell.in-scale {
+    background: rgba(168, 85, 247, 0.28);
+    border-color: rgba(192, 132, 252, 0.65);
+    color: #ffffff;
+  }
+
+  .fret-cell.root-note {
+    background: linear-gradient(135deg, #f59e0b, #ec4899);
+    border-color: #fde047;
+    color: #090d16;
+    font-weight: 900;
+  }
+
+  /* Chord & CAGED */
+  .sub-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .sub-tab-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-card-2);
+    color: var(--text-sub);
+    border-radius: 10px;
+    padding: 7px 6px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .sub-tab-btn.active {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: #38bdf8;
+    color: #7dd3fc;
+  }
+
+  .chord-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .chord-diagram-box {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+  }
+
+  .chord-svg {
+    height: 100%;
+    max-height: 165px;
+    width: auto;
+  }
+
+  .prog-chips {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .prog-chip {
+    background: var(--bg-card-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 4px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .prog-chip.playing {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.24);
+  }
+
+  .prog-roman {
+    font-size: 11px;
+    color: var(--text-sub);
+    font-weight: 700;
+  }
+
+  .prog-name {
+    font-size: 15px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-top: 2px;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 6px 8px calc(6px + var(--safe-bottom));
+    background: rgba(15, 23, 42, 0.96);
+    border-top: 1px solid var(--border);
+    z-index: 20;
+  }
+
+  .nav-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-sub);
+    border-radius: 12px;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .nav-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .nav-btn.active[data-tab="tuner"] {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+
+  .nav-btn.active[data-tab="metronome"] {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.14);
+    border-color: rgba(251, 191, 36, 0.35);
+  }
+
+  .nav-btn.active[data-tab="scale"] {
+    color: #c084fc;
+    background: rgba(192, 132, 252, 0.14);
+    border-color: rgba(192, 132, 252, 0.35);
+  }
+
+  .nav-btn.active[data-tab="chord"] {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.35);
+  }
+
+  /* Settings Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(6px);
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 380px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+</style>
 </head>
-<body class="h-[100dvh] max-h-[100dvh] overflow-hidden flex flex-col justify-between items-center px-2.5 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+<body>
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">PRO GUITAR STUDIO</div>
+        <div class="brand-sub" id="brandSub">ตั้งสาย • เมโทรนอม • สเกล • คอร์ด</div>
+      </div>
+    </div>
+    <div class="top-controls">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" id="btnLangTh" type="button">TH</button>
+        <button class="lang-btn" id="btnLangEn" type="button">EN</button>
+      </div>
+      <button class="icon-btn" id="btnOpenSettings" type="button" aria-label="Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
 
-    <!-- Compact Top Header -->
-    <header class="w-full max-w-2xl shrink-0 flex items-center justify-between py-1 gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 via-cyan-500 to-purple-600 flex items-center justify-center shadow-md shadow-cyan-950/70 shrink-0">
-                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
-                </svg>
-            </div>
-            <div class="truncate">
-                <h1 class="text-sm sm:text-base font-extrabold tracking-tight bg-gradient-to-r from-emerald-300 via-cyan-200 to-purple-300 bg-clip-text text-transparent leading-none">PRO GUITAR STUDIO</h1>
-                <span id="headerSubtitle" class="text-[10px] sm:text-xs text-slate-300 block truncate mt-0.5">ตั้งสาย • เมโทรนอม • สเกล • คอร์ด</span>
-            </div>
-        </div>
+  <main class="main-stage">
+    <!-- TAB 1: TUNER -->
+    <section class="tab-panel active" id="panel-tuner">
+      <div class="card row-between">
+        <span class="label-sm" id="lblTuningMode">โหมดตั้งสาย</span>
+        <select class="ctrl-select" id="tuningSelect"></select>
+        <button class="pill-btn" id="btnAutoLock" type="button">AUTO</button>
+      </div>
 
-        <div class="flex items-center gap-1.5 shrink-0">
-            <!-- TH / EN Toggle -->
-            <div class="flex items-center bg-studio-panel p-0.5 rounded-xl border border-studio-border shadow-sm" role="group" aria-label="Language Switcher">
-                <button type="button" id="langThBtn" class="px-2 py-1 rounded-lg text-[11px] font-bold transition-all bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow">TH</button>
-                <button type="button" id="langEnBtn" class="px-2 py-1 rounded-lg text-[11px] font-bold transition-all text-slate-400 hover:text-white">EN</button>
-            </div>
+      <div class="card tuner-gauge-wrap">
+        <svg class="tuner-svg" viewBox="0 0 320 175">
+          <defs>
+            <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f59e0b"/>
+              <stop offset="35%" stop-color="#38bdf8"/>
+              <stop offset="50%" stop-color="#10b981"/>
+              <stop offset="65%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#f43f5e"/>
+            </linearGradient>
+          </defs>
+          <path d="M 35 150 A 125 125 0 0 1 285 150" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="14" stroke-linecap="round"/>
+          <path d="M 35 150 A 125 125 0 0 1 285 150" fill="none" stroke="url(#gaugeGrad)" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+          <line x1="160" y1="18" x2="160" y2="38" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+          <text x="32" y="170" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">-50</text>
+          <text x="160" y="14" fill="#34d399" font-size="11" font-weight="800" text-anchor="middle">0</text>
+          <text x="288" y="170" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">+50</text>
+          <g id="tunerNeedle" transform="translate(160, 150) rotate(0)">
+            <line x1="0" y1="0" x2="0" y2="-112" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="8" fill="#10b981"/>
+          </g>
+        </svg>
 
-            <!-- Gear Settings Button -->
-            <button type="button" id="toggleSettingsBtn" class="p-2 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-studio-border text-cyan-300 hover:text-white hover:border-cyan-400/60 transition active:scale-95 shadow-sm" title="Settings">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                </svg>
-            </button>
+        <div class="note-readout">
+          <span class="big-note" id="tunerNote">--</span>
+          <span class="freq-badge" id="tunerFreq">0.0 Hz</span>
+          <span class="freq-badge" id="tunerCents">0 ¢</span>
         </div>
-    </header>
+        <div class="status-line" id="tunerStatus">พร้อมใช้งาน</div>
+        <div class="hold-bar-track">
+          <div class="hold-bar-fill" id="tunerHoldBar"></div>
+        </div>
+      </div>
 
-    <!-- Floating Settings Modal Overlay -->
-    <section id="settingsPanel" class="hidden fixed inset-x-3 top-14 z-50 max-w-2xl mx-auto p-3.5 rounded-2xl bg-studio-panel/95 backdrop-blur-md border border-cyan-500/50 shadow-2xl">
-        <div class="flex items-center justify-between mb-2.5">
-            <h2 id="settingsTitle" class="text-xs sm:text-sm font-bold text-cyan-300">ตั้งค่าระบบเสียงและความถี่มาตรฐาน</h2>
-            <button type="button" id="closeSettingsBtn" class="text-xs font-semibold text-slate-300 hover:text-white px-2.5 py-1 rounded-lg bg-studio-card border border-studio-border">ปิด</button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div class="bg-studio-card/90 p-2.5 rounded-xl border border-studio-border">
-                <div class="flex justify-between items-center mb-1.5">
-                    <label id="a4Label" for="a4Slider" class="text-xs text-slate-200 font-medium">ความถี่มาตรฐาน A4</label>
-                    <div class="flex items-center gap-2">
-                        <span id="a4ValueDisplay" class="font-mono text-xs font-bold text-emerald-400">440 Hz</span>
-                        <button type="button" id="resetA4Btn" class="text-[11px] text-cyan-400 hover:text-cyan-300 underline">รีเซ็ต</button>
-                    </div>
-                </div>
-                <input type="range" id="a4Slider" min="432" max="445" step="1" value="440" class="w-full">
-            </div>
+      <div class="card">
+        <div class="strings-grid" id="stringsGrid"></div>
+      </div>
 
-            <div class="bg-studio-card/90 p-2.5 rounded-xl border border-studio-border">
-                <div class="flex justify-between items-center mb-1.5">
-                    <label id="gateLabel" for="gateSlider" class="text-xs text-slate-200 font-medium">ตัดเสียงรบกวน (Noise Gate)</label>
-                    <span id="gateValueDisplay" class="font-mono text-xs font-bold text-amber-400">ปานกลาง</span>
-                </div>
-                <input type="range" id="gateSlider" min="1" max="5" step="1" value="2" class="w-full">
-            </div>
-        </div>
-        <div class="mt-2.5 flex items-center justify-between bg-studio-card/90 px-3 py-2 rounded-xl border border-studio-border">
-            <span id="chimeLabel" class="text-xs text-slate-200 font-medium">เสียงกระดิ่งแจ้งเตือนเมื่อสายตรงเป๊ะ</span>
-            <label class="inline-flex items-center cursor-pointer">
-                <input type="checkbox" id="chimeToggle" class="sr-only peer" checked>
-                <div class="w-10 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-gradient-to-r peer-checked:from-emerald-500 peer-checked:to-cyan-500"></div>
-            </label>
-        </div>
+      <button class="primary-action-btn" id="btnMicToggle" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="23"></line>
+          <line x1="8" y1="23" x2="16" y2="23"></line>
+        </svg>
+        <span id="btnMicText">เปิดไมโครโฟนตั้งสาย</span>
+      </button>
     </section>
 
-    <!-- Floating Error Toast -->
-    <div id="errorBox" class="hidden fixed inset-x-3 top-14 z-50 max-w-2xl mx-auto p-3 rounded-2xl bg-rose-950/95 backdrop-blur border border-rose-500/80 text-rose-100 text-xs flex items-start justify-between gap-2 shadow-2xl">
-        <div class="flex items-start gap-2">
-            <svg class="w-5 h-5 text-rose-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-            <div id="errorText" class="leading-snug"></div>
+    <!-- TAB 2: METRONOME -->
+    <section class="tab-panel" id="panel-metronome">
+      <div class="card row-between">
+        <span class="label-sm" id="lblTimeSig">ห้องจังหวะ</span>
+        <select class="ctrl-select" id="metroTimeSig">
+          <option value="4/4">4/4</option>
+          <option value="3/4">3/4</option>
+          <option value="2/4">2/4</option>
+          <option value="6/8">6/8</option>
+        </select>
+        <select class="ctrl-select" id="metroSubdiv">
+          <option value="1">1/4</option>
+          <option value="2">1/8</option>
+          <option value="3">Triplet</option>
+        </select>
+      </div>
+
+      <div class="card metro-stage">
+        <svg class="pendulum-svg" viewBox="0 0 260 175">
+          <path d="M 55 145 A 95 95 0 0 1 205 145" fill="none" stroke="rgba(251, 191, 36, 0.25)" stroke-width="3" stroke-dasharray="4 4"/>
+          <path d="M 65 162 L 130 22 L 195 162 Z" fill="rgba(255, 255, 255, 0.03)" stroke="rgba(255, 255, 255, 0.14)" stroke-width="2"/>
+          <g id="pendulumArm" transform="translate(130, 32) rotate(0)">
+            <line x1="0" y1="0" x2="0" y2="122" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <rect id="pendulumWeight" x="-11" y="72" width="22" height="16" rx="4" fill="#f97316"/>
+          </g>
+          <circle cx="130" cy="32" r="7" fill="#ffffff"/>
+        </svg>
+
+        <div class="bpm-row">
+          <button class="step-btn" id="btnBpmMinus5" type="button">-5</button>
+          <button class="step-btn" id="btnBpmMinus1" type="button">-1</button>
+          <div class="bpm-num" id="bpmDisplay">120</div>
+          <button class="step-btn" id="btnBpmPlus1" type="button">+1</button>
+          <button class="step-btn" id="btnBpmPlus5" type="button">+5</button>
         </div>
-        <button type="button" id="dismissErrorBtn" class="text-xs font-semibold text-rose-200 hover:text-white px-2 py-1 rounded-lg bg-rose-900/70 shrink-0">ปิด</button>
+
+        <div class="beat-dots" id="metroBeatDots"></div>
+      </div>
+
+      <div class="card row-between" style="gap: 8px;">
+        <button class="pill-btn" id="btnTapTempo" type="button" style="flex: 1; padding: 11px;">TAP TEMPO</button>
+        <button class="primary-action-btn" id="btnMetroToggle" type="button" style="flex: 1.6;">
+          <span id="btnMetroText">เริ่มเมโทรนอม</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 3: SCALE -->
+    <section class="tab-panel" id="panel-scale">
+      <div class="card row-between">
+        <select class="ctrl-select" id="scaleKeySelect"></select>
+        <select class="ctrl-select" id="scaleTypeSelect" style="flex: 1;"></select>
+        <button class="pill-btn" id="btnPlayScale" type="button">PLAY</button>
+      </div>
+
+      <div class="card fretboard-card">
+        <div class="row-between">
+          <span class="label-sm" id="scaleNotesLabel">โน้ตในสเกล</span>
+          <span class="freq-badge" id="scaleNotesDisplay">--</span>
+        </div>
+        <div class="fretboard" id="scaleFretboard"></div>
+        <div class="row-between">
+          <span class="label-sm" id="scaleHint">แตะช่องบนคอฟริตเพื่อฟังเสียง</span>
+          <span class="label-sm" style="color:#fbbf24;">● Root</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CHORD -->
+    <section class="tab-panel" id="panel-chord">
+      <div class="card">
+        <div class="sub-tabs">
+          <button class="sub-tab-btn active" data-subtab="shapes" id="subtabShapes" type="button">คอร์ด</button>
+          <button class="sub-tab-btn" data-subtab="caged" id="subtabCaged" type="button">CAGED</button>
+          <button class="sub-tab-btn" data-subtab="prog" id="subtabProg" type="button">ทางคอร์ด</button>
+        </div>
+      </div>
+
+      <div class="card chord-body" id="chordSubView"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tuner" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+      </svg>
+      <span id="navTuner">ตั้งสาย</span>
+    </button>
+    <button class="nav-btn" data-tab="metronome" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="13" r="8"></circle>
+        <polyline points="12 9 12 13 15 15"></polyline>
+        <line x1="9" y1="2" x2="15" y2="2"></line>
+      </svg>
+      <span id="navMetro">เมโทรนอม</span>
+    </button>
+    <button class="nav-btn" data-tab="scale" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="6" x2="20" y2="6"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="18" x2="20" y2="18"></line>
+        <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+        <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+        <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+      </svg>
+      <span id="navScale">สเกล</span>
+    </button>
+    <button class="nav-btn" data-tab="chord" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <span id="navChord">คอร์ด</span>
+    </button>
+  </nav>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal-card">
+    <div class="row-between">
+      <strong id="settingsTitle">ตั้งค่า</strong>
+      <button class="icon-btn" id="btnCloseSettings" type="button">✕</button>
     </div>
-
-    <!-- Middle Main Workspace (flex: 1, min-height: 0, overflow: hidden) -->
-    <div class="w-full max-w-2xl flex-1 min-h-0 flex flex-col justify-between overflow-hidden my-1.5">
-
-        <!-- ========================================================================
-             TAB 1: GUITAR TUNER
-             ======================================================================== -->
-        <main id="tab-tuner" class="tab-panel w-full h-full min-h-0 flex flex-col justify-between gap-1.5 overflow-hidden">
-            <!-- Tuning Preset Selector -->
-            <div class="w-full max-w-lg mx-auto shrink-0 flex items-center justify-between gap-2 bg-studio-panel px-2.5 py-1.5 rounded-xl border border-emerald-500/35 shadow">
-                <label id="tuningModeLabel" for="tuningSelect" class="text-[11px] sm:text-xs font-semibold text-emerald-300 whitespace-nowrap">โหมดตั้งสาย:</label>
-                <select id="tuningSelect" class="flex-1 min-w-0 bg-studio-card text-white text-xs sm:text-sm font-semibold rounded-lg px-2.5 py-1.5 border border-studio-border focus:outline-none focus:border-emerald-400 truncate"></select>
-            </div>
-
-            <!-- Gauge & Pitch Readout Card -->
-            <div id="tunerDisplayCard" class="w-full max-w-lg mx-auto flex-1 min-h-0 flex flex-col items-center justify-between bg-gradient-to-b from-studio-panel to-[#0e1729] rounded-2xl border-2 border-emerald-500/35 px-3 py-2 sm:p-3.5 shadow-xl transition-all duration-300 overflow-hidden">
-                <div class="w-full shrink-0 flex justify-between items-center text-[11px] text-slate-300">
-                    <div class="flex items-center gap-1.5 min-w-0">
-                        <span id="micStatusDot" class="w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0"></span>
-                        <span id="micStatusText" class="font-medium truncate">ไมโครโฟนปิดอยู่</span>
-                    </div>
-                    <div id="targetModeBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-950/70 text-emerald-300 font-semibold text-[10px] border border-emerald-500/40 shrink-0">
-                        ตรวจจับอัตโนมัติ
-                    </div>
-                </div>
-
-                <!-- Responsive SVG Semicircular Gauge (-50 to +50 Cents) -->
-                <div class="w-full flex-1 min-h-[78px] max-h-[155px] flex items-center justify-center my-0.5">
-                    <svg id="tunerGaugeSvg" viewBox="0 0 320 165" class="w-full h-full max-w-[320px] overflow-visible">
-                        <defs>
-                            <linearGradient id="gaugeArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#f59e0b" />
-                                <stop offset="38%" stop-color="#38bdf8" />
-                                <stop offset="50%" stop-color="#10b981" />
-                                <stop offset="62%" stop-color="#38bdf8" />
-                                <stop offset="100%" stop-color="#f43f5e" />
-                            </linearGradient>
-                            <filter id="needleGlow" x="-30%" y="-30%" width="160%" height="160%">
-                                <feGaussianBlur stdDeviation="2.5" result="blur" />
-                                <feMerge>
-                                    <feMergeNode in="blur" />
-                                    <feMergeNode in="SourceGraphic" />
-                                </feMerge>
-                            </filter>
-                        </defs>
-                        <!-- Background Track Arc -->
-                        <path d="M 35 145 A 125 125 0 0 1 285 145" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round" />
-                        <!-- Colored Gradient Arc -->
-                        <path d="M 35 145 A 125 125 0 0 1 285 145" fill="none" stroke="url(#gaugeArcGrad)" stroke-width="7" stroke-linecap="round" opacity="0.9" />
-                        <!-- Center In-Tune Target Zone -->
-                        <path d="M 151 20.5 A 125 125 0 0 1 169 20.5" fill="none" stroke="#10b981" stroke-width="15" stroke-linecap="round" opacity="0.55" />
-                        <!-- Tick Marks Group (Populated via JS) -->
-                        <g id="gaugeTicksGroup"></g>
-                        <!-- Scale Labels -->
-                        <text x="26" y="160" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">-50</text>
-                        <text x="160" y="11" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" text-anchor="middle">0</text>
-                        <text x="294" y="160" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">+50</text>
-                        <!-- Rotating Needle Group -->
-                        <g id="gaugeNeedleGroup" transform="rotate(0 160 145)" filter="url(#needleGlow)">
-                            <line id="gaugeNeedleLine" x1="160" y1="145" x2="160" y2="27" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
-                            <circle id="gaugeNeedleTip" cx="160" cy="27" r="4.5" fill="#94a3b8" />
-                        </g>
-                        <!-- Pivot Cap -->
-                        <circle cx="160" cy="145" r="11" fill="#0f172a" stroke="#38bdf8" stroke-width="3" />
-                        <circle id="gaugePivotDot" cx="160" cy="145" r="4.5" fill="#94a3b8" />
-                    </svg>
-                </div>
-
-                <!-- Note Readout & Guidance Pill -->
-                <div class="shrink-0 flex flex-col items-center -mt-1 z-10 w-full">
-                    <div id="tuningAdvice" class="h-6 flex items-center justify-center px-3 py-0.5 rounded-full text-[11px] font-bold tracking-wide mb-0.5 transition-all duration-200 text-cyan-200 bg-cyan-950/60 border border-cyan-500/30 truncate max-w-full">
-                        เปิดไมโครโฟนเพื่อเริ่มตั้งสาย
-                    </div>
-
-                    <!-- 0.5s In-Tune Hold Confirmation Progress Bar -->
-                    <div class="w-36 sm:w-44 h-1.5 bg-slate-800/90 rounded-full overflow-hidden mb-1 border border-slate-700/60" title="0.5s Hold-to-Confirm">
-                        <div id="inTuneHoldBar" class="h-full w-0 bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300 transition-all duration-75 rounded-full"></div>
-                    </div>
-
-                    <div class="flex items-baseline justify-center gap-1 leading-none">
-                        <span id="noteName" class="font-mono text-5xl sm:text-6xl font-extrabold tracking-tighter text-slate-100 transition-colors duration-150">--</span>
-                        <span id="noteOctave" class="font-mono text-xl sm:text-2xl font-bold text-cyan-400"></span>
-                    </div>
-
-                    <div class="flex items-center gap-3 mt-1 px-3 py-1 rounded-xl bg-studio-bg/95 border border-studio-border font-mono text-[11px] sm:text-xs shadow-inner">
-                        <div class="flex items-center gap-1">
-                            <span id="freqLabel" class="text-slate-400">ความถี่:</span>
-                            <span id="freqDisplay" class="text-cyan-300 font-bold w-16 text-right">0.0 Hz</span>
-                        </div>
-                        <div class="w-px h-3.5 bg-slate-700"></div>
-                        <div class="flex items-center gap-1">
-                            <span id="centsLabel" class="text-slate-400">คลาดเคลื่อน:</span>
-                            <span id="centsDisplay" class="text-amber-300 font-bold w-12 text-right">0 ¢</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Input Signal Level Bar -->
-                <div class="w-full shrink-0 mt-1.5 flex items-center gap-2">
-                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
-                    </svg>
-                    <div class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                        <div id="volumeBar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-400 w-0 transition-all duration-75 rounded-full"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 6 Color-Coded Guitar String Buttons with Speaker Icons -->
-            <div id="stringsContainer" class="w-full max-w-lg mx-auto shrink-0 bg-studio-panel rounded-2xl border border-studio-border px-2.5 py-2 shadow">
-                <div class="flex items-center justify-between mb-1 px-0.5">
-                    <span id="stringsSectionLabel" class="text-[11px] font-semibold text-slate-200 truncate">สายกีตาร์ (แตะล็อกสาย / กดลำโพงฟังเสียง 6.6s)</span>
-                    <button type="button" id="autoDetectBtn" class="hidden text-[11px] text-cyan-400 hover:text-cyan-300 font-bold underline shrink-0 ml-2">
-                        กลับสู่อัตโนมัติ
-                    </button>
-                </div>
-                <div id="stringButtonsGrid" class="grid grid-cols-6 gap-1 sm:gap-1.5"></div>
-            </div>
-
-            <!-- Large Microphone Start/Stop Button -->
-            <div class="w-full max-w-lg mx-auto shrink-0">
-                <button type="button" id="micToggleBtn" class="w-full py-2.5 sm:py-3 px-4 rounded-xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 shadow-lg shadow-emerald-950/70 flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
-                    <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
-                    </svg>
-                    <span id="micBtnText">เปิดไมโครโฟนเพื่อเริ่มตั้งสาย</span>
-                </button>
-            </div>
-        </main>
-
-        <!-- ========================================================================
-             TAB 2: ANALOG PENDULUM METRONOME
-             ======================================================================== -->
-        <section id="tab-metronome" class="tab-panel hidden w-full h-full min-h-0 flex flex-col justify-between gap-2 overflow-hidden">
-            <div class="w-full max-w-lg mx-auto h-full min-h-0 bg-gradient-to-b from-studio-panel to-[#181526] rounded-2xl border-2 border-amber-500/35 p-3 sm:p-4 shadow-xl flex flex-col justify-between gap-2 overflow-hidden">
-                <!-- Tempo Display -->
-                <div class="shrink-0 flex flex-col items-center text-center">
-                    <div class="flex items-center gap-2">
-                        <span id="metroTempoHeading" class="text-[11px] font-bold uppercase tracking-wider text-amber-300">ความเร็ว (TEMPO)</span>
-                        <button type="button" id="resetBpmBtn" class="text-[10px] font-semibold text-slate-400 hover:text-amber-300 underline">120</button>
-                    </div>
-                    <div class="flex items-baseline gap-1.5 leading-none my-0.5">
-                        <span id="bpmDisplay" class="font-mono text-5xl sm:text-6xl font-extrabold bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 bg-clip-text text-transparent">120</span>
-                        <span class="font-mono text-sm font-bold text-amber-200/80">BPM</span>
-                    </div>
-                    <span id="bpmMarking" class="text-xs font-medium text-orange-300">Allegro</span>
-                </div>
-
-                <!-- Analog Pendulum Metronome Dial -->
-                <div id="pendulumDialWrapper" class="w-full flex-1 min-h-[115px] max-h-[185px] flex items-center justify-center relative my-0.5">
-                    <svg id="pendulumDialSvg" viewBox="0 0 320 185" class="w-full h-full max-w-[320px] overflow-visible">
-                        <defs>
-                            <linearGradient id="pendulumArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#f43f5e" />
-                                <stop offset="50%" stop-color="#fbbf24" />
-                                <stop offset="100%" stop-color="#f43f5e" />
-                            </linearGradient>
-                            <linearGradient id="pendulumBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#1e293b" />
-                                <stop offset="100%" stop-color="#0f172a" />
-                            </linearGradient>
-                            <filter id="pendulumGlow" x="-30%" y="-30%" width="160%" height="160%">
-                                <feGaussianBlur stdDeviation="2.5" result="blur" />
-                                <feMerge>
-                                    <feMergeNode in="blur" />
-                                    <feMergeNode in="SourceGraphic" />
-                                </feMerge>
-                            </filter>
-                        </defs>
-
-                        <!-- Metronome Trapezoid Housing Silhouette -->
-                        <path d="M 118 22 L 202 22 L 236 168 L 84 168 Z" fill="url(#pendulumBodyGrad)" stroke="#334155" stroke-width="2" />
-
-                        <!-- Curved Swing Scale Arc -->
-                        <path d="M 65 72 A 135 135 0 0 1 255 72" fill="none" stroke="#1e293b" stroke-width="10" stroke-linecap="round" />
-                        <path d="M 65 72 A 135 135 0 0 1 255 72" fill="none" stroke="url(#pendulumArcGrad)" stroke-width="4.5" stroke-linecap="round" opacity="0.9" />
-
-                        <!-- Tick Marks Group (Populated via JS) -->
-                        <g id="pendulumTicksGroup"></g>
-
-                        <!-- Beat Counter Badge & LED Dots inside Dial -->
-                        <g id="metroBeatBadgeGroup">
-                            <circle id="metroBeatBadgeCircle" cx="160" cy="66" r="18" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" />
-                            <text id="metroBeatBadgeText" x="160" y="72" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="16" font-weight="800" text-anchor="middle">1</text>
-                            <text id="metroBeatTotalText" x="160" y="96" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">/ 4</text>
-                        </g>
-                        <g id="metroLedDotsGroup"></g>
-
-                        <!-- Swinging Pendulum Arm & Sliding Tempo Weight (Pivot at 160, 162) -->
-                        <g id="pendulumArmGroup" transform="rotate(0 160 162)" filter="url(#pendulumGlow)">
-                            <line id="pendulumRodLine" x1="160" y1="162" x2="160" y2="24" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" />
-                            <!-- Sliding Weight Block (Moves along rod based on BPM) -->
-                            <g id="pendulumWeightGroup" transform="translate(0, 25)">
-                                <polygon points="149,54 171,54 168,72 152,72" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5" />
-                                <line x1="152" y1="63" x2="168" y2="63" stroke="#0f172a" stroke-width="1.5" />
-                            </g>
-                            <circle cx="160" cy="24" r="4" fill="#fde68a" />
-                        </g>
-
-                        <!-- Bottom Pivot Base -->
-                        <rect x="78" y="158" width="164" height="16" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8" />
-                        <circle id="pendulumPivotCap" cx="160" cy="162" r="9" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5" />
-                    </svg>
-                </div>
-
-                <!-- BPM Slider & Fine-Tune Buttons (-5, -1, +1, +5) -->
-                <div class="shrink-0 flex flex-col gap-1 bg-studio-card/85 px-2.5 py-2 rounded-xl border border-amber-500/25">
-                    <div class="flex items-center justify-between gap-1.5">
-                        <button type="button" id="bpmMinus5Btn" class="px-2 h-10 rounded-xl bg-slate-900 hover:bg-amber-900/40 border border-amber-500/35 text-amber-300 font-mono text-xs font-extrabold active:scale-95 transition shrink-0" aria-label="Decrease 5 BPM">-5</button>
-                        <button type="button" id="bpmMinusBtn" class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 hover:from-amber-900/40 hover:to-slate-800 border border-amber-500/45 text-amber-300 flex items-center justify-center active:scale-95 transition shrink-0" aria-label="Decrease BPM">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M20 12H4"></path>
-                            </svg>
-                        </button>
-                        <input type="range" id="bpmSlider" min="30" max="260" step="1" value="120" class="flex-1 min-w-0">
-                        <button type="button" id="bpmPlusBtn" class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 hover:from-amber-900/40 hover:to-slate-800 border border-amber-500/45 text-amber-300 flex items-center justify-center active:scale-95 transition shrink-0" aria-label="Increase BPM">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M12 4v16m8-8H4"></path>
-                            </svg>
-                        </button>
-                        <button type="button" id="bpmPlus5Btn" class="px-2 h-10 rounded-xl bg-slate-900 hover:bg-amber-900/40 border border-amber-500/35 text-amber-300 font-mono text-xs font-extrabold active:scale-95 transition shrink-0" aria-label="Increase 5 BPM">+5</button>
-                    </div>
-                </div>
-
-                <!-- Time Signature & Subdivision Selectors -->
-                <div class="shrink-0 grid grid-cols-2 gap-2">
-                    <div class="bg-studio-card/85 p-2.5 rounded-xl border border-studio-border flex flex-col gap-1">
-                        <label id="timeSigLabel" for="timeSigSelect" class="text-[11px] font-semibold text-amber-200 truncate">ห้องจังหวะ</label>
-                        <select id="timeSigSelect" class="bg-studio-bg text-white text-xs sm:text-sm font-semibold rounded-lg px-2 py-1.5 border border-studio-border focus:outline-none focus:border-amber-400 w-full"></select>
-                    </div>
-
-                    <div class="bg-studio-card/85 p-2.5 rounded-xl border border-studio-border flex flex-col gap-1">
-                        <label id="subdivisionLabel" for="subdivisionSelect" class="text-[11px] font-semibold text-amber-200 truncate">ซอยจังหวะย่อย</label>
-                        <select id="subdivisionSelect" class="bg-studio-bg text-white text-xs sm:text-sm font-semibold rounded-lg px-2 py-1.5 border border-studio-border focus:outline-none focus:border-amber-400 w-full"></select>
-                    </div>
-                </div>
-
-                <!-- Tap Tempo & Start/Stop Buttons -->
-                <div class="shrink-0 grid grid-cols-3 gap-2">
-                    <button type="button" id="tapTempoBtn" class="py-3 px-2 rounded-xl font-bold text-xs sm:text-sm text-amber-200 bg-gradient-to-r from-amber-900/50 to-orange-900/50 hover:from-amber-800/60 hover:to-orange-800/60 border border-amber-400/50 flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
-                        <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"></path>
-                        </svg>
-                        <span id="tapTempoText" class="truncate">เคาะจังหวะ</span>
-                    </button>
-                    <button type="button" id="metronomeToggleBtn" class="col-span-2 py-3 px-4 rounded-xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 shadow-lg shadow-orange-950/70 flex items-center justify-center gap-2 active:scale-[0.99] transition">
-                        <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span id="metronomeBtnText" class="truncate">เริ่มเล่น Metronome</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================================
-             TAB 3: SCALE EXPLORER
-             ======================================================================== -->
-        <section id="tab-scale" class="tab-panel hidden w-full h-full min-h-0 flex flex-col justify-between gap-1.5 overflow-hidden">
-            <div class="w-full h-full min-h-0 bg-gradient-to-b from-studio-panel to-[#19122b] rounded-2xl border-2 border-purple-500/35 p-2.5 sm:p-3.5 shadow-xl flex flex-col justify-between gap-1.5 overflow-hidden">
-                <!-- Key Pills & Scale Type Selector -->
-                <div class="shrink-0 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label id="scaleKeyLabel" class="text-[11px] font-bold text-purple-300">เลือกคีย์ (Root Key)</label>
-                            <div class="flex items-center gap-1 sm:hidden">
-                                <button type="button" id="scaleLabelNoteBtnMobile" class="px-2 py-0.5 rounded text-[10px] font-bold bg-gradient-to-r from-purple-600 to-pink-600 text-white">ชื่อโน้ต</button>
-                                <button type="button" id="scaleLabelIntervalBtnMobile" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300">ขั้นคู่</button>
-                            </div>
-                        </div>
-                        <div id="scaleKeyButtons" class="grid grid-cols-6 gap-1"></div>
-                    </div>
-                    <div class="flex flex-col justify-between gap-1">
-                        <div>
-                            <label id="scaleTypeLabel" for="scaleTypeSelect" class="block text-[11px] font-bold text-purple-300 mb-1">ชนิดสเกล (Scale Type)</label>
-                            <select id="scaleTypeSelect" class="w-full bg-studio-card text-white text-xs sm:text-sm font-semibold rounded-xl px-2.5 py-1.5 border border-studio-border focus:outline-none focus:border-purple-400">
-                                <option value="major">Major (Ionian)</option>
-                                <option value="minor">Natural Minor (Aeolian)</option>
-                                <option value="pentatonicMajor">Pentatonic Major</option>
-                                <option value="pentatonicMinor" selected>Pentatonic Minor</option>
-                                <option value="blues">Blues Scale</option>
-                                <option value="dorian">Dorian Mode</option>
-                                <option value="mixolydian">Mixolydian Mode</option>
-                            </select>
-                        </div>
-                        <div class="hidden sm:flex items-center justify-between bg-studio-card/80 px-2.5 py-1 rounded-lg border border-studio-border">
-                            <span id="fretDisplayLabel" class="text-[11px] text-slate-300">แสดงบนคอฟริต:</span>
-                            <div class="flex gap-1">
-                                <button type="button" id="scaleLabelNoteBtn" class="px-2 py-0.5 rounded text-[11px] font-bold bg-gradient-to-r from-purple-600 to-pink-600 text-white">ชื่อโน้ต</button>
-                                <button type="button" id="scaleLabelIntervalBtn" class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 text-slate-300">ขั้นคู่</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Scale Notes Summary Bar -->
-                <div class="shrink-0 bg-studio-card/90 rounded-xl border border-purple-500/30 px-3 py-1.5 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                        <div class="text-[11px] text-slate-300 truncate"><span id="scaleNotesHeading">โน้ตในสเกล</span> <span id="scaleTitleLabel" class="text-pink-400 font-bold"></span></div>
-                        <div id="scaleNotesDisplay" class="font-mono text-xs sm:text-sm font-extrabold text-white truncate"></div>
-                    </div>
-                    <div id="scaleIntervalsDisplay" class="font-mono text-[10px] sm:text-xs text-purple-300 shrink-0 text-right"></div>
-                </div>
-
-                <!-- Interactive Horizontal 6-String Fretboard (Frets 0-12) -->
-                <div class="flex-1 min-h-0 bg-studio-bg/95 rounded-xl border border-studio-border p-2 flex flex-col justify-between overflow-x-auto overflow-y-hidden no-scrollbar">
-                    <div class="shrink-0 flex items-center justify-between text-[10px] text-slate-300 mb-1 px-0.5">
-                        <span id="fretHintText" class="truncate">คอฟริตกีตาร์ (Frets 0–12) • แตะจุดโน้ตเพื่อฟังเสียง</span>
-                        <div class="flex items-center gap-2 shrink-0 ml-2">
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 inline-block"></span> <span id="legendRootText">โน้ตหลัก</span></span>
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-purple-500 to-cyan-400 inline-block"></span> <span id="legendScaleText">โน้ตในสเกล</span></span>
-                        </div>
-                    </div>
-                    <div id="scaleFretboardContainer" class="flex-1 min-h-0 min-w-[600px] flex flex-col justify-center"></div>
-                </div>
-
-                <!-- Play Scale Buttons -->
-                <div class="shrink-0 grid grid-cols-3 gap-2">
-                    <button type="button" id="playScaleAscBtn" class="col-span-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-md transition active:scale-95">
-                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
-                        </svg>
-                        <span id="playScaleText">เล่นสเกล</span>
-                    </button>
-                    <button type="button" id="playScaleUpDownBtn" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-purple-400/40 text-purple-200 text-xs sm:text-sm font-bold transition active:scale-95">
-                        <span id="playScaleUpDownText">ขึ้น-ลง</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================================
-             TAB 4: CHORD LIBRARY, CAGED SYSTEM & CHORD PROGRESSIONS
-             ======================================================================== -->
-        <section id="tab-chord" class="tab-panel hidden w-full h-full min-h-0 flex flex-col justify-between gap-1.5 overflow-hidden">
-            <div class="w-full max-w-lg mx-auto h-full min-h-0 bg-gradient-to-b from-studio-panel to-[#0e1a2e] rounded-2xl border-2 border-sky-500/35 p-2.5 sm:p-3.5 shadow-xl flex flex-col justify-between gap-1.5 overflow-hidden">
-                <!-- Root Key & Chord Sub-Mode Switcher -->
-                <div class="shrink-0 flex flex-col gap-1.5">
-                    <div class="flex items-center justify-between gap-1.5">
-                        <label id="chordKeyLabel" class="text-[11px] font-bold text-sky-300 shrink-0">เลือกคีย์ (Root Key)</label>
-                        <!-- 3 Sub-Views: Voicings / CAGED / Progressions -->
-                        <div class="flex items-center bg-studio-bg p-0.5 rounded-xl border border-sky-500/35 shrink-0" role="group">
-                            <button type="button" data-chordmode="voicings" class="chord-submode-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition bg-gradient-to-r from-sky-500 to-cyan-500 text-slate-950 shadow">จับคอร์ด</button>
-                            <button type="button" data-chordmode="caged" class="chord-submode-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition text-slate-300 hover:text-white">ระบบ CAGED</button>
-                            <button type="button" data-chordmode="progressions" class="chord-submode-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition text-slate-300 hover:text-white">ทางคอร์ด</button>
-                        </div>
-                    </div>
-                    <!-- 12 Root Key Buttons -->
-                    <div id="chordKeyButtons" class="grid grid-cols-6 sm:grid-cols-12 gap-1"></div>
-                </div>
-
-                <!-- SUB-VIEW A: STANDARD CHORD VOICINGS -->
-                <div id="chordSubView-voicings" class="chord-subview flex-1 min-h-0 flex flex-col justify-between gap-1.5 overflow-hidden">
-                    <div class="shrink-0 grid grid-cols-12 gap-1.5 items-center">
-                        <div class="col-span-5">
-                            <select id="chordQualitySelect" aria-label="Chord Type" class="w-full bg-studio-card text-white text-xs font-semibold rounded-xl px-2 py-1.5 border border-studio-border focus:outline-none focus:border-sky-400">
-                                <option value="major">Major</option>
-                                <option value="minor">Minor</option>
-                                <option value="7">7 (Dom 7)</option>
-                                <option value="maj7">Maj7</option>
-                                <option value="m7">m7</option>
-                                <option value="sus2">Sus2</option>
-                                <option value="sus4">Sus4</option>
-                                <option value="dim">Dim</option>
-                                <option value="aug">Aug</option>
-                            </select>
-                        </div>
-                        <div class="col-span-7 flex items-center gap-1 overflow-x-auto no-scrollbar">
-                            <div id="chordVoicingButtons" class="flex items-center gap-1 shrink-0"></div>
-                        </div>
-                    </div>
-
-                    <!-- Crisp SVG Chord Diagram & Info Card -->
-                    <div class="flex-1 min-h-0 grid grid-cols-12 gap-2 items-center bg-studio-card/85 rounded-xl border border-sky-500/25 px-2.5 py-1.5 overflow-hidden">
-                        <div class="col-span-7 h-full min-h-0 flex flex-col items-center justify-center">
-                            <div id="chordDiagramContainer" class="w-full h-full max-w-[205px] max-h-[225px] flex items-center justify-center"></div>
-                        </div>
-                        <div class="col-span-5 h-full flex flex-col justify-center gap-1.5 min-w-0">
-                            <div>
-                                <div id="selectedChordHeading" class="text-[10px] text-slate-400">คอร์ดที่เลือก</div>
-                                <div id="chordFullName" class="text-base sm:text-lg font-extrabold bg-gradient-to-r from-sky-300 to-cyan-200 bg-clip-text text-transparent leading-tight break-words">C Major</div>
-                            </div>
-                            <div id="chordNotesList" class="font-mono text-[11px] text-cyan-300 font-semibold leading-snug"></div>
-                            <div id="chordPositionInfo" class="text-[10px] text-amber-300 leading-snug"></div>
-                        </div>
-                    </div>
-
-                    <div class="shrink-0">
-                        <button type="button" id="strumChordBtn" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 shadow-lg shadow-sky-950/70 flex items-center justify-center gap-2 transition active:scale-[0.98]">
-                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
-                            </svg>
-                            <span id="strumChordText">ดีดคอร์ด (Strum Chord)</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- SUB-VIEW B: CAGED SYSTEM CHORD GUIDE -->
-                <div id="chordSubView-caged" class="chord-subview hidden flex-1 min-h-0 flex flex-col justify-between gap-1.5 overflow-hidden">
-                    <!-- CAGED Shape Pills + Major/Minor Toggle -->
-                    <div class="shrink-0 flex items-center justify-between gap-1.5">
-                        <div id="cagedShapeButtons" class="flex-1 grid grid-cols-5 gap-1"></div>
-                        <div class="flex items-center bg-studio-bg p-0.5 rounded-xl border border-amber-500/35 shrink-0">
-                            <button type="button" id="cagedMajorBtn" class="px-2 py-1 rounded-lg text-[10px] font-extrabold bg-amber-500 text-slate-950">Maj</button>
-                            <button type="button" id="cagedMinorBtn" class="px-2 py-1 rounded-lg text-[10px] font-extrabold text-slate-300 hover:text-white">Min</button>
-                        </div>
-                    </div>
-
-                    <!-- CAGED SVG Diagram (Root notes highlighted in Amber) & Explanation -->
-                    <div class="flex-1 min-h-0 grid grid-cols-12 gap-2 items-center bg-studio-card/85 rounded-xl border border-amber-500/30 px-2.5 py-1.5 overflow-hidden">
-                        <div class="col-span-6 h-full min-h-0 flex flex-col items-center justify-center">
-                            <div id="cagedDiagramContainer" class="w-full h-full max-w-[195px] max-h-[215px] flex items-center justify-center"></div>
-                        </div>
-                        <div class="col-span-6 h-full flex flex-col justify-center gap-1 min-w-0">
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <span id="cagedShapeBadge" class="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/50 text-amber-300 font-mono text-[11px] font-extrabold">C-Shape</span>
-                                <span id="cagedFretBadge" class="font-mono text-[11px] text-cyan-300 font-bold">Fret 1</span>
-                            </div>
-                            <div id="cagedRootStringInfo" class="text-[11px] font-bold text-rose-300 leading-tight"></div>
-                            <p id="cagedTipText" class="text-[10px] sm:text-[11px] text-slate-200 leading-snug line-clamp-4"></p>
-                            <div class="flex items-center gap-2 text-[10px] text-slate-300 mt-0.5">
-                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span><span id="cagedRootLegend">โน้ตหลัก (Root)</span></span>
-                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span><span id="cagedToneLegend">โน้ตคอร์ด</span></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="shrink-0">
-                        <button type="button" id="strumCagedBtn" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 shadow-lg shadow-orange-950/70 flex items-center justify-center gap-2 transition active:scale-[0.98]">
-                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
-                            </svg>
-                            <span id="strumCagedText">ดีดฟอร์ม CAGED นี้</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- SUB-VIEW C: DIATONIC CHORD PROGRESSIONS PER KEY -->
-                <div id="chordSubView-progressions" class="chord-subview hidden flex-1 min-h-0 flex flex-col justify-between gap-1.5 overflow-hidden">
-                    <!-- Progression Selector -->
-                    <div class="shrink-0 flex items-center justify-between gap-2">
-                        <label id="progSelectLabel" for="progressionSelect" class="text-[11px] font-bold text-cyan-300 shrink-0">ทางคอร์ด:</label>
-                        <select id="progressionSelect" class="flex-1 min-w-0 bg-studio-card text-white text-xs font-semibold rounded-xl px-2.5 py-1.5 border border-studio-border focus:outline-none focus:border-cyan-400 truncate"></select>
-                    </div>
-
-                    <!-- Metronome Sync Practice Bar (4/4, 3/4, 2/4 + BPM + Click Toggle + Beat LEDs) -->
-                    <div class="shrink-0 bg-studio-bg/95 rounded-xl border border-amber-500/35 px-2.5 py-1.5 flex items-center justify-between gap-1.5">
-                        <!-- Time Signature 4/4, 3/4, 2/4 -->
-                        <div class="flex items-center gap-1 shrink-0">
-                            <span id="progMeterLabel" class="text-[10px] font-bold text-amber-300 hidden sm:inline">จังหวะ:</span>
-                            <select id="progTimeSigSelect" aria-label="Progression Time Signature" class="bg-studio-card text-amber-200 font-mono text-[11px] font-extrabold rounded-lg px-1.5 py-1 border border-amber-500/40 focus:outline-none">
-                                <option value="4/4">4/4</option>
-                                <option value="3/4">3/4</option>
-                                <option value="2/4">2/4</option>
-                            </select>
-                        </div>
-
-                        <!-- Quick -5 / BPM / +5 Synced with Metronome -->
-                        <div class="flex items-center gap-1 shrink-0">
-                            <button type="button" id="progBpmMinus5Btn" class="px-1.5 py-0.5 rounded bg-studio-card hover:bg-amber-900/50 border border-amber-500/35 text-amber-300 font-mono text-[10px] font-extrabold active:scale-95">-5</button>
-                            <span id="progBpmDisplay" class="font-mono text-xs font-extrabold text-amber-300 min-w-[46px] text-center">120</span>
-                            <button type="button" id="progBpmPlus5Btn" class="px-1.5 py-0.5 rounded bg-studio-card hover:bg-amber-900/50 border border-amber-500/35 text-amber-300 font-mono text-[10px] font-extrabold active:scale-95">+5</button>
-                        </div>
-
-                        <!-- Live Beat LED Dots -->
-                        <div id="progBeatLeds" class="flex items-center gap-1 px-1 shrink-0" aria-label="Progression Beat Indicator"></div>
-
-                        <!-- Metronome Click Toggle -->
-                        <button type="button" id="progClickToggleBtn" class="px-2 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[10px] font-bold flex items-center gap-1 active:scale-95 shrink-0" title="Toggle Metronome Click">
-                            <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
-                            </svg>
-                            <span id="progClickStatusText">คลิก</span>
-                        </button>
-                    </div>
-
-                    <!-- Progression Description & Interactive Chord Sequence Cards -->
-                    <div class="flex-1 min-h-0 bg-studio-card/85 rounded-xl border border-cyan-500/25 p-2 flex flex-col justify-between overflow-hidden">
-                        <div class="shrink-0 flex items-center justify-between gap-2">
-                            <span id="progTitleText" class="text-xs font-extrabold text-cyan-300 truncate">Pop Anthem (I – V – vi – IV)</span>
-                            <span id="progKeyBadge" class="px-2 py-0.5 rounded-md bg-sky-950 border border-sky-400/40 font-mono text-[10px] font-bold text-sky-200 shrink-0">Key C</span>
-                        </div>
-                        <p id="progDescText" class="shrink-0 text-[10px] sm:text-[11px] text-slate-300 leading-tight truncate">ทางคอร์ดยอดนิยมตลอดกาล ฟังติดหู เล่นได้กับเพลงป๊อปและร็อกมากมาย</p>
-
-                        <!-- Interactive Chord Step Cards (Tap any card to hear it strummed) -->
-                        <div id="progressionCardsGrid" class="flex-1 min-h-0 grid grid-cols-4 gap-1.5 my-1 items-center"></div>
-
-                        <div id="progTapHint" class="shrink-0 text-center text-[10px] text-slate-400 truncate">แตะคอร์ดเพื่อฟังเสียง หรือกดเล่นอัตโนมัติพร้อม Metronome</div>
-                    </div>
-
-                    <!-- Play / Stop Progression Sequence Button -->
-                    <div class="shrink-0">
-                        <button type="button" id="playProgressionBtn" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 shadow-lg shadow-teal-950/70 flex items-center justify-center gap-2 transition active:scale-[0.98]">
-                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                            <span id="playProgressionText">เล่นทางคอร์ดพร้อม Metronome</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+    <div class="row-between">
+      <span class="label-sm" id="lblA4">ความถี่มาตรฐาน A4</span>
+      <select class="ctrl-select" id="a4Select">
+        <option value="432">432 Hz</option>
+        <option value="440">440 Hz</option>
+        <option value="442">442 Hz</option>
+      </select>
     </div>
+    <div class="row-between">
+      <span class="label-sm" id="lblHoldTime">ยืนยันสายตรงคีย์</span>
+      <span class="freq-badge">0.5s</span>
+    </div>
+    <button class="primary-action-btn" id="btnSaveSettings" type="button">ตกลง</button>
+  </div>
+</div>
 
-    <!-- Bottom 4-Tab Colorful Navigation Bar (Large 26px+ Icons + Safe-Area Padding) -->
-    <nav aria-label="Main Menu" class="w-full max-w-2xl shrink-0 grid grid-cols-4 gap-1.5 bg-studio-panel/95 backdrop-blur p-1 rounded-2xl border border-studio-border shadow-xl">
-        <button type="button" data-tab="tuner" class="nav-tab-btn active flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 py-1.5 px-1 rounded-xl border border-transparent text-slate-400 hover:text-emerald-300 text-[11px] sm:text-sm font-bold transition-all">
-            <svg class="w-[26px] h-[26px] shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
-            </svg>
-            <span id="navTunerLabel" class="leading-none">ตั้งสาย</span>
+<script>
+(function () {
+  const STORAGE_KEY = 'pro_guitar_studio_state_v1';
+  const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  const OPEN_MIDI = [64, 59, 55, 50, 45, 40]; // E4, B3, G3, D3, A2, E2 (1 -> 6)
+
+  const TUNINGS = [
+    { id: 'standard', name: 'Standard (E A D G B E)', offsets: [0, 0, 0, 0, 0, 0] },
+    { id: 'dropd', name: 'Drop D (E A D G B D)', offsets: [0, 0, 0, 0, 0, -2] },
+    { id: 'halfstep', name: 'Half Step Down (Eb)', offsets: [-1, -1, -1, -1, -1, -1] },
+    { id: 'openg', name: 'Open G (D B G D G D)', offsets: [-2, 0, 0, 0, -1, -2] }
+  ];
+
+  const SCALES = {
+    major: { th: 'เมเจอร์ (Major)', en: 'Major', intervals: [0, 2, 4, 5, 7, 9, 11] },
+    minor: { th: 'เนเชอรัล ไมเนอร์ (Natural Minor)', en: 'Natural Minor', intervals: [0, 2, 3, 5, 7, 8, 10] },
+    pent_maj: { th: 'เพนทาโทนิก เมเจอร์', en: 'Major Pentatonic', intervals: [0, 2, 4, 7, 9] },
+    pent_min: { th: 'เพนทาโทนิก ไมเนอร์', en: 'Minor Pentatonic', intervals: [0, 3, 5, 7, 10] },
+    blues: { th: 'บลูส์ (Blues)', en: 'Blues', intervals: [0, 3, 5, 6, 7, 10] },
+    dorian: { th: 'โดเรียน (Dorian)', en: 'Dorian', intervals: [0, 2, 3, 5, 7, 9, 10] }
+  };
+
+  const CHORD_TYPES = {
+    maj: { label: 'Major', intervals: [0, 4, 7] },
+    min: { label: 'Minor', intervals: [0, 3, 7] },
+    '7': { label: '7', intervals: [0, 4, 7, 10] },
+    maj7: { label: 'Maj7', intervals: [0, 4, 7, 11] },
+    m7: { label: 'm7', intervals: [0, 3, 7, 10] },
+    sus4: { label: 'Sus4', intervals: [0, 5, 7] }
+  };
+
+  const CAGED_SHAPES = {
+    C: [3, 3, 2, 0, 1, 0],
+    A: [0, 2, 2, 2, 0, -1],
+    G: [3, 2, 0, 0, 0, 3],
+    E: [0, 2, 2, 1, 0, 0],
+    D: [2, 3, 2, 0, -1, -1]
+  };
+
+  const PROGRESSIONS = [
+    { name: 'Pop I–V–vi–IV', steps: [0, 7, 9, 5], romans: ['I', 'V', 'vi', 'IV'] },
+    { name: '50s I–vi–IV–V', steps: [0, 9, 5, 7], romans: ['I', 'vi', 'IV', 'V'] },
+    { name: 'Minor i–VI–III–VII', steps: [0, 8, 3, 10], romans: ['i', 'VI', 'III', 'VII'] },
+    { name: 'Rock I–IV–V–IV', steps: [0, 5, 7, 5], romans: ['I', 'IV', 'V', 'IV'] }
+  ];
+
+  const I18N = {
+    th: {
+      brandSub: 'ตั้งสาย • เมโทรนอม • สเกล • คอร์ด',
+      tuningMode: 'โหมดตั้งสาย',
+      ready: 'พร้อมใช้งาน',
+      listening: 'กำลังฟังเสียงสายกีตาร์...',
+      inTuneHold: 'กำลังล็อกความตรง... รอ 0.5s',
+      inTuneConfirmed: 'สายตรงคีย์แล้ว!',
+      tuneFlat: 'สายหย่อน — หมุนสายให้ตึงขึ้น',
+      tuneSharp: 'สายตึงเกิน — คลายสายให้หย่อนลง',
+      micOn: 'เปิดไมโครโฟนตั้งสาย',
+      micOff: 'ปิดไมโครโฟน',
+      timeSig: 'ห้องจังหวะ',
+      metroStart: 'เริ่มเมโทรนอม',
+      metroStop: 'หยุดเมโทรนอม',
+      scaleNotes: 'โน้ตในสเกล',
+      scaleHint: 'แตะช่องบนคอฟริตเพื่อฟังเสียง',
+      subShapes: 'คอร์ด',
+      subCaged: 'CAGED',
+      subProg: 'ทางคอร์ด',
+      strum: 'ดีดคอร์ด',
+      playProg: 'เริ่มซ้อมทางคอร์ด',
+      stopProg: 'หยุดซ้อม',
+      navTuner: 'ตั้งสาย',
+      navMetro: 'เมโทรนอม',
+      navScale: 'สเกล',
+      navChord: 'คอร์ด',
+      settingsTitle: 'ตั้งค่า',
+      lblA4: 'ความถี่มาตรฐาน A4',
+      lblHoldTime: 'ยืนยันสายตรงคีย์'
+    },
+    en: {
+      brandSub: 'Tuner • Metronome • Scale • Chord',
+      tuningMode: 'Tuning Mode',
+      ready: 'Ready',
+      listening: 'Listening to string...',
+      inTuneHold: 'Holding pitch... 0.5s',
+      inTuneConfirmed: 'In Tune!',
+      tuneFlat: 'Flat — Tighten string',
+      tuneSharp: 'Sharp — Loosen string',
+      micOn: 'Start Tuner Mic',
+      micOff: 'Stop Mic',
+      timeSig: 'Time Signature',
+      metroStart: 'Start Metronome',
+      metroStop: 'Stop Metronome',
+      scaleNotes: 'Scale Notes',
+      scaleHint: 'Tap any fret to play note',
+      subShapes: 'Chords',
+      subCaged: 'CAGED',
+      subProg: 'Progressions',
+      strum: 'Strum Chord',
+      playProg: 'Play Progression',
+      stopProg: 'Stop',
+      navTuner: 'Tuner',
+      navMetro: 'Metro',
+      navScale: 'Scale',
+      navChord: 'Chord',
+      settingsTitle: 'Settings',
+      lblA4: 'A4 Reference Pitch',
+      lblHoldTime: 'In-Tune Hold'
+    }
+  };
+
+  function safeRead() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function safeWrite(obj) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+    } catch (e) {}
+  }
+
+  const saved = safeRead();
+  const state = {
+    lang: saved.lang === 'en' ? 'en' : 'th',
+    tab: 'tuner',
+    tuningId: saved.tuningId || 'standard',
+    lockedString: null,
+    a4: Number(saved.a4) || 440,
+    bpm: Math.min(240, Math.max(40, Number(saved.bpm) || 120)),
+    timeSig: ['4/4', '3/4', '2/4', '6/8'].includes(saved.timeSig) ? saved.timeSig : '4/4',
+    subdiv: [1, 2, 3].includes(Number(saved.subdiv)) ? Number(saved.subdiv) : 1,
+    scaleKey: Number.isInteger(saved.scaleKey) ? saved.scaleKey : 0,
+    scaleType: SCALES[saved.scaleType] ? saved.scaleType : 'pent_min',
+    chordSub: ['shapes', 'caged', 'prog'].includes(saved.chordSub) ? saved.chordSub : 'shapes',
+    chordKey: Number.isInteger(saved.chordKey) ? saved.chordKey : 0,
+    chordType: CHORD_TYPES[saved.chordType] ? saved.chordType : 'maj',
+    cagedForm: CAGED_SHAPES[saved.cagedForm] ? saved.cagedForm : 'E',
+    progIdx: Number.isInteger(saved.progIdx) ? saved.progIdx : 0,
+    progTimeSig: ['4/4', '3/4', '2/4'].includes(saved.progTimeSig) ? saved.progTimeSig : '4/4'
+  };
+
+  function persist() {
+    safeWrite({
+      lang: state.lang,
+      tuningId: state.tuningId,
+      a4: state.a4,
+      bpm: state.bpm,
+      timeSig: state.timeSig,
+      subdiv: state.subdiv,
+      scaleKey: state.scaleKey,
+      scaleType: state.scaleType,
+      chordSub: state.chordSub,
+      chordKey: state.chordKey,
+      chordType: state.chordType,
+      cagedForm: state.cagedForm,
+      progIdx: state.progIdx,
+      progTimeSig: state.progTimeSig
+    });
+  }
+
+  let audioCtx = null;
+  function ensureAudio() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function midiToFreq(midi) {
+    return state.a4 * Math.pow(2, (midi - 69) / 12);
+  }
+
+  // 6.6s Karplus-Strong plucked tone
+  function playPluck(midi, durationSec = 6.6) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const freq = midiToFreq(midi);
+    const sampleRate = ctx.sampleRate;
+    const length = Math.max(2, Math.floor(sampleRate / freq));
+    const buffer = ctx.createBuffer(1, Math.floor(sampleRate * durationSec), sampleRate);
+    const data = buffer.getChannelData(0);
+    const ring = new Float32Array(length);
+    for (let i = 0; i < length; i++) {
+      ring[i] = Math.random() * 2 - 1;
+    }
+    const damping = 0.9965;
+    let idx = 0;
+    for (let n = 0; n < data.length; n++) {
+      const nextIdx = (idx + 1) % length;
+      data[n] = ring[idx];
+      ring[idx] = damping * 0.5 * (ring[idx] + ring[nextIdx]);
+      idx = nextIdx;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.35, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durationSec);
+    src.connect(gain);
+    gain.connect(ctx.destination);
+    src.start();
+  }
+
+  function playClick(isAccent) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(isAccent ? 1050 : 720, ctx.currentTime);
+    gain.gain.setValueAtTime(isAccent ? 0.25 : 0.14, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.065);
+  }
+
+  function playInTuneChime() {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.36);
+  }
+
+  // Mic & pitch detection with 0.5s hold
+  let micStream = null;
+  let micRaf = null;
+  let analyser = null;
+  let timeBuf = null;
+  let holdStartMs = null;
+  let chimePlayedForHold = false;
+
+  function autoCorrelate(buf, sampleRate) {
+    let rms = 0;
+    for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+    rms = Math.sqrt(rms / buf.length);
+    if (rms < 0.015) return -1;
+
+    let size = buf.length;
+    const c = new Float32Array(size);
+    for (let i = 0; i < size; i++) {
+      for (let j = 0; j < size - i; j++) {
+        c[i] += buf[j] * buf[j + i];
+      }
+    }
+    let d = 0;
+    while (d < size - 1 && c[d] > c[d + 1]) d++;
+    let maxVal = -1;
+    let maxPos = -1;
+    for (let i = d; i < size; i++) {
+      if (c[i] > maxVal) {
+        maxVal = c[i];
+        maxPos = i;
+      }
+    }
+    if (maxPos <= 0) return -1;
+    return sampleRate / maxPos;
+  }
+
+  function getTargetMidis() {
+    const t = TUNINGS.find(x => x.id === state.tuningId) || TUNINGS[0];
+    return OPEN_MIDI.map((m, idx) => m + (t.offsets[idx] || 0));
+  }
+
+  function updateTunerFrame() {
+    if (!analyser || !timeBuf) return;
+    analyser.getFloatTimeDomainData(timeBuf);
+    const freq = autoCorrelate(timeBuf, audioCtx.sampleRate);
+    const t = I18N[state.lang];
+    const targets = getTargetMidis();
+
+    if (freq > 55 && freq < 1100) {
+      const midiFloat = 69 + 12 * Math.log2(freq / state.a4);
+      let chosenIdx = 0;
+      if (state.lockedString !== null && targets[state.lockedString] !== undefined) {
+        chosenIdx = state.lockedString;
+      } else {
+        let bestDiff = Infinity;
+        targets.forEach((tm, i) => {
+          const diff = Math.abs(midiFloat - tm);
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            chosenIdx = i;
+          }
+        });
+      }
+      const targetMidi = targets[chosenIdx];
+      const cents = Math.round((midiFloat - targetMidi) * 100);
+      const clampedCents = Math.max(-50, Math.min(50, cents));
+      const angle = (clampedCents / 50) * 65;
+
+      document.getElementById('tunerNeedle').setAttribute('transform', `translate(160, 150) rotate(${angle})`);
+      document.getElementById('tunerNote').textContent = NOTE_NAMES[((targetMidi % 12) + 12) % 12] + (Math.floor(targetMidi / 12) - 1);
+      document.getElementById('tunerFreq').textContent = `${freq.toFixed(1)} Hz`;
+      document.getElementById('tunerCents').textContent = `${cents > 0 ? '+' : ''}${cents} ¢`;
+
+      document.querySelectorAll('.string-box').forEach((el, idx) => {
+        el.classList.toggle('matched', idx === chosenIdx && Math.abs(cents) <= 5);
+      });
+
+      if (Math.abs(cents) <= 5) {
+        if (holdStartMs === null) {
+          holdStartMs = performance.now();
+          chimePlayedForHold = false;
+        }
+        const elapsed = performance.now() - holdStartMs;
+        const pct = Math.min(100, (elapsed / 500) * 100);
+        document.getElementById('tunerHoldBar').style.width = `${pct}%`;
+
+        if (elapsed >= 500) {
+          document.getElementById('tunerStatus').textContent = t.inTuneConfirmed;
+          document.getElementById('tunerStatus').style.color = '#34d399';
+          if (!chimePlayedForHold) {
+            chimePlayedForHold = true;
+            playInTuneChime();
+          }
+        } else {
+          document.getElementById('tunerStatus').textContent = t.inTuneHold;
+          document.getElementById('tunerStatus').style.color = '#38bdf8';
+        }
+      } else {
+        holdStartMs = null;
+        chimePlayedForHold = false;
+        document.getElementById('tunerHoldBar').style.width = '0%';
+        document.getElementById('tunerStatus').textContent = cents < 0 ? t.tuneFlat : t.tuneSharp;
+        document.getElementById('tunerStatus').style.color = '#fbbf24';
+      }
+    } else {
+      holdStartMs = null;
+      chimePlayedForHold = false;
+      document.getElementById('tunerHoldBar').style.width = '0%';
+      document.getElementById('tunerStatus').textContent = t.listening;
+      document.getElementById('tunerStatus').style.color = '#94a3b8';
+    }
+
+    micRaf = requestAnimationFrame(updateTunerFrame);
+  }
+
+  async function toggleMic() {
+    const t = I18N[state.lang];
+    const btn = document.getElementById('btnMicToggle');
+    const txt = document.getElementById('btnMicText');
+    if (micStream) {
+      micStream.getTracks().forEach(tr => tr.stop());
+      micStream = null;
+      if (micRaf) cancelAnimationFrame(micRaf);
+      micRaf = null;
+      holdStartMs = null;
+      chimePlayedForHold = false;
+      document.getElementById('tunerHoldBar').style.width = '0%';
+      document.getElementById('tunerStatus').textContent = t.ready;
+      btn.classList.remove('stop');
+      txt.textContent = t.micOn;
+      return;
+    }
+    try {
+      const ctx = ensureAudio();
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const src = ctx.createMediaStreamSource(micStream);
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 2048;
+      timeBuf = new Float32Array(analyser.fftSize);
+      src.connect(analyser);
+      btn.classList.add('stop');
+      txt.textContent = t.micOff;
+      updateTunerFrame();
+    } catch (e) {
+      document.getElementById('tunerStatus').textContent = 'Mic blocked / No mic';
+    }
+  }
+
+  // Metronome
+  let metroTimer = null;
+  let metroStep = 0;
+  let pendulumDir = 1;
+
+  function getBeatsPerBar(sig) {
+    if (sig === '3/4') return 3;
+    if (sig === '2/4') return 2;
+    if (sig === '6/8') return 6;
+    return 4;
+  }
+
+  function renderBeatDots(count, activeIdx) {
+    const wrap = document.getElementById('metroBeatDots');
+    wrap.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'beat-dot' + (i === 0 ? ' accent' : '') + (i === activeIdx ? ' active' : '');
+      wrap.appendChild(dot);
+    }
+  }
+
+  function updatePendulumVisual(active) {
+    const weightY = 118 - ((state.bpm - 40) / 200) * 52;
+    document.getElementById('pendulumWeight').setAttribute('y', String(Math.round(weightY)));
+    const deg = active ? pendulumDir * 28 : 0;
+    document.getElementById('pendulumArm').setAttribute('transform', `translate(130, 32) rotate(${deg})`);
+  }
+
+  function stopMetronome() {
+    if (metroTimer) {
+      clearInterval(metroTimer);
+      metroTimer = null;
+    }
+    metroStep = 0;
+    pendulumDir = 1;
+    updatePendulumVisual(false);
+    renderBeatDots(getBeatsPerBar(state.timeSig), -1);
+    document.getElementById('btnMetroToggle').classList.remove('stop');
+    document.getElementById('btnMetroText').textContent = I18N[state.lang].metroStart;
+  }
+
+  function startMetronome() {
+    stopMetronome();
+    ensureAudio();
+    const beats = getBeatsPerBar(state.timeSig);
+    const intervalMs = (60 / state.bpm) * 1000 / state.subdiv;
+    document.getElementById('btnMetroToggle').classList.add('stop');
+    document.getElementById('btnMetroText').textContent = I18N[state.lang].metroStop;
+
+    const tick = () => {
+      const beatIndex = Math.floor(metroStep / state.subdiv) % beats;
+      const isSubBeat = (metroStep % state.subdiv) !== 0;
+      const isAccent = beatIndex === 0 && !isSubBeat;
+      playClick(isAccent);
+      renderBeatDots(beats, beatIndex);
+      if (!isSubBeat) {
+        pendulumDir *= -1;
+        updatePendulumVisual(true);
+      }
+      metroStep++;
+    };
+
+    tick();
+    metroTimer = setInterval(tick, intervalMs);
+  }
+
+  function setBpm(nextBpm) {
+    state.bpm = Math.min(240, Math.max(40, Math.round(nextBpm)));
+    document.getElementById('bpmDisplay').textContent = String(state.bpm);
+    updatePendulumVisual(Boolean(metroTimer));
+    persist();
+    if (metroTimer) startMetronome();
+    if (progTimer) startProgressionPractice();
+  }
+
+  // Scale
+  function renderScale() {
+    const keySel = document.getElementById('scaleKeySelect');
+    const typeSel = document.getElementById('scaleTypeSelect');
+    if (keySel.options.length === 0) {
+      NOTE_NAMES.forEach((n, i) => {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = `Key ${n}`;
+        keySel.appendChild(opt);
+      });
+    }
+    keySel.value = String(state.scaleKey);
+
+    const prevType = state.scaleType;
+    typeSel.innerHTML = '';
+    Object.entries(SCALES).forEach(([k, v]) => {
+      const opt = document.createElement('option');
+      opt.value = k;
+      opt.textContent = v[state.lang];
+      typeSel.appendChild(opt);
+    });
+    typeSel.value = prevType;
+
+    const sc = SCALES[state.scaleType];
+    const scalePitchClasses = sc.intervals.map(iv => (state.scaleKey + iv) % 12);
+    document.getElementById('scaleNotesDisplay').textContent =
+      scalePitchClasses.map(pc => NOTE_NAMES[pc]).join(' - ');
+
+    const board = document.getElementById('scaleFretboard');
+    board.innerHTML = '';
+    OPEN_MIDI.forEach(openMidi => {
+      const row = document.createElement('div');
+      row.className = 'fret-string-row';
+      for (let fret = 0; fret <= 12; fret++) {
+        const midi = openMidi + fret;
+        const pc = ((midi % 12) + 12) % 12;
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'fret-cell';
+        cell.textContent = String(fret);
+        if (pc === state.scaleKey) {
+          cell.classList.add('root-note');
+        } else if (scalePitchClasses.includes(pc)) {
+          cell.classList.add('in-scale');
+        }
+        cell.addEventListener('click', () => playPluck(midi, 2.2));
+        row.appendChild(cell);
+      }
+      board.appendChild(row);
+    });
+  }
+
+  // Chord, CAGED & Progression
+  let progTimer = null;
+  let progBeat = 0;
+  let progStepIdx = 0;
+
+  function stopProgressionPractice() {
+    if (progTimer) {
+      clearInterval(progTimer);
+      progTimer = null;
+    }
+    progBeat = 0;
+    progStepIdx = 0;
+    const btn = document.getElementById('btnProgToggle');
+    if (btn) btn.textContent = I18N[state.lang].playProg;
+    document.querySelectorAll('.prog-chip').forEach(el => el.classList.remove('playing'));
+  }
+
+  function getChordMidis(rootPc, intervals) {
+    const baseMidi = 48 + rootPc; // C3..B3 range
+    return intervals.map(iv => baseMidi + iv);
+  }
+
+  function strumMidis(midis) {
+    midis.forEach((m, i) => {
+      setTimeout(() => playPluck(m, 2.4), i * 45);
+    });
+  }
+
+  function startProgressionPractice() {
+    stopProgressionPractice();
+    ensureAudio();
+    const prog = PROGRESSIONS[state.progIdx] || PROGRESSIONS[0];
+    const beatsPerBar = getBeatsPerBar(state.progTimeSig);
+    const beatMs = (60 / state.bpm) * 1000;
+    const btn = document.getElementById('btnProgToggle');
+    if (btn) btn.textContent = I18N[state.lang].stopProg;
+
+    const tick = () => {
+      const stepPos = progStepIdx % prog.steps.length;
+      const rootPc = (state.chordKey + prog.steps[stepPos]) % 12;
+      playClick(progBeat === 0);
+      document.querySelectorAll('.prog-chip').forEach((el, idx) => {
+        el.classList.toggle('playing', idx === stepPos);
+      });
+      if (progBeat === 0) {
+        strumMidis(getChordMidis(rootPc, CHORD_TYPES.maj.intervals));
+      }
+      progBeat++;
+      if (progBeat >= beatsPerBar) {
+        progBeat = 0;
+        progStepIdx++;
+      }
+    };
+
+    tick();
+    progTimer = setInterval(tick, beatMs);
+  }
+
+  function renderChordSubView() {
+    stopProgressionPractice();
+    const container = document.getElementById('chordSubView');
+    const t = I18N[state.lang];
+
+    const keyOptions = NOTE_NAMES.map((n, i) =>
+      `<option value="${i}" ${state.chordKey === i ? 'selected' : ''}>Key ${n}</option>`
+    ).join('');
+
+    if (state.chordSub === 'shapes') {
+      const typeOptions = Object.entries(CHORD_TYPES).map(([k, v]) =>
+        `<option value="${k}" ${state.chordType === k ? 'selected' : ''}>${v.label}</option>`
+      ).join('');
+      const ch = CHORD_TYPES[state.chordType];
+      const midis = getChordMidis(state.chordKey, ch.intervals);
+      const notesStr = ch.intervals.map(iv => NOTE_NAMES[(state.chordKey + iv) % 12]).join(' • ');
+
+      container.innerHTML = `
+        <div class="row-between">
+          <select class="ctrl-select" id="chordKeySel">${keyOptions}</select>
+          <select class="ctrl-select" id="chordTypeSel">${typeOptions}</select>
+          <span class="freq-badge">${NOTE_NAMES[state.chordKey]} ${ch.label}</span>
+        </div>
+        <div class="chord-diagram-box">
+          <div>
+            <div class="label-sm">${t.scaleNotes}</div>
+            <div style="font-size:18px;font-weight:800;margin-top:4px;color:#7dd3fc;">${notesStr}</div>
+          </div>
+          <button class="primary-action-btn" id="btnStrumChord" type="button" style="width:auto;padding:12px 18px;">
+            ${t.strum}
+          </button>
+        </div>
+      `;
+
+      document.getElementById('chordKeySel').addEventListener('change', e => {
+        state.chordKey = Number(e.target.value);
+        persist();
+        renderChordSubView();
+      });
+      document.getElementById('chordTypeSel').addEventListener('change', e => {
+        state.chordType = e.target.value;
+        persist();
+        renderChordSubView();
+      });
+      document.getElementById('btnStrumChord').addEventListener('click', () => strumMidis(midis));
+      return;
+    }
+
+    if (state.chordSub === 'caged') {
+      const cagedButtons = Object.keys(CAGED_SHAPES).map(form =>
+        `<button class="pill-btn ${state.cagedForm === form ? 'active' : ''}" data-caged="${form}" type="button">${form}</button>`
+      ).join('');
+      const frets = CAGED_SHAPES[state.cagedForm];
+      const rootPc = state.chordKey;
+      const baseFret = Math.max(0, ((rootPc - 4 + 12) % 12));
+      const shapeMidis = frets
+        .map((f, idx) => (f < 0 ? null : OPEN_MIDI[idx] + f + (f === 0 ? 0 : baseFret)))
+        .filter(m => m !== null);
+
+      container.innerHTML = `
+        <div class="row-between">
+          <select class="ctrl-select" id="cagedKeySel">${keyOptions}</select>
+          <div style="display:flex;gap:4px;">${cagedButtons}</div>
+        </div>
+        <div class="chord-diagram-box">
+          <div>
+            <div class="label-sm">CAGED Form: <strong>${state.cagedForm}</strong> (${NOTE_NAMES[rootPc]})</div>
+            <div class="freq-badge" style="margin-top:6px;">Frets: ${frets.map(x => (x < 0 ? 'X' : x + baseFret)).join('-')}</div>
+          </div>
+          <button class="primary-action-btn" id="btnStrumCaged" type="button" style="width:auto;padding:12px 18px;">
+            ${t.strum}
+          </button>
+        </div>
+      `;
+
+      document.getElementById('cagedKeySel').addEventListener('change', e => {
+        state.chordKey = Number(e.target.value);
+        persist();
+        renderChordSubView();
+      });
+      container.querySelectorAll('[data-caged]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cagedForm = btn.getAttribute('data-caged');
+          persist();
+          renderChordSubView();
+        });
+      });
+      document.getElementById('btnStrumCaged').addEventListener('click', () => strumMidis(shapeMidis));
+      return;
+    }
+
+    // Progression + Metronome (4/4, 3/4, 2/4)
+    const prog = PROGRESSIONS[state.progIdx] || PROGRESSIONS[0];
+    const progOpts = PROGRESSIONS.map((p, i) =>
+      `<option value="${i}" ${state.progIdx === i ? 'selected' : ''}>${p.name}</option>`
+    ).join('');
+    const sigOpts = ['4/4', '3/4', '2/4'].map(s =>
+      `<option value="${s}" ${state.progTimeSig === s ? 'selected' : ''}>${s}</option>`
+    ).join('');
+
+    const chipsHtml = prog.steps.map((st, idx) => {
+      const cName = NOTE_NAMES[(state.chordKey + st) % 12];
+      return `
+        <div class="prog-chip" data-chip="${idx}">
+          <div class="prog-roman">${prog.romans[idx]}</div>
+          <div class="prog-name">${cName}</div>
+        </div>
+      `;
+    }).join('');
+
+    container.innerHTML = `
+      <div class="row-between">
+        <select class="ctrl-select" id="progKeySel">${keyOptions}</select>
+        <select class="ctrl-select" id="progSelect" style="flex:1;">${progOpts}</select>
+        <select class="ctrl-select" id="progSigSel">${sigOpts}</select>
+      </div>
+      <div class="prog-chips">${chipsHtml}</div>
+      <div class="row-between">
+        <button class="step-btn" id="btnProgBpmMinus" type="button">-5</button>
+        <span class="freq-badge" id="progBpmBadge">${state.bpm} BPM</span>
+        <button class="step-btn" id="btnProgBpmPlus" type="button">+5</button>
+        <button class="primary-action-btn" id="btnProgToggle" type="button" style="flex:1;margin-left:4px;">
+          ${t.playProg}
         </button>
-        <button type="button" data-tab="metronome" class="nav-tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 py-1.5 px-1 rounded-xl border border-transparent text-slate-400 hover:text-amber-300 text-[11px] sm:text-sm font-bold transition-all">
-            <svg class="w-[26px] h-[26px] shrink-0 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-            <span id="navMetroLabel" class="leading-none">เมโทรนอม</span>
-        </button>
-        <button type="button" data-tab="scale" class="nav-tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 py-1.5 px-1 rounded-xl border border-transparent text-slate-400 hover:text-purple-300 text-[11px] sm:text-sm font-bold transition-all">
-            <svg class="w-[26px] h-[26px] shrink-0 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-            </svg>
-            <span id="navScaleLabel" class="leading-none">สเกล</span>
-        </button>
-        <button type="button" data-tab="chord" class="nav-tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 py-1.5 px-1 rounded-xl border border-transparent text-slate-400 hover:text-sky-300 text-[11px] sm:text-sm font-bold transition-all">
-            <svg class="w-[26px] h-[26px] shrink-0 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"></path>
-            </svg>
-            <span id="navChordLabel" class="leading-none">คอร์ด</span>
-        </button>
-    </nav>
+      </div>
+    `;
 
-    <script>
-        (function () {
-            "use strict";
+    document.getElementById('progKeySel').addEventListener('change', e => {
+      state.chordKey = Number(e.target.value);
+      persist();
+      renderChordSubView();
+    });
+    document.getElementById('progSelect').addEventListener('change', e => {
+      state.progIdx = Number(e.target.value);
+      persist();
+      renderChordSubView();
+    });
+    document.getElementById('progSigSel').addEventListener('change', e => {
+      state.progTimeSig = e.target.value;
+      persist();
+      if (progTimer) startProgressionPractice();
+    });
+    document.getElementById('btnProgBpmMinus').addEventListener('click', () => {
+      setBpm(state.bpm - 5);
+      const badge = document.getElementById('progBpmBadge');
+      if (badge) badge.textContent = `${state.bpm} BPM`;
+    });
+    document.getElementById('btnProgBpmPlus').addEventListener('click', () => {
+      setBpm(state.bpm + 5);
+      const badge = document.getElementById('progBpmBadge');
+      if (badge) badge.textContent = `${state.bpm} BPM`;
+    });
+    document.getElementById('btnProgToggle').addEventListener('click', () => {
+      if (progTimer) stopProgressionPractice();
+      else startProgressionPractice();
+    });
+    container.querySelectorAll('[data-chip]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const idx = Number(chip.getAttribute('data-chip'));
+        const rootPc = (state.chordKey + prog.steps[idx]) % 12;
+        strumMidis(getChordMidis(rootPc, CHORD_TYPES.maj.intervals));
+      });
+    });
+  }
 
-            // =========================================================================
-            // 0. SAFE PERSISTENT STORAGE HELPER (WebView / APK / Incognito Safe)
-            // =========================================================================
-            const STORAGE_KEY = "pro_guitar_studio_prefs_v2";
-            const safeStorage = {
-                getAll: function () {
-                    try {
-                        const raw = window.localStorage.getItem(STORAGE_KEY);
-                        if (!raw) return {};
-                        const parsed = JSON.parse(raw);
-                        return (parsed && typeof parsed === "object") ? parsed : {};
-                    } catch (e) {
-                        return {};
-                    }
-                },
-                get: function (key, fallback) {
-                    const all = this.getAll();
-                    return Object.prototype.hasOwnProperty.call(all, key) ? all[key] : fallback;
-                },
-                set: function (patch) {
-                    try {
-                        const current = this.getAll();
-                        const merged = Object.assign({}, current, patch);
-                        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-                    } catch (e) {
-                        // Ignore storage quota or WebView private mode errors
-                    }
-                }
-            };
+  function renderStrings() {
+    const grid = document.getElementById('stringsGrid');
+    grid.innerHTML = '';
+    const targets = getTargetMidis();
+    for (let i = 0; i < 6; i++) {
+      const midi = targets[i];
+      const note = NOTE_NAMES[((midi % 12) + 12) % 12];
+      const freq = midiToFreq(midi).toFixed(1);
+      const box = document.createElement('div');
+      box.className = 'string-box' + (state.lockedString === i ? ' locked' : '');
 
-            // =========================================================================
-            // 1. PWA SERVICE WORKER REGISTRATION (SAFE & NON-BLOCKING)
-            // =========================================================================
-            try {
-                if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-                    window.addEventListener("load", function () {
-                        navigator.serviceWorker.register("./sw.js").catch(function () {});
-                    });
-                }
-            } catch (e) {}
+      const noteBtn = document.createElement('button');
+      noteBtn.type = 'button';
+      noteBtn.className = 'string-note-btn';
+      noteBtn.textContent = note;
+      noteBtn.addEventListener('click', () => {
+        state.lockedString = state.lockedString === i ? null : i;
+        renderStrings();
+      });
 
-            // =========================================================================
-            // 2. BILINGUAL DICTIONARY (THAI / ENGLISH)
-            // =========================================================================
-            const TRANSLATIONS = {
-                th: {
-                    headerSubtitle: "ตั้งสาย • เมโทรนอม • สเกล • คอร์ด",
-                    navTuner: "ตั้งสาย",
-                    navMetro: "เมโทรนอม",
-                    navScale: "สเกล",
-                    navChord: "คอร์ด",
-                    settingsTitle: "ตั้งค่าระบบเสียงและความถี่มาตรฐาน",
-                    closeBtn: "ปิด",
-                    a4Label: "ความถี่มาตรฐาน A4",
-                    resetBtn: "รีเซ็ต",
-                    gateLabel: "ตัดเสียงรบกวน (Noise Gate)",
-                    gateLevels: ["ต่ำมาก", "ปานกลาง", "สูง", "สูงมาก", "สูงสุด"],
-                    chimeLabel: "เสียงกระดิ่งแจ้งเตือนเมื่อสายตรงเป๊ะ",
-                    tuningModeLabel: "โหมดตั้งสาย:",
-                    micOff: "ไมโครโฟนปิดอยู่",
-                    micOn: "กำลังฟังเสียงกีตาร์...",
-                    autoDetectBadge: "ตรวจจับอัตโนมัติ",
-                    lockedTargetPrefix: "เป้าหมาย:",
-                    promptStartMic: "เปิดไมโครโฟนเพื่อเริ่มตั้งสาย",
-                    promptPluck: "ดีดสายกีตาร์ทีละสายได้เลย...",
-                    listeningSignal: "กำลังจับเสียงสายกีตาร์...",
-                    inTuneHolding: "กำลังล็อกเสียงตรงคีย์...",
-                    inTuneMsg: "สายตรง key แล้ว! (In Tune)",
-                    tightenStrong: "เสียงต่ำไปมาก — หมุนลูกบิดให้ตึงขึ้น",
-                    tightenSlightly: "ต่ำไปเล็กน้อย — หมุนตึงขึ้นอีกนิด",
-                    loosenStrong: "เสียงสูงไปมาก — หมุนลูกบิดให้หย่อนลง",
-                    loosenSlightly: "สูงไปเล็กน้อย — หมุนหย่อนลงอีกนิด",
-                    freqLabel: "ความถี่:",
-                    centsLabel: "คลาดเคลื่อน:",
-                    stringsSectionLabel: "สายกีตาร์ (แตะล็อกสาย / กดลำโพงฟังเสียง 6.6s)",
-                    autoDetectBtn: "กลับสู่อัตโนมัติ",
-                    micBtnStart: "เปิดไมโครโฟนเพื่อเริ่มตั้งสาย",
-                    micBtnStop: "หยุดใช้งานไมโครโฟน",
-                    micDeniedErr: "ไม่สามารถเข้าถึงไมโครโฟนได้ กรุณากด 'อนุญาต (Allow)' ในการตั้งค่าเบราว์เซอร์หรือแอป",
-                    micUnsupported: "อุปกรณ์หรือเบราว์เซอร์นี้ไม่รองรับการเปิดไมโครโฟนผ่าน Web Audio API",
-                    metroTempoHeading: "ความเร็ว (TEMPO)",
-                    timeSigLabel: "ห้องจังหวะ",
-                    subdivisionLabel: "ซอยจังหวะย่อย",
-                    subQuarter: "ตัวดำ (1x)",
-                    subEighth: "เขบ็ต 1 ชั้น (2x)",
-                    subTriplet: "สามพยางค์ (3x)",
-                    subSixteenth: "เขบ็ต 2 ชั้น (4x)",
-                    tapTempo: "เคาะจังหวะ",
-                    metroStart: "เริ่มเล่น Metronome",
-                    metroStop: "หยุด Metronome",
-                    scaleKeyLabel: "เลือกคีย์ (Root Key)",
-                    scaleTypeLabel: "ชนิดสเกล (Scale Type)",
-                    fretDisplayLabel: "แสดงบนคอฟริต:",
-                    noteBtn: "ชื่อโน้ต",
-                    intervalBtn: "ขั้นคู่",
-                    scaleNotesHeading: "โน้ตในสเกล",
-                    playScale: "เล่นสเกล",
-                    playScaleUpDown: "ขึ้น-ลง",
-                    fretHint: "คอฟริตกีตาร์ (Frets 0–12) • แตะจุดโน้ตเพื่อฟังเสียง",
-                    legendRoot: "โน้ตหลัก",
-                    legendScale: "โน้ตในสเกล",
-                    chordKeyLabel: "เลือกคีย์ (Root Key)",
-                    selectedChordHeading: "คอร์ดที่เลือก",
-                    strumChord: "ดีดคอร์ด (Strum Chord)",
-                    notesPrefix: "โน้ต:",
-                    voicingPrefix: "ฟอร์ม:",
-                    openPosLabel: "คอร์ดเปิด (Open)",
-                    eBarreLabel: "ทาบสาย 6 (Fret",
-                    aBarreLabel: "ทาบสาย 5 (Fret",
-                    subModeVoicings: "จับคอร์ด",
-                    subModeCaged: "ระบบ CAGED",
-                    subModeProgressions: "ทางคอร์ด",
-                    cagedRootLegend: "โน้ตหลัก (Root)",
-                    cagedToneLegend: "โน้ตคอร์ด",
-                    strumCagedBtn: "ดีดฟอร์ม CAGED นี้",
-                    cagedRootStrPrefix: "โน้ตหลักอยู่สาย",
-                    cagedFretPrefix: "เฟรต",
-                    cagedTips: {
-                        C: "จับรูปทรงคอร์ด C เปิดแล้วเลื่อนขึ้นไปตามคอ ใช้นิ้วชี้ทาบเฟรตแทน Nut (โน้ตหลักอยู่สาย 5 และสาย 2)",
-                        A: "ฟอร์มทาบมาตรฐานยอดนิยม ใช้นิ้วชี้ทาบสาย 5 เป็นโน้ตหลัก และนิ้วนางทาบสาย 4-3-2",
-                        G: "จับรูปทรงคอร์ด G เปิดแล้วเลื่อนตำแหน่ง โน้ตหลักอยู่สาย 6, สาย 3 และสาย 1",
-                        E: "ฟอร์มทาบสาย 6 ยอดนิยมที่สุด ใช้นิ้วชี้ทาบทุกสายที่เฟรตโน้ตหลักบนสาย 6",
-                        D: "จับรูปทรงคอร์ด D เปิดแล้วเลื่อนขึ้นไป โน้ตหลักอยู่สาย 4 (เบส) และสาย 2 เหมาะกับย่านเสียงสูง"
-                    },
-                    progSelectLabel: "ทางคอร์ด:",
-                    progMeterLabel: "จังหวะ:",
-                    progClickOn: "คลิก",
-                    progClickOff: "ปิดคลิก",
-                    progTapHint: "แตะคอร์ดเพื่อฟังเสียง หรือกดเล่นอัตโนมัติพร้อม Metronome",
-                    playProgBtn: "เล่นทางคอร์ดพร้อม Metronome",
-                    stopProgBtn: "หยุดเล่นทางคอร์ด",
-                    progressionsList: {
-                        pop: {
-                            name: "Pop Anthem (I – V – vi – IV)",
-                            desc: "ทางคอร์ดยอดนิยมตลอดกาล ฟังติดหู เล่นได้กับเพลงป๊อปและร็อกมากมาย"
-                        },
-                        fifties: {
-                            name: "Classic 50s (I – vi – IV – V)",
-                            desc: "ทางคอร์ดคลาสสิกอบอุ่นสไตล์ย้อนยุคและเพลงบัลลาด"
-                        },
-                        emotional: {
-                            name: "Emotional Minor Start (vi – IV – I – V)",
-                            desc: "ขึ้นต้นด้วยคอร์ดไมเนอร์ ให้ความรู้สึกซึ้ง กินใจ และมีพลัง"
-                        },
-                        jazz: {
-                            name: "Jazz Turnaround (ii – V – I – vi)",
-                            desc: "หัวใจสำคัญของเพลงแจ๊ส บอสซาโนวา และอาร์แอนด์บี"
-                        },
-                        canon: {
-                            name: "Canon Progression (I – V – vi – iii – IV – I – IV – V)",
-                            desc: "ทางคอร์ดระดับตำนานจากเพลง Canon in D ไล่เบสลงอย่างไพเราะ"
-                        },
-                        blues: {
-                            name: "Blues Shuffle (I7 – IV7 – I7 – V7)",
-                            desc: "โครงสร้างคอร์ดบลูส์พื้นฐาน ใช้คอร์ด Dominant 7th เพิ่มอารมณ์บลูส์"
-                        }
-                    },
-                    presets: {
-                        standard: "Standard (E2 A2 D3 G3 B3 E4)",
-                        dropD: "Drop D (D2 A2 D3 G3 B3 E4)",
-                        halfStepDown: "Half-Step Down (Eb2 Ab2 Db3 Gb3 Bb3 Eb4)",
-                        openG: "Open G (D2 G2 D3 G3 B3 D4)",
-                        chromatic: "Chromatic (ตรวจจับทุกตัวโน้ต)"
-                    }
-                },
-                en: {
-                    headerSubtitle: "Tuner • Metronome • Scale • Chord",
-                    navTuner: "Tuner",
-                    navMetro: "Metronome",
-                    navScale: "Scale",
-                    navChord: "Chord",
-                    settingsTitle: "Audio & Calibration Settings",
-                    closeBtn: "Close",
-                    a4Label: "A4 Reference Pitch",
-                    resetBtn: "Reset",
-                    gateLabel: "Noise Gate Threshold",
-                    gateLevels: ["Very Low", "Medium", "High", "Very High", "Max"],
-                    chimeLabel: "Play chime when string is in tune",
-                    tuningModeLabel: "Tuning Mode:",
-                    micOff: "Microphone Off",
-                    micOn: "Listening for guitar...",
-                    autoDetectBadge: "Auto Detect",
-                    lockedTargetPrefix: "Target:",
-                    promptStartMic: "Tap button below to start tuning",
-                    promptPluck: "Pluck any guitar string...",
-                    listeningSignal: "Detecting string pitch...",
-                    inTuneHolding: "Holding in tune...",
-                    inTuneMsg: "String In Tune!",
-                    tightenStrong: "Too Flat — Tighten Peg Up",
-                    tightenSlightly: "Slightly Flat — Tune Up a Bit",
-                    loosenStrong: "Too Sharp — Loosen Peg Down",
-                    loosenSlightly: "Slightly Sharp — Tune Down a Bit",
-                    freqLabel: "Freq:",
-                    centsLabel: "Offset:",
-                    stringsSectionLabel: "Guitar Strings (Tap to lock / Speaker for 6.6s tone)",
-                    autoDetectBtn: "Auto Detect",
-                    micBtnStart: "Start Microphone Tuner",
-                    micBtnStop: "Stop Microphone",
-                    micDeniedErr: "Microphone access denied. Please allow microphone permission in browser/app settings.",
-                    micUnsupported: "Web Audio API microphone is not supported on this device or browser.",
-                    metroTempoHeading: "TEMPO",
-                    timeSigLabel: "Time Signature",
-                    subdivisionLabel: "Subdivision",
-                    subQuarter: "Quarter (1x)",
-                    subEighth: "Eighth (2x)",
-                    subTriplet: "Triplet (3x)",
-                    subSixteenth: "Sixteenth (4x)",
-                    tapTempo: "Tap Tempo",
-                    metroStart: "Start Metronome",
-                    metroStop: "Stop Metronome",
-                    scaleKeyLabel: "Root Key",
-                    scaleTypeLabel: "Scale Type",
-                    fretDisplayLabel: "Fretboard Labels:",
-                    noteBtn: "Notes",
-                    intervalBtn: "Intervals",
-                    scaleNotesHeading: "Scale Notes",
-                    playScale: "Play Scale",
-                    playScaleUpDown: "Up & Down",
-                    fretHint: "Guitar Fretboard (Frets 0–12) • Tap any dot to hear pitch",
-                    legendRoot: "Root Note",
-                    legendScale: "Scale Note",
-                    chordKeyLabel: "Root Key",
-                    selectedChordHeading: "Selected Chord",
-                    strumChord: "Strum Chord",
-                    notesPrefix: "Notes:",
-                    voicingPrefix: "Form:",
-                    openPosLabel: "Open Position",
-                    eBarreLabel: "6th-Str Barre (Fret",
-                    aBarreLabel: "5th-Str Barre (Fret",
-                    subModeVoicings: "Chords",
-                    subModeCaged: "CAGED",
-                    subModeProgressions: "Progressions",
-                    cagedRootLegend: "Root Note",
-                    cagedToneLegend: "Chord Tone",
-                    strumCagedBtn: "Strum CAGED Shape",
-                    cagedRootStrPrefix: "Root on String",
-                    cagedFretPrefix: "Fret",
-                    cagedTips: {
-                        C: "Moveable open C shape using your index finger as a barre nut. Roots sit on the 5th and 2nd strings.",
-                        A: "Classic 5th-string root barre chord. Index finger barres at the root fret while ring finger covers strings 4-3-2.",
-                        G: "Moveable open G shape with roots on the 6th, 3rd, and 1st strings. Great for connecting neck positions.",
-                        E: "The most versatile 6th-string root barre shape. Index finger barres across all 6 strings at the root fret.",
-                        D: "Moveable open D shape on the top four strings with roots on the 4th and 2nd strings. Bright upper-register voicing."
-                    },
-                    progSelectLabel: "Progression:",
-                    progMeterLabel: "Meter:",
-                    progClickOn: "Click",
-                    progClickOff: "Muted",
-                    progTapHint: "Tap any chord to hear it, or play along with Metronome",
-                    playProgBtn: "Play Progression + Metronome",
-                    stopProgBtn: "Stop Progression",
-                    progressionsList: {
-                        pop: {
-                            name: "Pop Anthem (I – V – vi – IV)",
-                            desc: "The most iconic progression in modern pop, rock, and acoustic hits."
-                        },
-                        fifties: {
-                            name: "Classic 50s (I – vi – IV – V)",
-                            desc: "Warm, nostalgic doo-wop and classic ballad progression."
-                        },
-                        emotional: {
-                            name: "Emotional Start (vi – IV – I – V)",
-                            desc: "Starts on the relative minor for an expressive, uplifting feel."
-                        },
-                        jazz: {
-                            name: "Jazz Turnaround (ii – V – I – vi)",
-                            desc: "Essential jazz, neo-soul, and bossa nova harmonic movement."
-                        },
-                        canon: {
-                            name: "Canon (I – V – vi – iii – IV – I – IV – V)",
-                            desc: "Timeless descending bassline progression inspired by Pachelbel's Canon."
-                        },
-                        blues: {
-                            name: "Blues Groove (I7 – IV7 – I7 – V7)",
-                            desc: "Core dominant-7th blues turnaround for jamming and rhythm."
-                        }
-                    },
-                    presets: {
-                        standard: "Standard (E2 A2 D3 G3 B3 E4)",
-                        dropD: "Drop D (D2 A2 D3 G3 B3 E4)",
-                        halfStepDown: "Half-Step Down (Eb2 Ab2 Db3 Gb3 Bb3 Eb4)",
-                        openG: "Open G (D2 G2 D3 G3 B3 D4)",
-                        chromatic: "Chromatic (All Notes)"
-                    }
-                }
-            };
+      const freqLbl = document.createElement('span');
+      freqLbl.className = 'string-freq';
+      freqLbl.textContent = freq;
 
-            const savedLang = safeStorage.get("lang", "th");
-            let currentLang = (savedLang === "en" || savedLang === "th") ? savedLang : "th";
-            function t(key) {
-                return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.th[key] || key;
-            }
+      const toneBtn = document.createElement('button');
+      toneBtn.type = 'button';
+      toneBtn.className = 'string-tone-btn';
+      toneBtn.innerHTML = '♪';
+      toneBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        playPluck(midi, 6.6);
+        toneBtn.classList.add('playing');
+        setTimeout(() => toneBtn.classList.remove('playing'), 900);
+      });
 
-            // =========================================================================
-            // 3. SHARED WEB AUDIO ENGINE & KARPLUS-STRONG PLUCKED STRING SYNTHESIS
-            // =========================================================================
-            const NOTE_SHARPS = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-            const DISPLAY_KEYS = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
-            const KEY_TO_PITCH_CLASS = {
-                "C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3,
-                "E": 4, "F": 5, "F#": 6, "Gb": 6, "G": 7, "G#": 8,
-                "Ab": 8, "A": 9, "A#": 10, "Bb": 10, "B": 11
-            };
+      box.appendChild(noteBtn);
+      box.appendChild(freqLbl);
+      box.appendChild(toneBtn);
+      grid.appendChild(box);
+    }
+  }
 
-            const savedKeyRaw = safeStorage.get("selectedKey", "C");
-            let sharedSelectedKey = (DISPLAY_KEYS.indexOf(savedKeyRaw) !== -1) ? savedKeyRaw : "C";
+  function applyLanguage() {
+    const t = I18N[state.lang];
+    document.getElementById('btnLangTh').classList.toggle('active', state.lang === 'th');
+    document.getElementById('btnLangEn').classList.toggle('active', state.lang === 'en');
+    document.getElementById('brandSub').textContent = t.brandSub;
+    document.getElementById('lblTuningMode').textContent = t.tuningMode;
+    if (!micStream) {
+      document.getElementById('tunerStatus').textContent = t.ready;
+      document.getElementById('btnMicText').textContent = t.micOn;
+    } else {
+      document.getElementById('btnMicText').textContent = t.micOff;
+    }
+    document.getElementById('lblTimeSig').textContent = t.timeSig;
+    document.getElementById('btnMetroText').textContent = metroTimer ? t.metroStop : t.metroStart;
+    document.getElementById('scaleNotesLabel').textContent = t.scaleNotes;
+    document.getElementById('scaleHint').textContent = t.scaleHint;
+    document.getElementById('subtabShapes').textContent = t.subShapes;
+    document.getElementById('subtabCaged').textContent = t.subCaged;
+    document.getElementById('subtabProg').textContent = t.subProg;
+    document.getElementById('navTuner').textContent = t.navTuner;
+    document.getElementById('navMetro').textContent = t.navMetro;
+    document.getElementById('navScale').textContent = t.navScale;
+    document.getElementById('navChord').textContent = t.navChord;
+    document.getElementById('settingsTitle').textContent = t.settingsTitle;
+    document.getElementById('lblA4').textContent = t.lblA4;
+    document.getElementById('lblHoldTime').textContent = t.lblHoldTime;
+    renderScale();
+    renderChordSubView();
+  }
 
-            let sharedAudioCtx = null;
-            const savedA4 = safeStorage.get("a4", 440);
-            let referenceA4Hz = (typeof savedA4 === "number" && savedA4 >= 432 && savedA4 <= 445) ? savedA4 : 440;
+  function switchTab(tabName) {
+    state.tab = tabName;
+    if (tabName !== 'chord') stopProgressionPractice();
+    document.querySelectorAll('.tab-panel').forEach(p => {
+      p.classList.toggle('active', p.id === `panel-${tabName}`);
+    });
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-tab') === tabName);
+    });
+  }
 
-            function ensureAudioContext() {
-                if (!sharedAudioCtx) {
-                    const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
-                    if (!AudioContextCtor) {
-                        throw new Error("AudioContext unsupported");
-                    }
-                    sharedAudioCtx = new AudioContextCtor();
-                }
-                if (sharedAudioCtx.state === "suspended") {
-                    sharedAudioCtx.resume().catch(function () {});
-                }
-                return sharedAudioCtx;
-            }
+  function init() {
+    const tuningSel = document.getElementById('tuningSelect');
+    TUNINGS.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = t.id;
+      opt.textContent = t.name;
+      tuningSel.appendChild(opt);
+    });
+    tuningSel.value = state.tuningId;
+    tuningSel.addEventListener('change', () => {
+      state.tuningId = tuningSel.value;
+      state.lockedString = null;
+      persist();
+      renderStrings();
+    });
 
-            function midiToFrequency(midiNote) {
-                return referenceA4Hz * Math.pow(2, (midiNote - 69) / 12);
-            }
+    document.getElementById('btnAutoLock').addEventListener('click', () => {
+      state.lockedString = null;
+      renderStrings();
+    });
 
-            function frequencyToMidiFloat(freq) {
-                return 69 + 12 * Math.log2(freq / referenceA4Hz);
-            }
+    document.getElementById('btnMicToggle').addEventListener('click', toggleMic);
 
-            function synthesizeGuitarString(frequency, durationSeconds, gainLevel, dampingFactor) {
-                try {
-                    const ctx = ensureAudioContext();
-                    const sampleRate = ctx.sampleRate;
-                    const dur = durationSeconds || 6.6;
-                    const vol = gainLevel || 0.42;
-                    const damping = dampingFactor || 0.9972;
+    document.getElementById('bpmDisplay').textContent = String(state.bpm);
+    document.getElementById('metroTimeSig').value = state.timeSig;
+    document.getElementById('metroSubdiv').value = String(state.subdiv);
+    renderBeatDots(getBeatsPerBar(state.timeSig), -1);
+    updatePendulumVisual(false);
 
-                    const bufferLength = Math.floor(sampleRate * dur);
-                    const audioBuffer = ctx.createBuffer(1, bufferLength, sampleRate);
-                    const channelData = audioBuffer.getChannelData(0);
+    document.getElementById('metroTimeSig').addEventListener('change', e => {
+      state.timeSig = e.target.value;
+      persist();
+      renderBeatDots(getBeatsPerBar(state.timeSig), -1);
+      if (metroTimer) startMetronome();
+    });
+    document.getElementById('metroSubdiv').addEventListener('change', e => {
+      state.subdiv = Number(e.target.value);
+      persist();
+      if (metroTimer) startMetronome();
+    });
+    document.getElementById('btnBpmMinus5').addEventListener('click', () => setBpm(state.bpm - 5));
+    document.getElementById('btnBpmMinus1').addEventListener('click', () => setBpm(state.bpm - 1));
+    document.getElementById('btnBpmPlus1').addEventListener('click', () => setBpm(state.bpm + 1));
+    document.getElementById('btnBpmPlus5').addEventListener('click', () => setBpm(state.bpm + 5));
+    document.getElementById('btnTapTempo').addEventListener('click', () => {
+      const now = performance.now();
+      if (!init._lastTap) {
+        init._lastTap = now;
+        return;
+      }
+      const delta = now - init._lastTap;
+      init._lastTap = now;
+      if (delta > 200 && delta < 2000) {
+        setBpm(60000 / delta);
+      }
+    });
+    document.getElementById('btnMetroToggle').addEventListener('click', () => {
+      if (metroTimer) stopMetronome();
+      else startMetronome();
+    });
 
-                    const periodSamples = Math.max(2, Math.round(sampleRate / frequency));
-                    const delayLine = new Float32Array(periodSamples);
+    document.getElementById('scaleKeySelect').addEventListener('change', e => {
+      state.scaleKey = Number(e.target.value);
+      persist();
+      renderScale();
+    });
+    document.getElementById('scaleTypeSelect').addEventListener('change', e => {
+      state.scaleType = e.target.value;
+      persist();
+      renderScale();
+    });
+    document.getElementById('btnPlayScale').addEventListener('click', () => {
+      ensureAudio();
+      const sc = SCALES[state.scaleType];
+      const baseMidi = 60 + state.scaleKey;
+      sc.intervals.forEach((iv, idx) => {
+        setTimeout(() => playPluck(baseMidi + iv, 0.85), idx * 240);
+      });
+    });
 
-                    let prevNoise = 0;
-                    for (let i = 0; i < periodSamples; i++) {
-                        const white = Math.random() * 2 - 1;
-                        prevNoise = 0.65 * white + 0.35 * prevNoise;
-                        delayLine[i] = prevNoise;
-                    }
+    document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-subtab') === state.chordSub);
+      btn.addEventListener('click', () => {
+        state.chordSub = btn.getAttribute('data-subtab');
+        persist();
+        document.querySelectorAll('.sub-tab-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-subtab') === state.chordSub);
+        });
+        renderChordSubView();
+      });
+    });
 
-                    let ptr = 0;
-                    for (let i = 0; i < bufferLength; i++) {
-                        const nextPtr = (ptr + 1) % periodSamples;
-                        const filtered = 0.5 * (delayLine[ptr] + delayLine[nextPtr]) * damping;
-                        delayLine[ptr] = filtered;
-                        channelData[i] = filtered;
-                        ptr = nextPtr;
-                    }
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
 
-                    const source = ctx.createBufferSource();
-                    source.buffer = audioBuffer;
+    const modal = document.getElementById('settingsModal');
+    const a4Sel = document.getElementById('a4Select');
+    a4Sel.value = String(state.a4);
+    document.getElementById('btnOpenSettings').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('btnCloseSettings').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('btnSaveSettings').addEventListener('click', () => {
+      state.a4 = Number(a4Sel.value) || 440;
+      persist();
+      renderStrings();
+      modal.classList.remove('open');
+    });
 
-                    const masterGain = ctx.createGain();
-                    const now = ctx.currentTime;
-                    masterGain.gain.setValueAtTime(vol, now);
-                    masterGain.gain.setValueAtTime(vol, now + dur * 0.72);
-                    masterGain.gain.exponentialRampToValueAtTime(0.0005, now + dur);
+    document.getElementById('btnLangTh').addEventListener('click', () => {
+      state.lang = 'th';
+      persist();
+      applyLanguage();
+    });
+    document.getElementById('btnLangEn').addEventListener('click', () => {
+      state.lang = 'en';
+      persist();
+      applyLanguage();
+    });
 
-                    source.connect(masterGain);
-                    masterGain.connect(ctx.destination);
-                    source.start(now);
-                } catch (e) {}
-            }
+    window.addEventListener('beforeunload', persist);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        persist();
+        stopMetronome();
+        stopProgressionPractice();
+      }
+    });
 
-            function playInTuneBellChime() {
-                try {
-                    const ctx = ensureAudioContext();
-                    const now = ctx.currentTime;
-                    [1046.5, 1318.51].forEach(function (freq, idx) {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = "sine";
-                        osc.frequency.setValueAtTime(freq, now + idx * 0.085);
+    renderStrings();
+    applyLanguage();
+  }
 
-                        gain.gain.setValueAtTime(0.001, now + idx * 0.085);
-                        gain.gain.linearRampToValueAtTime(0.11, now + idx * 0.085 + 0.02);
-                        gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.085 + 0.42);
-
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
-                        osc.start(now + idx * 0.085);
-                        osc.stop(now + idx * 0.085 + 0.45);
-                    });
-                } catch (e) {}
-            }
-
-            // =========================================================================
-            // 4. SETTINGS & ERROR HANDLING UI
-            // =========================================================================
-            const settingsPanelEl = document.getElementById("settingsPanel");
-            const toggleSettingsBtn = document.getElementById("toggleSettingsBtn");
-            const closeSettingsBtn = document.getElementById("closeSettingsBtn");
-            const a4SliderEl = document.getElementById("a4Slider");
-            const a4ValueDisplayEl = document.getElementById("a4ValueDisplay");
-            const resetA4Btn = document.getElementById("resetA4Btn");
-            const gateSliderEl = document.getElementById("gateSlider");
-            const gateValueDisplayEl = document.getElementById("gateValueDisplay");
-            const chimeToggleEl = document.getElementById("chimeToggle");
-            const errorBoxEl = document.getElementById("errorBox");
-            const errorTextEl = document.getElementById("errorText");
-            const dismissErrorBtn = document.getElementById("dismissErrorBtn");
-
-            const GATE_THRESHOLDS = [0.004, 0.011, 0.022, 0.038, 0.06];
-            const savedGate = safeStorage.get("noiseGate", 2);
-            const initialGateStep = (typeof savedGate === "number" && savedGate >= 1 && savedGate <= 5) ? savedGate : 2;
-            gateSliderEl.value = String(initialGateStep);
-            let rmsNoiseThreshold = GATE_THRESHOLDS[initialGateStep - 1] || 0.011;
-
-            a4SliderEl.value = String(referenceA4Hz);
-            a4ValueDisplayEl.textContent = referenceA4Hz + " Hz";
-
-            toggleSettingsBtn.addEventListener("click", function () {
-                settingsPanelEl.classList.toggle("hidden");
-            });
-            closeSettingsBtn.addEventListener("click", function () {
-                settingsPanelEl.classList.add("hidden");
-            });
-            dismissErrorBtn.addEventListener("click", function () {
-                errorBoxEl.classList.add("hidden");
-            });
-
-            function showAppError(msg) {
-                errorTextEl.textContent = msg;
-                errorBoxEl.classList.remove("hidden");
-            }
-
-            a4SliderEl.addEventListener("input", function () {
-                referenceA4Hz = parseInt(a4SliderEl.value, 10);
-                a4ValueDisplayEl.textContent = referenceA4Hz + " Hz";
-                safeStorage.set({ a4: referenceA4Hz });
-                renderGuitarStringButtons();
-            });
-
-            resetA4Btn.addEventListener("click", function () {
-                referenceA4Hz = 440;
-                a4SliderEl.value = "440";
-                a4ValueDisplayEl.textContent = "440 Hz";
-                safeStorage.set({ a4: 440 });
-                renderGuitarStringButtons();
-            });
-
-            gateSliderEl.addEventListener("input", function () {
-                const step = parseInt(gateSliderEl.value, 10);
-                const idx = step - 1;
-                rmsNoiseThreshold = GATE_THRESHOLDS[idx] || 0.011;
-                gateValueDisplayEl.textContent = t("gateLevels")[idx] || t("gateLevels")[1];
-                safeStorage.set({ noiseGate: step });
-            });
-
-            // =========================================================================
-            // 5. TAB 1: REAL-TIME GUITAR TUNER (YIN PITCH DETECTOR + SVG GAUGE)
-            // =========================================================================
-            const STRING_BADGE_COLORS = [
-                "from-rose-500 to-orange-500 text-white",
-                "from-amber-500 to-yellow-500 text-slate-950",
-                "from-emerald-500 to-teal-500 text-slate-950",
-                "from-cyan-500 to-sky-500 text-slate-950",
-                "from-blue-500 to-indigo-500 text-white",
-                "from-purple-500 to-pink-500 text-white"
-            ];
-
-            const TUNING_PRESETS = {
-                standard: {
-                    strings: [
-                        { num: 6, note: "E", octave: 2, midi: 40 },
-                        { num: 5, note: "A", octave: 2, midi: 45 },
-                        { num: 4, note: "D", octave: 3, midi: 50 },
-                        { num: 3, note: "G", octave: 3, midi: 55 },
-                        { num: 2, note: "B", octave: 3, midi: 59 },
-                        { num: 1, note: "E", octave: 4, midi: 64 }
-                    ]
-                },
-                dropD: {
-                    strings: [
-                        { num: 6, note: "D", octave: 2, midi: 38 },
-                        { num: 5, note: "A", octave: 2, midi: 45 },
-                        { num: 4, note: "D", octave: 3, midi: 50 },
-                        { num: 3, note: "G", octave: 3, midi: 55 },
-                        { num: 2, note: "B", octave: 3, midi: 59 },
-                        { num: 1, note: "E", octave: 4, midi: 64 }
-                    ]
-                },
-                halfStepDown: {
-                    strings: [
-                        { num: 6, note: "Eb", octave: 2, midi: 39 },
-                        { num: 5, note: "Ab", octave: 2, midi: 44 },
-                        { num: 4, note: "Db", octave: 3, midi: 49 },
-                        { num: 3, note: "Gb", octave: 3, midi: 54 },
-                        { num: 2, note: "Bb", octave: 3, midi: 58 },
-                        { num: 1, note: "Eb", octave: 4, midi: 63 }
-                    ]
-                },
-                openG: {
-                    strings: [
-                        { num: 6, note: "D", octave: 2, midi: 38 },
-                        { num: 5, note: "G", octave: 2, midi: 43 },
-                        { num: 4, note: "D", octave: 3, midi: 50 },
-                        { num: 3, note: "G", octave: 3, midi: 55 },
-                        { num: 2, note: "B", octave: 3, midi: 59 },
-                        { num: 1, note: "D", octave: 4, midi: 62 }
-                    ]
-                },
-                chromatic: {
-                    strings: []
-                }
-            };
-
-            const tuningSelectEl = document.getElementById("tuningSelect");
-            const tunerDisplayCardEl = document.getElementById("tunerDisplayCard");
-            const micStatusDotEl = document.getElementById("micStatusDot");
-            const micStatusTextEl = document.getElementById("micStatusText");
-            const targetModeBadgeEl = document.getElementById("targetModeBadge");
-            const gaugeTicksGroupEl = document.getElementById("gaugeTicksGroup");
-            const gaugeNeedleGroupEl = document.getElementById("gaugeNeedleGroup");
-            const gaugeNeedleLineEl = document.getElementById("gaugeNeedleLine");
-            const gaugeNeedleTipEl = document.getElementById("gaugeNeedleTip");
-            const gaugePivotDotEl = document.getElementById("gaugePivotDot");
-            const tuningAdviceEl = document.getElementById("tuningAdvice");
-            const inTuneHoldBarEl = document.getElementById("inTuneHoldBar");
-            const noteNameEl = document.getElementById("noteName");
-            const noteOctaveEl = document.getElementById("noteOctave");
-            const freqDisplayEl = document.getElementById("freqDisplay");
-            const centsDisplayEl = document.getElementById("centsDisplay");
-            const volumeBarEl = document.getElementById("volumeBar");
-            const stringsContainerEl = document.getElementById("stringsContainer");
-            const stringButtonsGridEl = document.getElementById("stringButtonsGrid");
-            const autoDetectBtnEl = document.getElementById("autoDetectBtn");
-            const micToggleBtnEl = document.getElementById("micToggleBtn");
-            const micBtnTextEl = document.getElementById("micBtnText");
-
-            const savedTuning = safeStorage.get("tuning", "standard");
-            let currentTuningKey = TUNING_PRESETS[savedTuning] ? savedTuning : "standard";
-            let lockedStringIndex = null;
-            let isMicRunning = false;
-            let micStream = null;
-            let micSourceNode = null;
-            let micAnalyserNode = null;
-            let tunerRafId = null;
-            let smoothedNeedleCents = 0;
-            let inTuneHoldStartMs = null;
-            let chimePlayedForLock = false;
-            let lastHoldTargetKey = "";
-            let silentFramesCount = 0;
-            const IN_TUNE_HOLD_DURATION_MS = 500;
-            const IN_TUNE_TOLERANCE_CENTS = 5;
-
-            function resetInTuneHoldProgress() {
-                inTuneHoldStartMs = null;
-                if (inTuneHoldBarEl) {
-                    inTuneHoldBarEl.style.width = "0%";
-                }
-            }
-
-            function buildGaugeTicks() {
-                if (!gaugeTicksGroupEl) return;
-                gaugeTicksGroupEl.innerHTML = "";
-                const cx = 160;
-                const cy = 145;
-                for (let c = -50; c <= 50; c += 5) {
-                    const angleDeg = (c / 50) * 68;
-                    const rad = (angleDeg - 90) * (Math.PI / 180);
-                    const isMajor = (c % 10 === 0);
-                    const rOuter = 132;
-                    const rInner = isMajor ? 116 : 122;
-
-                    const x1 = cx + rInner * Math.cos(rad);
-                    const y1 = cy + rInner * Math.sin(rad);
-                    const x2 = cx + rOuter * Math.cos(rad);
-                    const y2 = cy + rOuter * Math.sin(rad);
-
-                    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-                    line.setAttribute("x1", x1.toFixed(1));
-                    line.setAttribute("y1", y1.toFixed(1));
-                    line.setAttribute("x2", x2.toFixed(1));
-                    line.setAttribute("y2", y2.toFixed(1));
-                    line.setAttribute("stroke", c === 0 ? "#10b981" : (isMajor ? "#cbd5e1" : "#475569"));
-                    line.setAttribute("stroke-width", c === 0 ? "3" : (isMajor ? "2" : "1.2"));
-                    line.setAttribute("stroke-linecap", "round");
-                    gaugeTicksGroupEl.appendChild(line);
-                }
-            }
-
-            function updateGaugeNeedle(centsVal, isActiveSignal) {
-                const clamped = Math.max(-50, Math.min(50, centsVal));
-                const deg = (clamped / 50) * 68;
-                gaugeNeedleGroupEl.setAttribute("transform", "rotate(" + deg.toFixed(2) + " 160 145)");
-
-                let strokeColor = "#94a3b8";
-                if (isActiveSignal) {
-                    if (Math.abs(clamped) <= IN_TUNE_TOLERANCE_CENTS) {
-                        strokeColor = "#10b981";
-                    } else if (clamped < 0) {
-                        strokeColor = "#fbbf24";
-                    } else {
-                        strokeColor = "#fb7185";
-                    }
-                }
-                gaugeNeedleLineEl.setAttribute("stroke", strokeColor);
-                gaugeNeedleTipEl.setAttribute("fill", strokeColor);
-                gaugePivotDotEl.setAttribute("fill", strokeColor);
-            }
-
-            function populateTuningDropdown() {
-                const prev = currentTuningKey;
-                tuningSelectEl.innerHTML = "";
-                const keys = ["standard", "dropD", "halfStepDown", "openG", "chromatic"];
-                keys.forEach(function (k) {
-                    const opt = document.createElement("option");
-                    opt.value = k;
-                    opt.textContent = t("presets")[k];
-                    tuningSelectEl.appendChild(opt);
-                });
-                tuningSelectEl.value = prev;
-            }
-
-            function updateTargetBadgeUI() {
-                const preset = TUNING_PRESETS[currentTuningKey];
-                if (lockedStringIndex !== null && preset && preset.strings[lockedStringIndex]) {
-                    const s = preset.strings[lockedStringIndex];
-                    targetModeBadgeEl.textContent = t("lockedTargetPrefix") + " " + s.note + s.octave;
-                    targetModeBadgeEl.className = "px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold text-[10px] border border-amber-400/50 shrink-0";
-                    autoDetectBtnEl.classList.remove("hidden");
-                } else {
-                    targetModeBadgeEl.textContent = t("autoDetectBadge");
-                    targetModeBadgeEl.className = "px-2.5 py-0.5 rounded-full bg-emerald-950/70 text-emerald-300 font-semibold text-[10px] border border-emerald-500/40 shrink-0";
-                    autoDetectBtnEl.classList.add("hidden");
-                }
-            }
-
-            function renderGuitarStringButtons() {
-                const preset = TUNING_PRESETS[currentTuningKey];
-                if (!preset || preset.strings.length === 0) {
-                    stringsContainerEl.classList.add("hidden");
-                    return;
-                }
-                stringsContainerEl.classList.remove("hidden");
-                stringButtonsGridEl.innerHTML = "";
-
-                preset.strings.forEach(function (strObj, idx) {
-                    const isLocked = lockedStringIndex === idx;
-                    const freq = midiToFrequency(strObj.midi);
-                    const badgeColor = STRING_BADGE_COLORS[idx] || STRING_BADGE_COLORS[0];
-
-                    const card = document.createElement("div");
-                    card.className = "flex flex-col items-center justify-between p-1 rounded-xl border transition-all " + (
-                        isLocked
-                            ? "bg-emerald-950/75 border-emerald-400 shadow-md shadow-emerald-950/60 scale-[1.03]"
-                            : "bg-studio-card/90 border-studio-border hover:border-slate-500"
-                    );
-
-                    const lockBtn = document.createElement("button");
-                    lockBtn.type = "button";
-                    lockBtn.className = "w-full flex flex-col items-center text-center focus:outline-none";
-                    lockBtn.innerHTML =
-                        '<span class="px-1.5 py-0.2 rounded-full text-[9px] font-extrabold bg-gradient-to-r ' + badgeColor + '">#' + strObj.num + "</span>" +
-                        '<span class="font-mono text-sm sm:text-base font-extrabold text-white leading-tight mt-0.5">' + strObj.note + '<sub class="text-[9px] text-cyan-300">' + strObj.octave + "</sub></span>" +
-                        '<span class="font-mono text-[8px] sm:text-[9px] text-slate-400 leading-none">' + freq.toFixed(0) + "Hz</span>";
-
-                    lockBtn.addEventListener("click", function () {
-                        lockedStringIndex = (lockedStringIndex === idx) ? null : idx;
-                        chimePlayedForLock = false;
-                        updateTargetBadgeUI();
-                        renderGuitarStringButtons();
-                    });
-
-                    const speakerBtn = document.createElement("button");
-                    speakerBtn.type = "button";
-                    speakerBtn.title = "Play 6.6s reference tone";
-                    speakerBtn.className = "mt-1 w-full py-1 rounded-lg bg-gradient-to-r from-cyan-950/90 to-slate-900 hover:from-emerald-600/40 hover:to-cyan-600/40 border border-cyan-500/35 text-cyan-300 hover:text-white flex items-center justify-center transition active:scale-95";
-                    speakerBtn.innerHTML =
-                        '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
-                        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>' +
-                        "</svg>";
-
-                    speakerBtn.addEventListener("click", function (ev) {
-                        ev.stopPropagation();
-                        synthesizeGuitarString(freq, 6.6, 0.44, 0.9975);
-                    });
-
-                    card.appendChild(lockBtn);
-                    card.appendChild(speakerBtn);
-                    stringButtonsGridEl.appendChild(card);
-                });
-            }
-
-            // YIN Fundamental Frequency Pitch Detection (60 Hz – 1100 Hz)
-            function detectPitchYin(buffer, sampleRate) {
-                const n = buffer.length;
-                let rmsSum = 0;
-                for (let i = 0; i < n; i++) {
-                    rmsSum += buffer[i] * buffer[i];
-                }
-                const rms = Math.sqrt(rmsSum / n);
-                if (rms < rmsNoiseThreshold) {
-                    return { frequency: -1, rms: rms };
-                }
-
-                const minPeriod = Math.floor(sampleRate / 1100);
-                const maxPeriod = Math.min(Math.floor(sampleRate / 60), Math.floor(n / 2));
-                if (maxPeriod <= minPeriod) {
-                    return { frequency: -1, rms: rms };
-                }
-
-                const yinBuffer = new Float32Array(maxPeriod + 1);
-                for (let tau = 1; tau <= maxPeriod; tau++) {
-                    let diffSum = 0;
-                    for (let i = 0; i < maxPeriod; i++) {
-                        const d = buffer[i] - buffer[i + tau];
-                        diffSum += d * d;
-                    }
-                    yinBuffer[tau] = diffSum;
-                }
-
-                yinBuffer[0] = 1;
-                let runningSum = 0;
-                for (let tau = 1; tau <= maxPeriod; tau++) {
-                    runningSum += yinBuffer[tau];
-                    yinBuffer[tau] = runningSum > 0 ? (yinBuffer[tau] * tau) / runningSum : 1;
-                }
-
-                const threshold = 0.16;
-                let tauEstimate = -1;
-                for (let tau = minPeriod; tau < maxPeriod; tau++) {
-                    if (yinBuffer[tau] < threshold) {
-                        while (tau + 1 < maxPeriod && yinBuffer[tau + 1] < yinBuffer[tau]) {
-                            tau++;
-                        }
-                        tauEstimate = tau;
-                        break;
-                    }
-                }
-
-                if (tauEstimate === -1) {
-                    return { frequency: -1, rms: rms };
-                }
-
-                let betterTau = tauEstimate;
-                if (tauEstimate > 1 && tauEstimate < maxPeriod - 1) {
-                    const s0 = yinBuffer[tauEstimate - 1];
-                    const s1 = yinBuffer[tauEstimate];
-                    const s2 = yinBuffer[tauEstimate + 1];
-                    const denom = 2 * (2 * s1 - s2 - s0);
-                    if (Math.abs(denom) > 1e-6) {
-                        betterTau = tauEstimate + (s2 - s0) / denom;
-                    }
-                }
-
-                const detectedFreq = sampleRate / betterTau;
-                if (detectedFreq < 60 || detectedFreq > 1100) {
-                    return { frequency: -1, rms: rms };
-                }
-                return { frequency: detectedFreq, rms: rms };
-            }
-
-            function updateTunerDisplayFromPitch(freq) {
-                const preset = TUNING_PRESETS[currentTuningKey];
-                let targetMidi = null;
-    
+  init();
+})();
+</script>
+</body>
+</html>
