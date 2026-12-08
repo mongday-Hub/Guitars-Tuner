@@ -196,16 +196,20 @@
         <button type="button" id="dismissErrorBtn" class="text-xs font-semibold text-rose-200 hover:text-white px-2 py-1 rounded-lg bg-rose-900/70 shrink-0">ปิด</button>
     </div>
 
-    <!-- Middle Main Workspace -->
+    <!-- Middle Main Workspace (flex: 1, min-height: 0, overflow: hidden) -->
     <div class="w-full max-w-2xl flex-1 min-h-0 flex flex-col justify-between overflow-hidden my-1.5">
 
-        <!-- TAB 1: GUITAR TUNER -->
+        <!-- ========================================================================
+             TAB 1: GUITAR TUNER
+             ======================================================================== -->
         <main id="tab-tuner" class="tab-panel w-full h-full min-h-0 flex flex-col justify-between gap-1.5 overflow-hidden">
+            <!-- Tuning Preset Selector -->
             <div class="w-full max-w-lg mx-auto shrink-0 flex items-center justify-between gap-2 bg-studio-panel px-2.5 py-1.5 rounded-xl border border-emerald-500/35 shadow">
                 <label id="tuningModeLabel" for="tuningSelect" class="text-[11px] sm:text-xs font-semibold text-emerald-300 whitespace-nowrap">โหมดตั้งสาย:</label>
                 <select id="tuningSelect" class="flex-1 min-w-0 bg-studio-card text-white text-xs sm:text-sm font-semibold rounded-lg px-2.5 py-1.5 border border-studio-border focus:outline-none focus:border-emerald-400 truncate"></select>
             </div>
 
+            <!-- Gauge & Pitch Readout Card -->
             <div id="tunerDisplayCard" class="w-full max-w-lg mx-auto flex-1 min-h-0 flex flex-col items-center justify-between bg-gradient-to-b from-studio-panel to-[#0e1729] rounded-2xl border-2 border-emerald-500/35 px-3 py-2 sm:p-3.5 shadow-xl transition-all duration-300 overflow-hidden">
                 <div class="w-full shrink-0 flex justify-between items-center text-[11px] text-slate-300">
                     <div class="flex items-center gap-1.5 min-w-0">
@@ -217,6 +221,7 @@
                     </div>
                 </div>
 
+                <!-- Responsive SVG Semicircular Gauge (-50 to +50 Cents) -->
                 <div class="w-full flex-1 min-h-[78px] max-h-[155px] flex items-center justify-center my-0.5">
                     <svg id="tunerGaugeSvg" viewBox="0 0 320 165" class="w-full h-full max-w-[320px] overflow-visible">
                         <defs>
@@ -235,27 +240,36 @@
                                 </feMerge>
                             </filter>
                         </defs>
+                        <!-- Background Track Arc -->
                         <path d="M 35 145 A 125 125 0 0 1 285 145" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round" />
+                        <!-- Colored Gradient Arc -->
                         <path d="M 35 145 A 125 125 0 0 1 285 145" fill="none" stroke="url(#gaugeArcGrad)" stroke-width="7" stroke-linecap="round" opacity="0.9" />
+                        <!-- Center In-Tune Target Zone -->
                         <path d="M 151 20.5 A 125 125 0 0 1 169 20.5" fill="none" stroke="#10b981" stroke-width="15" stroke-linecap="round" opacity="0.55" />
+                        <!-- Tick Marks Group (Populated via JS) -->
                         <g id="gaugeTicksGroup"></g>
+                        <!-- Scale Labels -->
                         <text x="26" y="160" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">-50</text>
                         <text x="160" y="11" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" text-anchor="middle">0</text>
                         <text x="294" y="160" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">+50</text>
+                        <!-- Rotating Needle Group -->
                         <g id="gaugeNeedleGroup" transform="rotate(0 160 145)" filter="url(#needleGlow)">
                             <line id="gaugeNeedleLine" x1="160" y1="145" x2="160" y2="27" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
                             <circle id="gaugeNeedleTip" cx="160" cy="27" r="4.5" fill="#94a3b8" />
                         </g>
+                        <!-- Pivot Cap -->
                         <circle cx="160" cy="145" r="11" fill="#0f172a" stroke="#38bdf8" stroke-width="3" />
                         <circle id="gaugePivotDot" cx="160" cy="145" r="4.5" fill="#94a3b8" />
                     </svg>
                 </div>
 
+                <!-- Note Readout & Guidance Pill -->
                 <div class="shrink-0 flex flex-col items-center -mt-1 z-10 w-full">
                     <div id="tuningAdvice" class="h-6 flex items-center justify-center px-3 py-0.5 rounded-full text-[11px] font-bold tracking-wide mb-0.5 transition-all duration-200 text-cyan-200 bg-cyan-950/60 border border-cyan-500/30 truncate max-w-full">
                         เปิดไมโครโฟนเพื่อเริ่มตั้งสาย
                     </div>
 
+                    <!-- 0.5s In-Tune Hold Confirmation Progress Bar -->
                     <div class="w-36 sm:w-44 h-1.5 bg-slate-800/90 rounded-full overflow-hidden mb-1 border border-slate-700/60" title="0.5s Hold-to-Confirm">
                         <div id="inTuneHoldBar" class="h-full w-0 bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300 transition-all duration-75 rounded-full"></div>
                     </div>
@@ -278,6 +292,7 @@
                     </div>
                 </div>
 
+                <!-- Input Signal Level Bar -->
                 <div class="w-full shrink-0 mt-1.5 flex items-center gap-2">
                     <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
@@ -288,6 +303,7 @@
                 </div>
             </div>
 
+            <!-- 6 Color-Coded Guitar String Buttons with Speaker Icons -->
             <div id="stringsContainer" class="w-full max-w-lg mx-auto shrink-0 bg-studio-panel rounded-2xl border border-studio-border px-2.5 py-2 shadow">
                 <div class="flex items-center justify-between mb-1 px-0.5">
                     <span id="stringsSectionLabel" class="text-[11px] font-semibold text-slate-200 truncate">สายกีตาร์ (แตะล็อกสาย / กดลำโพงฟังเสียง 6.6s)</span>
@@ -298,6 +314,7 @@
                 <div id="stringButtonsGrid" class="grid grid-cols-6 gap-1 sm:gap-1.5"></div>
             </div>
 
+            <!-- Large Microphone Start/Stop Button -->
             <div class="w-full max-w-lg mx-auto shrink-0">
                 <button type="button" id="micToggleBtn" class="w-full py-2.5 sm:py-3 px-4 rounded-xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 shadow-lg shadow-emerald-950/70 flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
                     <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -308,9 +325,12 @@
             </div>
         </main>
 
-        <!-- TAB 2: ANALOG PENDULUM METRONOME -->
+        <!-- ========================================================================
+             TAB 2: ANALOG PENDULUM METRONOME
+             ======================================================================== -->
         <section id="tab-metronome" class="tab-panel hidden w-full h-full min-h-0 flex flex-col justify-between gap-2 overflow-hidden">
             <div class="w-full max-w-lg mx-auto h-full min-h-0 bg-gradient-to-b from-studio-panel to-[#181526] rounded-2xl border-2 border-amber-500/35 p-3 sm:p-4 shadow-xl flex flex-col justify-between gap-2 overflow-hidden">
+                <!-- Tempo Display -->
                 <div class="shrink-0 flex flex-col items-center text-center">
                     <div class="flex items-center gap-2">
                         <span id="metroTempoHeading" class="text-[11px] font-bold uppercase tracking-wider text-amber-300">ความเร็ว (TEMPO)</span>
@@ -323,6 +343,7 @@
                     <span id="bpmMarking" class="text-xs font-medium text-orange-300">Allegro</span>
                 </div>
 
+                <!-- Analog Pendulum Metronome Dial -->
                 <div id="pendulumDialWrapper" class="w-full flex-1 min-h-[115px] max-h-[185px] flex items-center justify-center relative my-0.5">
                     <svg id="pendulumDialSvg" viewBox="0 0 320 185" class="w-full h-full max-w-[320px] overflow-visible">
                         <defs>
@@ -344,11 +365,17 @@
                             </filter>
                         </defs>
 
+                        <!-- Metronome Trapezoid Housing Silhouette -->
                         <path d="M 118 22 L 202 22 L 236 168 L 84 168 Z" fill="url(#pendulumBodyGrad)" stroke="#334155" stroke-width="2" />
+
+                        <!-- Curved Swing Scale Arc -->
                         <path d="M 65 72 A 135 135 0 0 1 255 72" fill="none" stroke="#1e293b" stroke-width="10" stroke-linecap="round" />
                         <path d="M 65 72 A 135 135 0 0 1 255 72" fill="none" stroke="url(#pendulumArcGrad)" stroke-width="4.5" stroke-linecap="round" opacity="0.9" />
+
+                        <!-- Tick Marks Group (Populated via JS) -->
                         <g id="pendulumTicksGroup"></g>
 
+                        <!-- Beat Counter Badge & LED Dots inside Dial -->
                         <g id="metroBeatBadgeGroup">
                             <circle id="metroBeatBadgeCircle" cx="160" cy="66" r="18" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" />
                             <text id="metroBeatBadgeText" x="160" y="72" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="16" font-weight="800" text-anchor="middle">1</text>
@@ -356,8 +383,10 @@
                         </g>
                         <g id="metroLedDotsGroup"></g>
 
+                        <!-- Swinging Pendulum Arm & Sliding Tempo Weight (Pivot at 160, 162) -->
                         <g id="pendulumArmGroup" transform="rotate(0 160 162)" filter="url(#pendulumGlow)">
                             <line id="pendulumRodLine" x1="160" y1="162" x2="160" y2="24" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" />
+                            <!-- Sliding Weight Block (Moves along rod based on BPM) -->
                             <g id="pendulumWeightGroup" transform="translate(0, 25)">
                                 <polygon points="149,54 171,54 168,72 152,72" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5" />
                                 <line x1="152" y1="63" x2="168" y2="63" stroke="#0f172a" stroke-width="1.5" />
@@ -365,11 +394,13 @@
                             <circle cx="160" cy="24" r="4" fill="#fde68a" />
                         </g>
 
+                        <!-- Bottom Pivot Base -->
                         <rect x="78" y="158" width="164" height="16" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8" />
                         <circle id="pendulumPivotCap" cx="160" cy="162" r="9" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5" />
                     </svg>
                 </div>
 
+                <!-- BPM Slider & Fine-Tune Buttons (-5, -1, +1, +5) -->
                 <div class="shrink-0 flex flex-col gap-1 bg-studio-card/85 px-2.5 py-2 rounded-xl border border-amber-500/25">
                     <div class="flex items-center justify-between gap-1.5">
                         <button type="button" id="bpmMinus5Btn" class="px-2 h-10 rounded-xl bg-slate-900 hover:bg-amber-900/40 border border-amber-500/35 text-amber-300 font-mono text-xs font-extrabold active:scale-95 transition shrink-0" aria-label="Decrease 5 BPM">-5</button>
@@ -388,6 +419,7 @@
                     </div>
                 </div>
 
+                <!-- Time Signature & Subdivision Selectors -->
                 <div class="shrink-0 grid grid-cols-2 gap-2">
                     <div class="bg-studio-card/85 p-2.5 rounded-xl border border-studio-border flex flex-col gap-1">
                         <label id="timeSigLabel" for="timeSigSelect" class="text-[11px] font-semibold text-amber-200 truncate">ห้องจังหวะ</label>
@@ -400,6 +432,7 @@
                     </div>
                 </div>
 
+                <!-- Tap Tempo & Start/Stop Buttons -->
                 <div class="shrink-0 grid grid-cols-3 gap-2">
                     <button type="button" id="tapTempoBtn" class="py-3 px-2 rounded-xl font-bold text-xs sm:text-sm text-amber-200 bg-gradient-to-r from-amber-900/50 to-orange-900/50 hover:from-amber-800/60 hover:to-orange-800/60 border border-amber-400/50 flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
                         <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -418,9 +451,12 @@
             </div>
         </section>
 
-        <!-- TAB 3: SCALE EXPLORER -->
+        <!-- ========================================================================
+             TAB 3: SCALE EXPLORER
+             ======================================================================== -->
         <section id="tab-scale" class="tab-panel hidden w-full h-full min-h-0 flex flex-col justify-between gap-1.5 overflow-hidden">
             <div class="w-full h-full min-h-0 bg-gradient-to-b from-studio-panel to-[#19122b] rounded-2xl border-2 border-purple-500/35 p-2.5 sm:p-3.5 shadow-xl flex flex-col justify-between gap-1.5 overflow-hidden">
+                <!-- Key Pills & Scale Type Selector -->
                 <div class="shrink-0 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                     <div>
                         <div class="flex items-center justify-between mb-1">
@@ -455,6 +491,7 @@
                     </div>
                 </div>
 
+                <!-- Scale Notes Summary Bar -->
                 <div class="shrink-0 bg-studio-card/90 rounded-xl border border-purple-500/30 px-3 py-1.5 flex items-center justify-between gap-2">
                     <div class="min-w-0">
                         <div class="text-[11px] text-slate-300 truncate"><span id="scaleNotesHeading">โน้ตในสเกล</span> <span id="scaleTitleLabel" class="text-pink-400 font-bold"></span></div>
@@ -463,6 +500,7 @@
                     <div id="scaleIntervalsDisplay" class="font-mono text-[10px] sm:text-xs text-purple-300 shrink-0 text-right"></div>
                 </div>
 
+                <!-- Interactive Horizontal 6-String Fretboard (Frets 0-12) -->
                 <div class="flex-1 min-h-0 bg-studio-bg/95 rounded-xl border border-studio-border p-2 flex flex-col justify-between overflow-x-auto overflow-y-hidden no-scrollbar">
                     <div class="shrink-0 flex items-center justify-between text-[10px] text-slate-300 mb-1 px-0.5">
                         <span id="fretHintText" class="truncate">คอฟริตกีตาร์ (Frets 0–12) • แตะจุดโน้ตเพื่อฟังเสียง</span>
@@ -474,6 +512,7 @@
                     <div id="scaleFretboardContainer" class="flex-1 min-h-0 min-w-[600px] flex flex-col justify-center"></div>
                 </div>
 
+                <!-- Play Scale Buttons -->
                 <div class="shrink-0 grid grid-cols-3 gap-2">
                     <button type="button" id="playScaleAscBtn" class="col-span-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-md transition active:scale-95">
                         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -488,18 +527,23 @@
             </div>
         </section>
 
-        <!-- TAB 4: CHORD LIBRARY, CAGED SYSTEM & CHORD PROGRESSIONS -->
+        <!-- ========================================================================
+             TAB 4: CHORD LIBRARY, CAGED SYSTEM & CHORD PROGRESSIONS
+             ======================================================================== -->
         <section id="tab-chord" class="tab-panel hidden w-full h-full min-h-0 flex flex-col justify-between gap-1.5 overflow-hidden">
             <div class="w-full max-w-lg mx-auto h-full min-h-0 bg-gradient-to-b from-studio-panel to-[#0e1a2e] rounded-2xl border-2 border-sky-500/35 p-2.5 sm:p-3.5 shadow-xl flex flex-col justify-between gap-1.5 overflow-hidden">
+                <!-- Root Key & Chord Sub-Mode Switcher -->
                 <div class="shrink-0 flex flex-col gap-1.5">
                     <div class="flex items-center justify-between gap-1.5">
                         <label id="chordKeyLabel" class="text-[11px] font-bold text-sky-300 shrink-0">เลือกคีย์ (Root Key)</label>
+                        <!-- 3 Sub-Views: Voicings / CAGED / Progressions -->
                         <div class="flex items-center bg-studio-bg p-0.5 rounded-xl border border-sky-500/35 shrink-0" role="group">
                             <button type="button" data-chordmode="voicings" class="chord-submode-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition bg-gradient-to-r from-sky-500 to-cyan-500 text-slate-950 shadow">จับคอร์ด</button>
                             <button type="button" data-chordmode="caged" class="chord-submode-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition text-slate-300 hover:text-white">ระบบ CAGED</button>
                             <button type="button" data-chordmode="progressions" class="chord-submode-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition text-slate-300 hover:text-white">ทางคอร์ด</button>
                         </div>
                     </div>
+                    <!-- 12 Root Key Buttons -->
                     <div id="chordKeyButtons" class="grid grid-cols-6 sm:grid-cols-12 gap-1"></div>
                 </div>
 
@@ -524,6 +568,7 @@
                         </div>
                     </div>
 
+                    <!-- Crisp SVG Chord Diagram & Info Card -->
                     <div class="flex-1 min-h-0 grid grid-cols-12 gap-2 items-center bg-studio-card/85 rounded-xl border border-sky-500/25 px-2.5 py-1.5 overflow-hidden">
                         <div class="col-span-7 h-full min-h-0 flex flex-col items-center justify-center">
                             <div id="chordDiagramContainer" class="w-full h-full max-w-[205px] max-h-[225px] flex items-center justify-center"></div>
@@ -550,6 +595,7 @@
 
                 <!-- SUB-VIEW B: CAGED SYSTEM CHORD GUIDE -->
                 <div id="chordSubView-caged" class="chord-subview hidden flex-1 min-h-0 flex flex-col justify-between gap-1.5 overflow-hidden">
+                    <!-- CAGED Shape Pills + Major/Minor Toggle -->
                     <div class="shrink-0 flex items-center justify-between gap-1.5">
                         <div id="cagedShapeButtons" class="flex-1 grid grid-cols-5 gap-1"></div>
                         <div class="flex items-center bg-studio-bg p-0.5 rounded-xl border border-amber-500/35 shrink-0">
@@ -558,6 +604,7 @@
                         </div>
                     </div>
 
+                    <!-- CAGED SVG Diagram (Root notes highlighted in Amber) & Explanation -->
                     <div class="flex-1 min-h-0 grid grid-cols-12 gap-2 items-center bg-studio-card/85 rounded-xl border border-amber-500/30 px-2.5 py-1.5 overflow-hidden">
                         <div class="col-span-6 h-full min-h-0 flex flex-col items-center justify-center">
                             <div id="cagedDiagramContainer" class="w-full h-full max-w-[195px] max-h-[215px] flex items-center justify-center"></div>
@@ -588,12 +635,15 @@
 
                 <!-- SUB-VIEW C: DIATONIC CHORD PROGRESSIONS PER KEY -->
                 <div id="chordSubView-progressions" class="chord-subview hidden flex-1 min-h-0 flex flex-col justify-between gap-1.5 overflow-hidden">
+                    <!-- Progression Selector -->
                     <div class="shrink-0 flex items-center justify-between gap-2">
                         <label id="progSelectLabel" for="progressionSelect" class="text-[11px] font-bold text-cyan-300 shrink-0">ทางคอร์ด:</label>
                         <select id="progressionSelect" class="flex-1 min-w-0 bg-studio-card text-white text-xs font-semibold rounded-xl px-2.5 py-1.5 border border-studio-border focus:outline-none focus:border-cyan-400 truncate"></select>
                     </div>
 
+                    <!-- Metronome Sync Practice Bar (4/4, 3/4, 2/4 + BPM + Click Toggle + Beat LEDs) -->
                     <div class="shrink-0 bg-studio-bg/95 rounded-xl border border-amber-500/35 px-2.5 py-1.5 flex items-center justify-between gap-1.5">
+                        <!-- Time Signature 4/4, 3/4, 2/4 -->
                         <div class="flex items-center gap-1 shrink-0">
                             <span id="progMeterLabel" class="text-[10px] font-bold text-amber-300 hidden sm:inline">จังหวะ:</span>
                             <select id="progTimeSigSelect" aria-label="Progression Time Signature" class="bg-studio-card text-amber-200 font-mono text-[11px] font-extrabold rounded-lg px-1.5 py-1 border border-amber-500/40 focus:outline-none">
@@ -603,14 +653,17 @@
                             </select>
                         </div>
 
+                        <!-- Quick -5 / BPM / +5 Synced with Metronome -->
                         <div class="flex items-center gap-1 shrink-0">
                             <button type="button" id="progBpmMinus5Btn" class="px-1.5 py-0.5 rounded bg-studio-card hover:bg-amber-900/50 border border-amber-500/35 text-amber-300 font-mono text-[10px] font-extrabold active:scale-95">-5</button>
                             <span id="progBpmDisplay" class="font-mono text-xs font-extrabold text-amber-300 min-w-[46px] text-center">120</span>
                             <button type="button" id="progBpmPlus5Btn" class="px-1.5 py-0.5 rounded bg-studio-card hover:bg-amber-900/50 border border-amber-500/35 text-amber-300 font-mono text-[10px] font-extrabold active:scale-95">+5</button>
                         </div>
 
+                        <!-- Live Beat LED Dots -->
                         <div id="progBeatLeds" class="flex items-center gap-1 px-1 shrink-0" aria-label="Progression Beat Indicator"></div>
 
+                        <!-- Metronome Click Toggle -->
                         <button type="button" id="progClickToggleBtn" class="px-2 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[10px] font-bold flex items-center gap-1 active:scale-95 shrink-0" title="Toggle Metronome Click">
                             <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
@@ -619,6 +672,7 @@
                         </button>
                     </div>
 
+                    <!-- Progression Description & Interactive Chord Sequence Cards -->
                     <div class="flex-1 min-h-0 bg-studio-card/85 rounded-xl border border-cyan-500/25 p-2 flex flex-col justify-between overflow-hidden">
                         <div class="shrink-0 flex items-center justify-between gap-2">
                             <span id="progTitleText" class="text-xs font-extrabold text-cyan-300 truncate">Pop Anthem (I – V – vi – IV)</span>
@@ -626,11 +680,13 @@
                         </div>
                         <p id="progDescText" class="shrink-0 text-[10px] sm:text-[11px] text-slate-300 leading-tight truncate">ทางคอร์ดยอดนิยมตลอดกาล ฟังติดหู เล่นได้กับเพลงป๊อปและร็อกมากมาย</p>
 
+                        <!-- Interactive Chord Step Cards (Tap any card to hear it strummed) -->
                         <div id="progressionCardsGrid" class="flex-1 min-h-0 grid grid-cols-4 gap-1.5 my-1 items-center"></div>
 
                         <div id="progTapHint" class="shrink-0 text-center text-[10px] text-slate-400 truncate">แตะคอร์ดเพื่อฟังเสียง หรือกดเล่นอัตโนมัติพร้อม Metronome</div>
                     </div>
 
+                    <!-- Play / Stop Progression Sequence Button -->
                     <div class="shrink-0">
                         <button type="button" id="playProgressionBtn" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 shadow-lg shadow-teal-950/70 flex items-center justify-center gap-2 transition active:scale-[0.98]">
                             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -646,7 +702,7 @@
 
     </div>
 
-    <!-- Bottom 4-Tab Colorful Navigation Bar -->
+    <!-- Bottom 4-Tab Colorful Navigation Bar (Large 26px+ Icons + Safe-Area Padding) -->
     <nav aria-label="Main Menu" class="w-full max-w-2xl shrink-0 grid grid-cols-4 gap-1.5 bg-studio-panel/95 backdrop-blur p-1 rounded-2xl border border-studio-border shadow-xl">
         <button type="button" data-tab="tuner" class="nav-tab-btn active flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 py-1.5 px-1 rounded-xl border border-transparent text-slate-400 hover:text-emerald-300 text-[11px] sm:text-sm font-bold transition-all">
             <svg class="w-[26px] h-[26px] shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -678,7 +734,9 @@
         (function () {
             "use strict";
 
-            // 0. SAFE PERSISTENT STORAGE HELPER
+            // =========================================================================
+            // 0. SAFE PERSISTENT STORAGE HELPER (WebView / APK / Incognito Safe)
+            // =========================================================================
             const STORAGE_KEY = "pro_guitar_studio_prefs_v2";
             const safeStorage = {
                 getAll: function () {
@@ -700,11 +758,15 @@
                         const current = this.getAll();
                         const merged = Object.assign({}, current, patch);
                         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-                    } catch (e) {}
+                    } catch (e) {
+                        // Ignore storage quota or WebView private mode errors
+                    }
                 }
             };
 
-            // 1. PWA SERVICE WORKER REGISTRATION
+            // =========================================================================
+            // 1. PWA SERVICE WORKER REGISTRATION (SAFE & NON-BLOCKING)
+            // =========================================================================
             try {
                 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
                     window.addEventListener("load", function () {
@@ -713,7 +775,9 @@
                 }
             } catch (e) {}
 
-            // 2. BILINGUAL DICTIONARY
+            // =========================================================================
+            // 2. BILINGUAL DICTIONARY (THAI / ENGLISH)
+            // =========================================================================
             const TRANSLATIONS = {
                 th: {
                     headerSubtitle: "ตั้งสาย • เมโทรนอม • สเกล • คอร์ด",
@@ -963,7 +1027,9 @@
                 return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.th[key] || key;
             }
 
-            // 3. SHARED WEB AUDIO ENGINE & KARPLUS-STRONG SYNTHESIS
+            // =========================================================================
+            // 3. SHARED WEB AUDIO ENGINE & KARPLUS-STRONG PLUCKED STRING SYNTHESIS
+            // =========================================================================
             const NOTE_SHARPS = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
             const DISPLAY_KEYS = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
             const KEY_TO_PITCH_CLASS = {
@@ -1001,60 +1067,49 @@
                 return 69 + 12 * Math.log2(freq / referenceA4Hz);
             }
 
-            function playPluckBuffer(ctx, frequency, durationSeconds, gainLevel, dampingFactor, startAtSec) {
-                const sampleRate = ctx.sampleRate;
-                const dur = durationSeconds || 6.6;
-                const vol = gainLevel || 0.42;
-                const damping = dampingFactor || 0.9972;
-
-                const bufferLength = Math.max(256, Math.floor(sampleRate * dur));
-                const audioBuffer = ctx.createBuffer(1, bufferLength, sampleRate);
-                const channelData = audioBuffer.getChannelData(0);
-
-                const periodSamples = Math.max(2, Math.min(bufferLength - 1, Math.round(sampleRate / frequency)));
-                const delayLine = new Float32Array(periodSamples);
-
-                let prevNoise = 0;
-                for (let i = 0; i < periodSamples; i++) {
-                    const white = Math.random() * 2 - 1;
-                    prevNoise = 0.65 * white + 0.35 * prevNoise;
-                    delayLine[i] = prevNoise;
-                }
-
-                let ptr = 0;
-                for (let i = 0; i < bufferLength; i++) {
-                    const nextPtr = (ptr + 1) % periodSamples;
-                    const filtered = 0.5 * (delayLine[ptr] + delayLine[nextPtr]) * damping;
-                    delayLine[ptr] = filtered;
-                    channelData[i] = filtered;
-                    ptr = nextPtr;
-                }
-
-                const source = ctx.createBufferSource();
-                source.buffer = audioBuffer;
-
-                const masterGain = ctx.createGain();
-                const when = Math.max(ctx.currentTime, startAtSec || ctx.currentTime);
-                masterGain.gain.setValueAtTime(vol, when);
-                masterGain.gain.setValueAtTime(vol, when + dur * 0.72);
-                masterGain.gain.exponentialRampToValueAtTime(0.0005, when + dur);
-
-                source.connect(masterGain);
-                masterGain.connect(ctx.destination);
-                source.start(when);
-            }
-
-            function synthesizeGuitarString(frequency, durationSeconds, gainLevel, dampingFactor, startAtSec) {
+            function synthesizeGuitarString(frequency, durationSeconds, gainLevel, dampingFactor) {
                 try {
                     const ctx = ensureAudioContext();
-                    const run = function () {
-                        playPluckBuffer(ctx, frequency, durationSeconds, gainLevel, dampingFactor, startAtSec);
-                    };
-                    if (ctx.state === "suspended") {
-                        ctx.resume().then(run).catch(run);
-                    } else {
-                        run();
+                    const sampleRate = ctx.sampleRate;
+                    const dur = durationSeconds || 6.6;
+                    const vol = gainLevel || 0.42;
+                    const damping = dampingFactor || 0.9972;
+
+                    const bufferLength = Math.floor(sampleRate * dur);
+                    const audioBuffer = ctx.createBuffer(1, bufferLength, sampleRate);
+                    const channelData = audioBuffer.getChannelData(0);
+
+                    const periodSamples = Math.max(2, Math.round(sampleRate / frequency));
+                    const delayLine = new Float32Array(periodSamples);
+
+                    let prevNoise = 0;
+                    for (let i = 0; i < periodSamples; i++) {
+                        const white = Math.random() * 2 - 1;
+                        prevNoise = 0.65 * white + 0.35 * prevNoise;
+                        delayLine[i] = prevNoise;
                     }
+
+                    let ptr = 0;
+                    for (let i = 0; i < bufferLength; i++) {
+                        const nextPtr = (ptr + 1) % periodSamples;
+                        const filtered = 0.5 * (delayLine[ptr] + delayLine[nextPtr]) * damping;
+                        delayLine[ptr] = filtered;
+                        channelData[i] = filtered;
+                        ptr = nextPtr;
+                    }
+
+                    const source = ctx.createBufferSource();
+                    source.buffer = audioBuffer;
+
+                    const masterGain = ctx.createGain();
+                    const now = ctx.currentTime;
+                    masterGain.gain.setValueAtTime(vol, now);
+                    masterGain.gain.setValueAtTime(vol, now + dur * 0.72);
+                    masterGain.gain.exponentialRampToValueAtTime(0.0005, now + dur);
+
+                    source.connect(masterGain);
+                    masterGain.connect(ctx.destination);
+                    source.start(now);
                 } catch (e) {}
             }
 
@@ -1080,7 +1135,9 @@
                 } catch (e) {}
             }
 
-            // 4. SETTINGS & ERROR UI
+            // =========================================================================
+            // 4. SETTINGS & ERROR HANDLING UI
+            // =========================================================================
             const settingsPanelEl = document.getElementById("settingsPanel");
             const toggleSettingsBtn = document.getElementById("toggleSettingsBtn");
             const closeSettingsBtn = document.getElementById("closeSettingsBtn");
@@ -1141,7 +1198,9 @@
                 safeStorage.set({ noiseGate: step });
             });
 
-            // 5. TAB 1: REAL-TIME GUITAR TUNER
+            // =========================================================================
+            // 5. TAB 1: REAL-TIME GUITAR TUNER (YIN PITCH DETECTOR + SVG GAUGE)
+            // =========================================================================
             const STRING_BADGE_COLORS = [
                 "from-rose-500 to-orange-500 text-white",
                 "from-amber-500 to-yellow-500 text-slate-950",
@@ -1375,6 +1434,7 @@
                 });
             }
 
+            // YIN Fundamental Frequency Pitch Detection (60 Hz – 1100 Hz)
             function detectPitchYin(buffer, sampleRate) {
                 const n = buffer.length;
                 let rmsSum = 0;
@@ -1544,7 +1604,7 @@
             }
 
             function tunerAudioLoop() {
-                if (!isMicRunning || !micAnalyserNode || !sharedAudioCtx) return;
+                if (!isMicRunning || !micAnalyserNode) return;
                 const timeDomainBuf = new Float32Array(micAnalyserNode.fftSize);
                 micAnalyserNode.getFloatTimeDomainData(timeDomainBuf);
 
@@ -1653,6 +1713,13 @@
                 renderGuitarStringButtons();
             });
 
+            autoDetectBtnEl.addEventListener("click", function () {
+                lockedStringIndex = null;
+                chimePlayedForLock = false;
+                updateTargetBadgeUI();
+                renderGuitarStringButtons();
+            });
+
             micToggleBtnEl.addEventListener("click", function () {
                 if (isMicRunning) {
                     stopMicrophoneTuner();
@@ -1661,7 +1728,9 @@
                 }
             });
 
-            // 6. TAB 2: ANALOG PENDULUM METRONOME
+            // =========================================================================
+            // 6. TAB 2: ANALOG PENDULUM METRONOME (PERSISTENT BPM & WEB AUDIO CLOCK)
+            // =========================================================================
             const bpmDisplayEl = document.getElementById("bpmDisplay");
             const bpmMarkingEl = document.getElementById("bpmMarking");
             const bpmSliderEl = document.getElementById("bpmSlider");
@@ -1731,10 +1800,6 @@
                 }
             }
 
-            function getBeatsPerBar(sig) {
-                return parseInt(sig.split("/")[0], 10) || 4;
-            }
-
             function renderLedBeatDots() {
                 if (!metroLedDotsGroupEl) return;
                 metroLedDotsGroupEl.innerHTML = "";
@@ -1766,6 +1831,10 @@
                 if (bpm < 168) return "Allegro";
                 if (bpm < 200) return "Presto";
                 return "Prestissimo";
+            }
+
+            function getBeatsPerBar(sig) {
+                return parseInt(sig.split("/")[0], 10) || 4;
             }
 
             function setMetronomeBpm(newBpm) {
@@ -1917,10 +1986,11 @@
             }
 
             function metroLookaheadScheduler() {
-                if (!metroPlaying || !sharedAudioCtx) return;
+                if (!metroPlaying) return;
+                const ctx = ensureAudioContext();
                 const secondsPerSubStep = (60.0 / metroBpm) / metroSubdivision;
 
-                while (metroNextNoteTime < sharedAudioCtx.currentTime + 0.1) {
+                while (metroNextNoteTime < ctx.currentTime + 0.1) {
                     scheduleMetroClick(metroStepIndex, metroNextNoteTime);
                     metroNextNoteTime += secondsPerSubStep;
                     metroStepIndex++;
@@ -1934,21 +2004,14 @@
                         stopProgressionPlayback();
                     }
                     const ctx = ensureAudioContext();
-                    const begin = function () {
-                        metroPlaying = true;
-                        metroStepIndex = 0;
-                        metroStartAudioTime = ctx.currentTime + 0.04;
-                        metroNextNoteTime = metroStartAudioTime;
-                        metronomeBtnTextEl.textContent = t("metroStop");
-                        metronomeToggleBtnEl.className = "col-span-2 py-3 px-4 rounded-xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-rose-600 via-red-500 to-pink-600 hover:from-rose-500 hover:to-pink-500 shadow-lg shadow-rose-950/70 flex items-center justify-center gap-2 active:scale-[0.99] transition";
-                        metroLookaheadScheduler();
-                        animatePendulumLoop();
-                    };
-                    if (ctx.state === "suspended") {
-                        ctx.resume().then(begin).catch(begin);
-                    } else {
-                        begin();
-                    }
+                    metroPlaying = true;
+                    metroStepIndex = 0;
+                    metroStartAudioTime = ctx.currentTime + 0.04;
+                    metroNextNoteTime = metroStartAudioTime;
+                    metronomeBtnTextEl.textContent = t("metroStop");
+                    metronomeToggleBtnEl.className = "col-span-2 py-3 px-4 rounded-xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-rose-600 via-red-500 to-pink-600 hover:from-rose-500 hover:to-pink-500 shadow-lg shadow-rose-950/70 flex items-center justify-center gap-2 active:scale-[0.99] transition";
+                    metroLookaheadScheduler();
+                    animatePendulumLoop();
                 } catch (err) {
                     showAppError(t("micUnsupported"));
                 }
@@ -2026,7 +2089,9 @@
                 }
             });
 
+            // =========================================================================
             // 7. TAB 3: SCALE EXPLORER & INTERACTIVE FRETBOARD
+            // =========================================================================
             const SCALE_DEFINITIONS = {
                 major: { name: "Major (Ionian)", intervals: [0, 2, 4, 5, 7, 9, 11], degrees: ["1", "2", "3", "4", "5", "6", "7"] },
                 minor: { name: "Natural Minor", intervals: [0, 2, 3, 5, 7, 8, 10], degrees: ["1", "2", "b3", "4", "5", "b6", "b7"] },
@@ -2164,11 +2229,6 @@
 
             function playScaleSequence(includeDescending) {
                 clearScalePlaybackTimers();
-                try {
-                    const ctx = ensureAudioContext();
-                    if (ctx.state === "suspended") ctx.resume().catch(function () {});
-                } catch (e) {}
-
                 const scaleDef = SCALE_DEFINITIONS[currentScaleType];
                 const rootPc = KEY_TO_PITCH_CLASS[sharedSelectedKey];
                 const baseMidi = 48 + rootPc;
@@ -2214,7 +2274,9 @@
             playScaleAscBtn.addEventListener("click", function () { playScaleSequence(false); });
             playScaleUpDownBtn.addEventListener("click", function () { playScaleSequence(true); });
 
+            // =========================================================================
             // 8. TAB 4: CHORD LIBRARY, CAGED SYSTEM & DIATONIC PROGRESSIONS
+            // =========================================================================
             const CHORD_QUALITIES = {
                 major: { label: "Major", suffix: "", intervals: [0, 4, 7] },
                 minor: { label: "Minor", suffix: "m", intervals: [0, 3, 7] },
@@ -2283,38 +2345,40 @@
                 aug: { offsets: [-1, 0, 3, 2, 2, 1], fingers: [0, 1, 4, 2, 3, 1] }
             };
 
+            // Verified CAGED System Templates (String 6E -> 1E)
+            // anchorFret is the barre/nut position of the moveable form (0..11)
             const CAGED_TEMPLATES = {
                 C: {
                     rootStringLabel: "5 & 2",
-                    anchorStringPc: 9,
+                    anchorStringPc: 9, // 5th string A (pc 9) -> root is at anchorFret + 3
                     rootOffsetFromAnchor: 3,
                     major: { offsets: [-1, 3, 2, 0, 1, 0], fingers: [0, 4, 3, 1, 2, 1] },
                     minor: { offsets: [-1, 3, 1, 0, 1, -1], fingers: [0, 4, 2, 1, 3, 0] }
                 },
                 A: {
                     rootStringLabel: "5 & 3",
-                    anchorStringPc: 9,
+                    anchorStringPc: 9, // 5th string A (pc 9) -> root is at anchorFret + 0
                     rootOffsetFromAnchor: 0,
                     major: { offsets: [-1, 0, 2, 2, 2, 0], fingers: [0, 1, 2, 3, 4, 1] },
                     minor: { offsets: [-1, 0, 2, 2, 1, 0], fingers: [0, 1, 3, 4, 2, 1] }
                 },
                 G: {
                     rootStringLabel: "6, 3 & 1",
-                    anchorStringPc: 4,
+                    anchorStringPc: 4, // 6th string E (pc 4) -> root is at anchorFret + 3
                     rootOffsetFromAnchor: 3,
                     major: { offsets: [3, 2, 0, 0, 0, 3], fingers: [3, 2, 1, 1, 1, 4] },
                     minor: { offsets: [3, 1, 0, 0, 3, 3], fingers: [2, 1, 1, 1, 3, 4] }
                 },
                 E: {
                     rootStringLabel: "6, 4 & 1",
-                    anchorStringPc: 4,
+                    anchorStringPc: 4, // 6th string E (pc 4) -> root is at anchorFret + 0
                     rootOffsetFromAnchor: 0,
                     major: { offsets: [0, 2, 2, 1, 0, 0], fingers: [1, 3, 4, 2, 1, 1] },
                     minor: { offsets: [0, 2, 2, 0, 0, 0], fingers: [1, 3, 4, 1, 1, 1] }
                 },
                 D: {
                     rootStringLabel: "4 & 2",
-                    anchorStringPc: 2,
+                    anchorStringPc: 2, // 4th string D (pc 2) -> root is at anchorFret + 0
                     rootOffsetFromAnchor: 0,
                     major: { offsets: [-1, -1, 0, 2, 3, 2], fingers: [0, 0, 1, 2, 4, 3] },
                     minor: { offsets: [-1, -1, 0, 2, 3, 1], fingers: [0, 0, 1, 3, 4, 2] }
@@ -2434,10 +2498,9 @@
                     fretsArr.forEach(function (fretVal, strIdx) {
                         if (fretVal >= 0) {
                             const freq = midiToFrequency(openMidis[strIdx] + fretVal);
-                            const whenSec = baseTime + strumOffsetSec;
-                            const delayMs = Math.max(0, (whenSec - ctx.currentTime) * 1000);
+                            const delayMs = Math.max(0, (baseTime - ctx.currentTime + strumOffsetSec) * 1000);
                             const tId = setTimeout(function () {
-                                synthesizeGuitarString(freq, ringDur, 0.24, 0.9945, whenSec);
+                                synthesizeGuitarString(freq, ringDur, 0.24, 0.9945);
                             }, delayMs);
                             if (isProgressionPlaying) {
                                 progPendingUiTimers.push(tId);
@@ -2451,7 +2514,6 @@
             function strumFretArray(fretsArr) {
                 strumFretArrayAtTime(fretsArr);
             }
-
             function renderProgBeatLeds(activeBeatIdx) {
                 if (!progBeatLedsEl) return;
                 const totalBeats = getBeatsPerBar(progTimeSig);
@@ -2559,6 +2621,7 @@
                 const barIndex = Math.floor(globalBeat / beatsPerBar) % recipe.length;
                 const isDownbeat = (beatInBar === 0);
 
+                // Metronome click sound synchronized with progression
                 if (progClickEnabled) {
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
@@ -2573,6 +2636,7 @@
                     osc.stop(beatTime + 0.048);
                 }
 
+                // Strum the active chord on Beat 1 of each bar (4/4, 3/4, or 2/4)
                 if (isDownbeat) {
                     const stepObj = recipe[barIndex];
                     const chordPc = (rootPc + stepObj.semi) % 12;
@@ -2581,6 +2645,7 @@
                     strumFretArrayAtTime(fretsToStrum, beatTime);
                 }
 
+                // Schedule Beat LED & Active Chord Card visual highlight
                 const uiDelayMs = Math.max(0, (beatTime - ctx.currentTime) * 1000);
                 const uiTimer = setTimeout(function () {
                     if (!isProgressionPlaying) return;
@@ -2599,10 +2664,11 @@
             }
 
             function progressionLookaheadLoop() {
-                if (!isProgressionPlaying || !sharedAudioCtx) return;
+                if (!isProgressionPlaying) return;
+                const ctx = ensureAudioContext();
                 const secondsPerBeat = 60.0 / metroBpm;
 
-                while (progNextBeatTime < sharedAudioCtx.currentTime + 0.1) {
+                while (progNextBeatTime < ctx.currentTime + 0.1) {
                     scheduleProgressionBeat(progGlobalBeatCounter, progNextBeatTime);
                     progNextBeatTime += secondsPerBeat;
                     progGlobalBeatCounter++;
@@ -2617,21 +2683,14 @@
                         stopMetronome();
                     }
                     const ctx = ensureAudioContext();
-                    const begin = function () {
-                        isProgressionPlaying = true;
-                        progGlobalBeatCounter = 0;
-                        progNextBeatTime = ctx.currentTime + 0.04;
+                    isProgressionPlaying = true;
+                    progGlobalBeatCounter = 0;
+                    progNextBeatTime = ctx.currentTime + 0.04;
 
-                        playProgressionTextEl.textContent = t("stopProgBtn");
-                        playProgressionBtnEl.className = "w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-rose-600 via-red-500 to-pink-600 hover:from-rose-500 hover:to-pink-500 shadow-lg shadow-rose-950/70 flex items-center justify-center gap-2 transition active:scale-[0.98]";
+                    playProgressionTextEl.textContent = t("stopProgBtn");
+                    playProgressionBtnEl.className = "w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-rose-600 via-red-500 to-pink-600 hover:from-rose-500 hover:to-pink-500 shadow-lg shadow-rose-950/70 flex items-center justify-center gap-2 transition active:scale-[0.98]";
 
-                        progressionLookaheadLoop();
-                    };
-                    if (ctx.state === "suspended") {
-                        ctx.resume().then(begin).catch(begin);
-                    } else {
-                        begin();
-                    }
+                    progressionLookaheadLoop();
                 } catch (err) {
                     showAppError(t("micUnsupported"));
                 }
@@ -2747,7 +2806,7 @@
                         const bottomColor = isRootTone ? "#fcd34d" : "#bae6fd";
                         svg += '<text x="' + x + '" y="' + bottomY + '" fill="' + bottomColor + '" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">' + noteName + "</text>";
                     } else {
-                        svg += '<text x="' + x + '" y="' + bottomY + '" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">-</text>";
+                        svg += '<text x="' + x + '" y="' + bottomY + '" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">-</text>';
                     }
                 }
 
@@ -2755,11 +2814,13 @@
                 targetContainer.innerHTML = svg;
             }
 
+            // Verified CAGED Calculator for All 12 Keys & Major/Minor
             function computeCagedVoicing(keyName, shapeLetter, quality) {
                 const tpl = CAGED_TEMPLATES[shapeLetter];
                 const shapeVariant = tpl[quality] || tpl.major;
                 const targetRootPc = KEY_TO_PITCH_CLASS[keyName];
 
+                // anchorFret in [0..11] where (anchorStringPc + anchorFret + rootOffsetFromAnchor) % 12 === targetRootPc
                 const anchorFret = (targetRootPc - tpl.anchorStringPc - tpl.rootOffsetFromAnchor + 24) % 12;
 
                 const frets = shapeVariant.offsets.map(function (off) {
@@ -2836,6 +2897,102 @@
                     progressionSelectEl.appendChild(opt);
                 });
                 progressionSelectEl.value = prev;
+            }
+
+            function stopProgressionPlayback() {
+                isProgressionPlaying = false;
+                if (progressionIntervalId) {
+                    clearInterval(progressionIntervalId);
+                    progressionIntervalId = null;
+                }
+                playProgressionTextEl.textContent = t("playProgBtn");
+                playProgressionBtnEl.className = "w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 shadow-lg shadow-teal-950/70 flex items-center justify-center gap-2 transition active:scale-[0.98]";
+                const cards = progressionCardsGridEl.querySelectorAll(".prog-chord-card");
+                cards.forEach(function (c) {
+                    c.classList.remove("ring-2", "ring-emerald-400", "bg-emerald-950/70", "scale-[1.03]");
+                });
+            }
+
+            function getChordFretsForProgressionItem(chordRootName, qualKey) {
+                const voicings = buildChordVoicings(chordRootName, qualKey);
+                return voicings.length > 0 ? voicings[0].frets : [-1, 3, 2, 0, 1, 0];
+            }
+
+            function renderProgressionsSubView() {
+                const recipe = PROGRESSION_RECIPES[currentProgressionKey] || PROGRESSION_RECIPES.pop;
+                const info = t("progressionsList")[currentProgressionKey];
+                const rootPc = KEY_TO_PITCH_CLASS[sharedSelectedKey];
+
+                progTitleTextEl.textContent = info.name;
+                progKeyBadgeEl.textContent = "Key " + sharedSelectedKey;
+                progDescTextEl.textContent = info.desc;
+
+                progressionCardsGridEl.innerHTML = "";
+                progressionCardsGridEl.className = recipe.length > 4
+                    ? "flex-1 min-h-0 grid grid-cols-4 gap-1 my-0.5 items-center"
+                    : "flex-1 min-h-0 grid grid-cols-4 gap-1.5 my-1 items-center";
+
+                recipe.forEach(function (stepObj, idx) {
+                    const chordPc = (rootPc + stepObj.semi) % 12;
+                    const chordNoteName = NOTE_SHARPS[chordPc];
+                    const qualDef = CHORD_QUALITIES[stepObj.qual] || CHORD_QUALITIES.major;
+                    const fullChordLabel = chordNoteName + qualDef.suffix;
+                    const fretsToStrum = getChordFretsForProgressionItem(chordNoteName, stepObj.qual);
+
+                    const card = document.createElement("button");
+                    card.type = "button";
+                    card.dataset.step = String(idx);
+                    card.className = "prog-chord-card h-full max-h-24 rounded-xl bg-studio-bg/95 hover:bg-sky-950/60 border border-sky-500/35 px-1.5 py-1 flex flex-col items-center justify-center transition active:scale-95 shadow";
+                    card.innerHTML =
+                        '<span class="font-mono text-[10px] font-bold text-amber-300">' + stepObj.roman + "</span>" +
+                        '<span class="font-mono text-sm sm:text-base font-extrabold text-white leading-tight mt-0.5">' + fullChordLabel + "</span>" +
+                        '<span class="text-[9px] text-cyan-300/80 mt-0.5">♪</span>';
+
+                    card.addEventListener("click", function () {
+                        strumFretArray(fretsToStrum);
+                        card.classList.add("ring-2", "ring-cyan-400", "scale-[1.03]");
+                        setTimeout(function () {
+                            card.classList.remove("ring-2", "ring-cyan-400", "scale-[1.03]");
+                        }, 350);
+                    });
+
+                    progressionCardsGridEl.appendChild(card);
+                });
+            }
+
+            function startProgressionPlayback() {
+                stopProgressionPlayback();
+                const recipe = PROGRESSION_RECIPES[currentProgressionKey] || PROGRESSION_RECIPES.pop;
+                const rootPc = KEY_TO_PITCH_CLASS[sharedSelectedKey];
+                isProgressionPlaying = true;
+                progressionStepIdx = 0;
+
+                playProgressionTextEl.textContent = t("stopProgBtn");
+                playProgressionBtnEl.className = "w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-rose-600 via-red-500 to-pink-600 hover:from-rose-500 hover:to-pink-500 shadow-lg shadow-rose-950/70 flex items-center justify-center gap-2 transition active:scale-[0.98]";
+
+                function triggerCurrentStep() {
+                    if (!isProgressionPlaying) return;
+                    const stepObj = recipe[progressionStepIdx % recipe.length];
+                    const chordPc = (rootPc + stepObj.semi) % 12;
+                    const chordNoteName = NOTE_SHARPS[chordPc];
+                    const fretsToStrum = getChordFretsForProgressionItem(chordNoteName, stepObj.qual);
+
+                    strumFretArray(fretsToStrum);
+
+                    const cards = progressionCardsGridEl.querySelectorAll(".prog-chord-card");
+                    cards.forEach(function (c, i) {
+                        if (i === (progressionStepIdx % recipe.length)) {
+                            c.classList.add("ring-2", "ring-emerald-400", "bg-emerald-950/70", "scale-[1.03]");
+                        } else {
+                            c.classList.remove("ring-2", "ring-emerald-400", "bg-emerald-950/70", "scale-[1.03]");
+                        }
+                    });
+
+                    progressionStepIdx++;
+                }
+
+                triggerCurrentStep();
+                progressionIntervalId = setInterval(triggerCurrentStep, 1450);
             }
 
             function renderChordLibrary() {
@@ -2990,7 +3147,9 @@
                 }
             });
 
-            // 9. BOTTOM 4-TAB NAVIGATION & BILINGUAL APPLY
+            // =========================================================================
+            // 9. BOTTOM 4-TAB NAVIGATION & BILINGUAL APPLY (WITH PERSISTENCE)
+            // =========================================================================
             const navTabButtons = document.querySelectorAll(".nav-tab-btn");
             const tabPanels = document.querySelectorAll(".tab-panel");
 
@@ -3031,12 +3190,14 @@
                 langThBtn.className = lang === "th" ? activeLangCls : inactiveLangCls;
                 langEnBtn.className = lang === "en" ? activeLangCls : inactiveLangCls;
 
+                // Header & Nav
                 document.getElementById("headerSubtitle").textContent = t("headerSubtitle");
                 document.getElementById("navTunerLabel").textContent = t("navTuner");
                 document.getElementById("navMetroLabel").textContent = t("navMetro");
                 document.getElementById("navScaleLabel").textContent = t("navScale");
                 document.getElementById("navChordLabel").textContent = t("navChord");
 
+                // Settings
                 document.getElementById("settingsTitle").textContent = t("settingsTitle");
                 closeSettingsBtn.textContent = t("closeBtn");
                 dismissErrorBtn.textContent = t("closeBtn");
@@ -3047,6 +3208,7 @@
                 const gateIdx = parseInt(gateSliderEl.value, 10) - 1;
                 gateValueDisplayEl.textContent = t("gateLevels")[gateIdx] || t("gateLevels")[1];
 
+                // Tuner
                 document.getElementById("tuningModeLabel").textContent = t("tuningModeLabel");
                 document.getElementById("freqLabel").textContent = t("freqLabel");
                 document.getElementById("centsLabel").textContent = t("centsLabel");
@@ -3061,6 +3223,7 @@
                 updateTargetBadgeUI();
                 renderGuitarStringButtons();
 
+                // Metronome
                 document.getElementById("metroTempoHeading").textContent = t("metroTempoHeading");
                 document.getElementById("timeSigLabel").textContent = t("timeSigLabel");
                 document.getElementById("subdivisionLabel").textContent = t("subdivisionLabel");
@@ -3068,6 +3231,7 @@
                 metronomeBtnTextEl.textContent = metroPlaying ? t("metroStop") : t("metroStart");
                 populateMetronomeSelectors();
 
+                // Scale
                 document.getElementById("scaleKeyLabel").textContent = t("scaleKeyLabel");
                 document.getElementById("scaleTypeLabel").textContent = t("scaleTypeLabel");
                 document.getElementById("fretDisplayLabel").textContent = t("fretDisplayLabel");
@@ -3083,6 +3247,7 @@
                 document.getElementById("legendScaleText").textContent = t("legendScale");
                 renderScaleExplorer();
 
+                // Chord, CAGED & Progressions
                 document.getElementById("chordKeyLabel").textContent = t("chordKeyLabel");
                 document.getElementById("selectedChordHeading").textContent = t("selectedChordHeading");
                 document.getElementById("strumChordText").textContent = t("strumChord");
@@ -3111,7 +3276,9 @@
             langThBtn.addEventListener("click", function () { applyLanguage("th", true); });
             langEnBtn.addEventListener("click", function () { applyLanguage("en", true); });
 
+            // =========================================================================
             // 10. INITIALIZATION
+            // =========================================================================
             buildGaugeTicks();
             updateGaugeNeedle(0, false);
             buildPendulumDialTicks();
