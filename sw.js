@@ -1,8 +1,9 @@
-const CACHE_NAME = 'Guitars-Tuner-v6.5';
+const CACHE_NAME = 'Guitars-Tuner-v7';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './icon-192.png',
   './icon-512.png?v=2',
   './icon.svg?v=2'
 ];
