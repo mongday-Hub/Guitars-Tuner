@@ -1,9 +1,10 @@
-const CACHE_NAME = 'Guitars-Tuner-v6.3';
+const CACHE_NAME = 'Guitars-Tuner-v6.4';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-512.png'
+  './icon-512.png',
+  './icon.svg'
 ];
 
 self.addEventListener('install', (event) => {
