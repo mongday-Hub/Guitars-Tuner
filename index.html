@@ -4,13 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#0b1120">
-    <link rel="manifest" href="./manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="icon" type="image/svg+xml" href="./icon.svg?v=2">
-    <link rel="apple-touch-icon" href="./icon-512.png?v=2">
-    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=2">
     <title>Pro Guitar Studio - ตั้งสายกีตาร์ • เมโทรนอม • สเกล • คอร์ด</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,6 +115,79 @@
             color: #bae6fd;
             box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
         }
+
+        /* Day / Night / System Theme Support */
+        html.light body {
+            background:
+                radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.12), transparent 36%),
+                radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.12), transparent 38%),
+                radial-gradient(circle at 50% 92%, rgba(14, 165, 233, 0.10), transparent 42%),
+                #f1f5f9;
+            color: #0f172a;
+        }
+        html.light header h1 {
+            filter: brightness(0.65) saturate(1.25);
+        }
+        html.light #headerSubtitle {
+            color: #475569;
+        }
+        html.light .bg-studio-panel,
+        html.light .bg-studio-panel\/95,
+        html.light .bg-studio-panel\/90,
+        html.light .bg-\[\#0f172a\]\/90 {
+            background: rgba(255, 255, 255, 0.92) !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a;
+        }
+        html.light .bg-studio-card,
+        html.light .bg-studio-card\/90,
+        html.light .bg-studio-card\/85,
+        html.light .bg-studio-card\/80,
+        html.light .bg-\[\#131d33\] {
+            background: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        html.light .bg-studio-bg,
+        html.light .bg-studio-bg\/95,
+        html.light .bg-\[\#090f1c\] {
+            background: #e2e8f0 !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        html.light #tab-tuner #tunerDisplayCard,
+        html.light #tab-metronome > div,
+        html.light #tab-scale > div,
+        html.light #tab-chord > div {
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
+            border-color: #cbd5e1 !important;
+        }
+        html.light .text-slate-100,
+        html.light .text-slate-200,
+        html.light .text-slate-300,
+        html.light .text-white {
+            color: #1e293b !important;
+        }
+        html.light .text-slate-400 {
+            color: #475569 !important;
+        }
+        html.light select {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        html.light nav {
+            background: rgba(255, 255, 255, 0.95) !important;
+            border-color: #cbd5e1 !important;
+        }
+        html.light #scaleFretboardContainer {
+            background: #e2e8f0;
+        }
+        .theme-btn.active {
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            color: #0f172a;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+        }
     </style>
 </head>
 <body class="h-[100dvh] max-h-[100dvh] overflow-hidden flex flex-col justify-between items-center px-2.5 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
@@ -139,6 +207,25 @@
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
+            <!-- 3-Way Theme Toggle (Day / Night / System) -->
+            <div class="flex items-center bg-studio-panel p-0.5 rounded-xl border border-studio-border shadow-sm" role="group" aria-label="Theme Switcher">
+                <button type="button" id="themeLightBtn" data-theme="light" class="theme-btn p-1.5 rounded-lg text-slate-400 hover:text-amber-300 transition-all" title="Day Mode / กลางวัน">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </button>
+                <button type="button" id="themeDarkBtn" data-theme="dark" class="theme-btn active p-1.5 rounded-lg text-slate-400 hover:text-cyan-300 transition-all" title="Night Mode / กลางคืน">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+                <button type="button" id="themeSystemBtn" data-theme="system" class="theme-btn p-1.5 rounded-lg text-slate-400 hover:text-emerald-300 transition-all" title="System / ตามระบบ">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                </button>
+            </div>
+
             <!-- TH / EN Toggle -->
             <div class="flex items-center bg-studio-panel p-0.5 rounded-xl border border-studio-border shadow-sm" role="group" aria-label="Language Switcher">
                 <button type="button" id="langThBtn" class="px-2 py-1 rounded-lg text-[11px] font-bold transition-all bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow">TH</button>
@@ -215,7 +302,7 @@
             </div>
 
             <!-- Dark Glowing Gauge & Pitch Readout Card -->
-            <div id="tunerDisplayCard" class="w-full max-w-lg mx-auto flex-1 min-h-0 flex flex-col items-center justify-between bg-gradient-to-b from-[#121b2a] via-[#090f1a] to-[#05080e] rounded-[2rem] border border-slate-500/50 px-3 py-2 sm:p-3.5 shadow-[0_16px_48px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300 overflow-hidden">
+            <div id="tunerDisplayCard" class="w-full max-w-lg mx-auto flex-1 min-h-0 flex flex-col items-center justify-between bg-gradient-to-b from-[#111b2e] via-[#0d1526] to-[#080d18] rounded-3xl border border-emerald-500/35 px-3 py-2 sm:p-3.5 shadow-2xl transition-all duration-300 overflow-hidden">
                 <div class="w-full shrink-0 flex justify-between items-center text-[11px] text-slate-300">
                     <div class="flex items-center gap-1.5 min-w-0">
                         <span id="micStatusDot" class="w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0"></span>
@@ -227,27 +314,18 @@
                 </div>
 
                 <!-- Glowing Semicircular Gauge (-50 to +50 Cents) -->
-                <div class="w-full flex-1 min-h-[82px] max-h-[172px] flex items-center justify-center my-0.5">
-                    <svg id="tunerGaugeSvg" viewBox="0 0 320 188" class="w-full h-full max-w-[360px] overflow-visible">
+                <div class="w-full flex-1 min-h-[82px] max-h-[158px] flex items-center justify-center my-0.5">
+                    <svg id="tunerGaugeSvg" viewBox="0 0 320 165" class="w-full h-full max-w-[320px] overflow-visible">
                         <defs>
                             <linearGradient id="gaugeArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#f43f5e" />
-                                <stop offset="24%" stop-color="#fb923c" />
-                                <stop offset="50%" stop-color="#34d399" />
-                                <stop offset="76%" stop-color="#fb923c" />
+                                <stop offset="0%" stop-color="#f59e0b" />
+                                <stop offset="35%" stop-color="#22d3ee" />
+                                <stop offset="50%" stop-color="#10b981" />
+                                <stop offset="65%" stop-color="#22d3ee" />
                                 <stop offset="100%" stop-color="#f43f5e" />
                             </linearGradient>
-                            <linearGradient id="gaugeBezelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#64748b" />
-                                <stop offset="30%" stop-color="#1e293b" />
-                                <stop offset="100%" stop-color="#334155" />
-                            </linearGradient>
-                            <linearGradient id="gaugeFaceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#101a27" />
-                                <stop offset="100%" stop-color="#05080e" />
-                            </linearGradient>
                             <filter id="gaugeArcGlow" x="-25%" y="-25%" width="150%" height="150%">
-                                <feGaussianBlur stdDeviation="2.8" result="blur" />
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
                                 <feMerge>
                                     <feMergeNode in="blur" />
                                     <feMergeNode in="SourceGraphic" />
@@ -261,19 +339,26 @@
                                 </feMerge>
                             </filter>
                         </defs>
-                        <path d="M 16 153 A 144 144 0 0 1 304 153 L 312 166 Q 312 178 299 180 Q 160 188 21 180 Q 8 178 8 166 Z" fill="url(#gaugeBezelGrad)" stroke="#94a3b8" stroke-opacity=".45" stroke-width="1.5" />
-                        <path d="M 30 153 A 130 130 0 0 1 290 153 L 290 160 Q 290 169 280 169 H 40 Q 30 169 30 160 Z" fill="url(#gaugeFaceGrad)" stroke="#020617" stroke-width="2" />
-                        <path d="M 42 153 A 118 118 0 0 1 278 153" fill="none" stroke="#1e293b" stroke-width="13" stroke-linecap="round" />
-                        <path d="M 42 153 A 118 118 0 0 1 278 153" fill="none" stroke="url(#gaugeArcGrad)" stroke-width="6" stroke-linecap="round" filter="url(#gaugeArcGlow)" />
+                        <!-- Outer Subtle Track -->
+                        <path d="M 35 145 A 125 125 0 0 1 285 145" fill="none" stroke="#162238" stroke-width="15" stroke-linecap="round" />
+                        <!-- Glowing Gradient Arc -->
+                        <path d="M 35 145 A 125 125 0 0 1 285 145" fill="none" stroke="url(#gaugeArcGrad)" stroke-width="8" stroke-linecap="round" filter="url(#gaugeArcGlow)" opacity="0.95" />
+                        <!-- Center In-Tune Emerald Zone -->
+                        <path d="M 150 20.5 A 125 125 0 0 1 170 20.5" fill="none" stroke="#10b981" stroke-width="16" stroke-linecap="round" opacity="0.65" />
+                        <!-- Tick Marks Group (Populated via JS) -->
                         <g id="gaugeTicksGroup"></g>
-                        <text x="45" y="148" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" text-anchor="middle">♭</text>
-                        <text x="275" y="148" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" text-anchor="middle">♯</text>
-                        <g id="gaugeNeedleGroup" transform="rotate(0 160 153)" filter="url(#needleGlow)">
-                            <line id="gaugeNeedleLine" x1="160" y1="153" x2="160" y2="62" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round" />
-                            <circle id="gaugeNeedleTip" cx="160" cy="62" r="5" fill="#94a3b8" />
+                        <!-- Scale Labels -->
+                        <text x="26" y="161" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">-50</text>
+                        <text x="160" y="11" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" text-anchor="middle">0</text>
+                        <text x="294" y="161" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">+50</text>
+                        <!-- Rotating Needle Group -->
+                        <g id="gaugeNeedleGroup" transform="rotate(0 160 145)" filter="url(#needleGlow)">
+                            <line id="gaugeNeedleLine" x1="160" y1="145" x2="160" y2="28" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round" />
+                            <circle id="gaugeNeedleTip" cx="160" cy="28" r="5" fill="#94a3b8" />
                         </g>
-                        <circle cx="160" cy="153" r="12" fill="#05080e" stroke="#64748b" stroke-width="3" />
-                        <circle id="gaugePivotDot" cx="160" cy="153" r="5" fill="#94a3b8" />
+                        <!-- Center Pivot Cap -->
+                        <circle cx="160" cy="145" r="12" fill="#0b1120" stroke="#22d3ee" stroke-width="3" />
+                        <circle id="gaugePivotDot" cx="160" cy="145" r="5" fill="#94a3b8" />
                     </svg>
                 </div>
 
@@ -469,64 +554,75 @@
              TAB 3: SCALE EXPLORER
              ======================================================================== -->
         <section id="tab-scale" class="tab-panel hidden w-full h-full min-h-0 flex flex-col justify-between gap-1.5 overflow-hidden">
-            <div class="w-full h-full min-h-0 bg-gradient-to-b from-studio-panel to-[#19122b] rounded-2xl border-2 border-purple-500/35 p-2.5 sm:p-3.5 shadow-xl flex flex-col justify-between gap-1.5 overflow-hidden">
-                <!-- Key Pills & Scale Type Selector -->
-                <div class="shrink-0 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label id="scaleKeyLabel" class="text-[11px] font-bold text-purple-300">เลือกคีย์ (Root Key)</label>
-                            <div class="flex items-center gap-1 sm:hidden">
-                                <button type="button" id="scaleLabelNoteBtnMobile" class="px-2 py-0.5 rounded text-[10px] font-bold bg-gradient-to-r from-purple-600 to-pink-600 text-white">ชื่อโน้ต</button>
-                                <button type="button" id="scaleLabelIntervalBtnMobile" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300">ขั้นคู่</button>
-                            </div>
-                        </div>
-                        <div id="scaleKeyButtons" class="grid grid-cols-6 gap-1"></div>
-                    </div>
-                    <div class="flex flex-col justify-between gap-1">
-                        <div>
-                            <label id="scaleTypeLabel" for="scaleTypeSelect" class="block text-[11px] font-bold text-purple-300 mb-1">ชนิดสเกล (Scale Type)</label>
-                            <select id="scaleTypeSelect" class="w-full bg-studio-card text-white text-xs sm:text-sm font-semibold rounded-xl px-2.5 py-1.5 border border-studio-border focus:outline-none focus:border-purple-400">
-                                <option value="major">Major (Ionian)</option>
-                                <option value="minor">Natural Minor (Aeolian)</option>
-                                <option value="pentatonicMajor">Pentatonic Major</option>
-                                <option value="pentatonicMinor" selected>Pentatonic Minor</option>
-                                <option value="blues">Blues Scale</option>
-                                <option value="dorian">Dorian Mode</option>
-                                <option value="mixolydian">Mixolydian Mode</option>
-                            </select>
-                        </div>
-                        <div class="hidden sm:flex items-center justify-between bg-studio-card/80 px-2.5 py-1 rounded-lg border border-studio-border">
-                            <span id="fretDisplayLabel" class="text-[11px] text-slate-300">แสดงบนคอฟริต:</span>
-                            <div class="flex gap-1">
-                                <button type="button" id="scaleLabelNoteBtn" class="px-2 py-0.5 rounded text-[11px] font-bold bg-gradient-to-r from-purple-600 to-pink-600 text-white">ชื่อโน้ต</button>
-                                <button type="button" id="scaleLabelIntervalBtn" class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 text-slate-300">ขั้นคู่</button>
-                            </div>
+            <div class="w-full max-w-lg mx-auto h-full min-h-0 bg-gradient-to-b from-studio-panel to-[#19122b] rounded-2xl border-2 border-purple-500/35 p-2.5 sm:p-3 shadow-xl flex flex-col justify-between gap-1.5 overflow-hidden">
+                <!-- Key Pills & Notes/Intervals Toggle -->
+                <div class="shrink-0 flex flex-col gap-1">
+                    <div class="flex items-center justify-between">
+                        <label id="scaleKeyLabel" class="text-[11px] font-bold text-purple-300">เลือกคีย์ (Root Key)</label>
+                        <div class="flex items-center gap-1">
+                            <button type="button" id="scaleLabelNoteBtn" class="px-2 py-0.5 rounded text-[10px] font-bold bg-gradient-to-r from-purple-600 to-pink-600 text-white">ชื่อโน้ต</button>
+                            <button type="button" id="scaleLabelIntervalBtn" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300">ขั้นคู่</button>
                         </div>
                     </div>
+                    <div id="scaleKeyButtons" class="grid grid-cols-6 gap-1"></div>
+                </div>
+
+                <!-- 7 Scale Patterns Pill Bar (1 Ionian - 7 Locrian) -->
+                <div class="shrink-0 flex flex-col gap-1">
+                    <div class="flex items-center justify-between">
+                        <label id="scaleTypeLabel" class="text-[11px] font-bold text-purple-300">รูปแบบสเกล (7 Modes)</label>
+                        <span id="scaleTitleLabel" class="text-[10px] text-pink-400 font-bold truncate ml-2">C Major (Ionian)</span>
+                    </div>
+                    <div id="scaleModeButtons" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5"></div>
+                </div>
+
+                <!-- Built-in Practice Metronome Bar for Scale -->
+                <div class="shrink-0 bg-studio-bg/95 rounded-xl border border-purple-500/35 px-2.5 py-1.5 flex items-center justify-between gap-1.5">
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span id="scaleBpmDisplay" class="font-mono text-xs font-extrabold text-purple-300 min-w-[54px]">90 BPM</span>
+                        <button type="button" id="scaleBpmMinus5Btn" class="px-1.5 py-0.5 rounded bg-studio-card hover:bg-purple-900/50 border border-purple-500/35 text-purple-200 font-mono text-[10px] font-extrabold active:scale-95">-5</button>
+                        <button type="button" id="scaleBpmPlus5Btn" class="px-1.5 py-0.5 rounded bg-studio-card hover:bg-purple-900/50 border border-purple-500/35 text-purple-200 font-mono text-[10px] font-extrabold active:scale-95">+5</button>
+                    </div>
+
+                    <!-- 4 Beat LED Dots -->
+                    <div id="scaleBeatLeds" class="flex items-center gap-1.5 px-1 shrink-0" aria-label="Scale Metronome Beats">
+                        <span class="w-2 h-2 rounded-full bg-slate-700 inline-block transition-all"></span>
+                        <span class="w-2 h-2 rounded-full bg-slate-700 inline-block transition-all"></span>
+                        <span class="w-2 h-2 rounded-full bg-slate-700 inline-block transition-all"></span>
+                        <span class="w-2 h-2 rounded-full bg-slate-700 inline-block transition-all"></span>
+                    </div>
+
+                    <!-- Click Toggle -->
+                    <button type="button" id="scaleClickToggleBtn" class="px-2 py-1 rounded-lg bg-purple-500/25 border border-purple-400/60 text-purple-200 text-[10px] font-bold flex items-center gap-1 active:scale-95 shrink-0">
+                        <svg class="w-3.5 h-3.5 text-purple-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span id="scaleClickStatusText">คลิก</span>
+                    </button>
                 </div>
 
                 <!-- Scale Notes Summary Bar -->
-                <div class="shrink-0 bg-studio-card/90 rounded-xl border border-purple-500/30 px-3 py-1.5 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                        <div class="text-[11px] text-slate-300 truncate"><span id="scaleNotesHeading">โน้ตในสเกล</span> <span id="scaleTitleLabel" class="text-pink-400 font-bold"></span></div>
-                        <div id="scaleNotesDisplay" class="font-mono text-xs sm:text-sm font-extrabold text-white truncate"></div>
+                <div class="shrink-0 bg-studio-card/90 rounded-xl border border-purple-500/25 px-2.5 py-1 flex items-center justify-between gap-2">
+                    <div class="min-w-0 flex items-center gap-1.5">
+                        <span id="scaleNotesHeading" class="text-[10px] text-slate-400 shrink-0">โน้ต:</span>
+                        <span id="scaleNotesDisplay" class="font-mono text-[11px] sm:text-xs font-extrabold text-white truncate"></span>
                     </div>
-                    <div id="scaleIntervalsDisplay" class="font-mono text-[10px] sm:text-xs text-purple-300 shrink-0 text-right"></div>
+                    <div id="scaleIntervalsDisplay" class="font-mono text-[10px] text-purple-300 shrink-0 text-right"></div>
                 </div>
 
-                <!-- Interactive Horizontal 6-String Fretboard (Frets 0-12) -->
-                <div class="flex-1 min-h-0 bg-studio-bg/95 rounded-xl border border-studio-border p-2 flex flex-col justify-between overflow-x-auto overflow-y-hidden no-scrollbar">
-                    <div class="shrink-0 flex items-center justify-between text-[10px] text-slate-300 mb-1 px-0.5">
-                        <span id="fretHintText" class="truncate">คอฟริตกีตาร์ (Frets 0–12) • แตะจุดโน้ตเพื่อฟังเสียง</span>
+                <!-- Interactive VERTICAL 6-String Fretboard (Frets 0-12) -->
+                <div class="flex-1 min-h-0 bg-studio-bg/95 rounded-xl border border-studio-border p-1.5 flex flex-col justify-between overflow-hidden">
+                    <div class="shrink-0 flex items-center justify-between text-[10px] text-slate-300 mb-1 px-1">
+                        <span id="fretHintText" class="truncate">คอกีตาร์แนวตั้ง (Frets 0–12) • แตะโน้ตฟังเสียง</span>
                         <div class="flex items-center gap-2 shrink-0 ml-2">
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 inline-block"></span> <span id="legendRootText">โน้ตหลัก</span></span>
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-purple-500 to-cyan-400 inline-block"></span> <span id="legendScaleText">โน้ตในสเกล</span></span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 inline-block"></span><span id="legendRootText">Root</span></span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-purple-500 to-cyan-400 inline-block"></span><span id="legendScaleText">Scale</span></span>
                         </div>
                     </div>
-                    <div id="scaleFretboardContainer" class="flex-1 min-h-0 min-w-[600px] flex flex-col justify-center"></div>
+                    <div id="scaleFretboardContainer" class="flex-1 min-h-0 overflow-y-auto no-scrollbar rounded-lg px-0.5"></div>
                 </div>
 
-                <!-- Play Scale Buttons -->
+                <!-- Play Scale & Up/Down Buttons -->
                 <div class="shrink-0 grid grid-cols-3 gap-2">
                     <button type="button" id="playScaleAscBtn" class="col-span-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-md transition active:scale-95">
                         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -784,10 +880,7 @@
             try {
                 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
                     window.addEventListener("load", function () {
-                        navigator.serviceWorker.addEventListener("controllerchange", function () {
-                            window.location.reload();
-                        }, { once: true });
-                        navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(function () {});
+                        navigator.serviceWorker.register("./sw.js").catch(function () {});
                     });
                 }
             } catch (e) {}
@@ -1323,13 +1416,13 @@
                 if (!gaugeTicksGroupEl) return;
                 gaugeTicksGroupEl.innerHTML = "";
                 const cx = 160;
-                const cy = 153;
+                const cy = 145;
                 for (let c = -50; c <= 50; c += 5) {
                     const angleDeg = (c / 50) * 68;
                     const rad = (angleDeg - 90) * (Math.PI / 180);
                     const isMajor = (c % 10 === 0);
-                    const rOuter = 119;
-                    const rInner = isMajor ? 106 : 112;
+                    const rOuter = 132;
+                    const rInner = isMajor ? 116 : 122;
 
                     const x1 = cx + rInner * Math.cos(rad);
                     const y1 = cy + rInner * Math.sin(rad);
@@ -1351,7 +1444,7 @@
             function updateGaugeNeedle(centsVal, isActiveSignal) {
                 const clamped = Math.max(-50, Math.min(50, centsVal));
                 const deg = (clamped / 50) * 68;
-                gaugeNeedleGroupEl.setAttribute("transform", "rotate(" + deg.toFixed(2) + " 160 153)");
+                gaugeNeedleGroupEl.setAttribute("transform", "rotate(" + deg.toFixed(2) + " 160 145)");
 
                 let strokeColor = "#94a3b8";
                 if (isActiveSignal) {
@@ -2101,50 +2194,92 @@
             });
 
             // =========================================================================
-            // 7. TAB 3: SCALE EXPLORER & INTERACTIVE FRETBOARD
+            // 7. TAB 3: 7-MODE SCALE PRACTICE, VERTICAL FRETBOARD & METRONOME
             // =========================================================================
             const SCALE_DEFINITIONS = {
-                major: { name: "Major (Ionian)", intervals: [0, 2, 4, 5, 7, 9, 11], degrees: ["1", "2", "3", "4", "5", "6", "7"] },
-                minor: { name: "Natural Minor", intervals: [0, 2, 3, 5, 7, 8, 10], degrees: ["1", "2", "b3", "4", "5", "b6", "b7"] },
-                pentatonicMajor: { name: "Pentatonic Major", intervals: [0, 2, 4, 7, 9], degrees: ["1", "2", "3", "5", "6"] },
-                pentatonicMinor: { name: "Pentatonic Minor", intervals: [0, 3, 5, 7, 10], degrees: ["1", "b3", "4", "5", "b7"] },
-                blues: { name: "Blues Scale", intervals: [0, 3, 5, 6, 7, 10], degrees: ["1", "b3", "4", "b5", "5", "b7"] },
-                dorian: { name: "Dorian Mode", intervals: [0, 2, 3, 5, 7, 9, 10], degrees: ["1", "2", "b3", "4", "5", "6", "b7"] },
-                mixolydian: { name: "Mixolydian Mode", intervals: [0, 2, 4, 5, 7, 9, 10], degrees: ["1", "2", "3", "4", "5", "6", "b7"] }
+                ionian:     { num: 1, short: "Ionian",     name: "1. Ionian (Major)",     intervals: [0, 2, 4, 5, 7, 9, 11], degrees: ["1", "2", "3", "4", "5", "6", "7"] },
+                dorian:     { num: 2, short: "Dorian",     name: "2. Dorian",             intervals: [0, 2, 3, 5, 7, 9, 10], degrees: ["1", "2", "b3", "4", "5", "6", "b7"] },
+                phrygian:   { num: 3, short: "Phrygian",   name: "3. Phrygian",           intervals: [0, 1, 3, 5, 7, 8, 10], degrees: ["1", "b2", "b3", "4", "5", "b6", "b7"] },
+                lydian:     { num: 4, short: "Lydian",     name: "4. Lydian",             intervals: [0, 2, 4, 6, 7, 9, 11], degrees: ["1", "2", "3", "#4", "5", "6", "7"] },
+                mixolydian: { num: 5, short: "Mixolydian", name: "5. Mixolydian",         intervals: [0, 2, 4, 5, 7, 9, 10], degrees: ["1", "2", "3", "4", "5", "6", "b7"] },
+                aeolian:    { num: 6, short: "Aeolian",    name: "6. Aeolian (Minor)",    intervals: [0, 2, 3, 5, 7, 8, 10], degrees: ["1", "2", "b3", "4", "5", "b6", "b7"] },
+                locrian:    { num: 7, short: "Locrian",    name: "7. Locrian",            intervals: [0, 1, 3, 5, 6, 8, 10], degrees: ["1", "b2", "b3", "4", "b5", "b6", "b7"] }
             };
+            const SCALE_MODE_KEYS = ["ionian", "dorian", "phrygian", "lydian", "mixolydian", "aeolian", "locrian"];
 
-            const FRETBOARD_STRINGS = [
-                { label: "1E", openMidi: 64 },
-                { label: "2B", openMidi: 59 },
-                { label: "3G", openMidi: 55 },
-                { label: "4D", openMidi: 50 },
+            // Vertical guitar strings from Left (6E) to Right (1E)
+            const VERTICAL_STRINGS = [
+                { label: "6E", openMidi: 40 },
                 { label: "5A", openMidi: 45 },
-                { label: "6E", openMidi: 40 }
+                { label: "4D", openMidi: 50 },
+                { label: "3G", openMidi: 55 },
+                { label: "2B", openMidi: 59 },
+                { label: "1E", openMidi: 64 }
             ];
 
             const scaleKeyButtonsEl = document.getElementById("scaleKeyButtons");
-            const scaleTypeSelectEl = document.getElementById("scaleTypeSelect");
+            const scaleModeButtonsEl = document.getElementById("scaleModeButtons");
             const scaleTitleLabelEl = document.getElementById("scaleTitleLabel");
             const scaleNotesDisplayEl = document.getElementById("scaleNotesDisplay");
             const scaleIntervalsDisplayEl = document.getElementById("scaleIntervalsDisplay");
             const scaleFretboardContainerEl = document.getElementById("scaleFretboardContainer");
             const scaleLabelNoteBtn = document.getElementById("scaleLabelNoteBtn");
             const scaleLabelIntervalBtn = document.getElementById("scaleLabelIntervalBtn");
-            const scaleLabelNoteBtnMobile = document.getElementById("scaleLabelNoteBtnMobile");
-            const scaleLabelIntervalBtnMobile = document.getElementById("scaleLabelIntervalBtnMobile");
+            const scaleBpmDisplayEl = document.getElementById("scaleBpmDisplay");
+            const scaleBpmMinus5Btn = document.getElementById("scaleBpmMinus5Btn");
+            const scaleBpmPlus5Btn = document.getElementById("scaleBpmPlus5Btn");
+            const scaleBeatLedsEl = document.getElementById("scaleBeatLeds");
+            const scaleClickToggleBtn = document.getElementById("scaleClickToggleBtn");
+            const scaleClickStatusTextEl = document.getElementById("scaleClickStatusText");
             const playScaleAscBtn = document.getElementById("playScaleAscBtn");
             const playScaleUpDownBtn = document.getElementById("playScaleUpDownBtn");
 
-            let currentScaleType = "pentatonicMinor";
+            let currentScaleType = "ionian";
             let scaleFretLabelMode = "note";
+            let scalePracticeBpm = safeStorage.get("scaleBpm", 90);
+            let scaleClickEnabled = safeStorage.get("scaleClick", true);
             let scalePlaybackTimers = [];
 
             function clearScalePlaybackTimers() {
                 scalePlaybackTimers.forEach(function (id) { clearTimeout(id); });
                 scalePlaybackTimers = [];
+                updateScaleBeatLed(-1);
+            }
+
+            function updateScaleBeatLed(activeIdx) {
+                if (!scaleBeatLedsEl) return;
+                const dots = scaleBeatLedsEl.querySelectorAll("span");
+                dots.forEach(function (d, i) {
+                    if (i === activeIdx) {
+                        d.className = (i === 0)
+                            ? "w-2.5 h-2.5 rounded-full bg-amber-400 shadow shadow-amber-400/80 inline-block transition-all scale-110"
+                            : "w-2.5 h-2.5 rounded-full bg-pink-400 shadow shadow-pink-400/80 inline-block transition-all scale-110";
+                    } else {
+                        d.className = "w-2 h-2 rounded-full bg-slate-700 inline-block transition-all";
+                    }
+                });
+            }
+
+            function playScaleClickSound(isAccent) {
+                if (!scaleClickEnabled) return;
+                try {
+                    const ctx = ensureAudioContext();
+                    const now = ctx.currentTime;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.frequency.setValueAtTime(isAccent ? 1320 : 880, now);
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(isAccent ? 0.22 : 0.14, now + 0.004);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.045);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } catch (e) {}
             }
 
             function renderScaleExplorer() {
+                // 12 Root Keys
                 scaleKeyButtonsEl.innerHTML = "";
                 DISPLAY_KEYS.forEach(function (keyName) {
                     const btn = document.createElement("button");
@@ -2162,43 +2297,82 @@
                     scaleKeyButtonsEl.appendChild(btn);
                 });
 
-                const scaleDef = SCALE_DEFINITIONS[currentScaleType];
+                // 7 Modes Pill Selector
+                scaleModeButtonsEl.innerHTML = "";
+                SCALE_MODE_KEYS.forEach(function (modeKey) {
+                    const def = SCALE_DEFINITIONS[modeKey];
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    const selected = modeKey === currentScaleType;
+                    btn.className = "px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold border whitespace-nowrap shrink-0 transition " + (
+                        selected
+                            ? "bg-gradient-to-r from-purple-600 to-pink-600 border-pink-400 text-white shadow"
+                            : "bg-studio-card border-studio-border text-slate-300 hover:border-purple-400/50"
+                    );
+                    btn.textContent = def.num + " " + def.short;
+                    btn.addEventListener("click", function () {
+                        clearScalePlaybackTimers();
+                        currentScaleType = modeKey;
+                        renderScaleExplorer();
+                    });
+                    scaleModeButtonsEl.appendChild(btn);
+                });
+
+                scaleBpmDisplayEl.textContent = scalePracticeBpm + " BPM";
+                scaleClickStatusTextEl.textContent = scaleClickEnabled ? (currentLang === "th" ? "คลิก" : "Click") : (currentLang === "th" ? "ปิด" : "Mute");
+                scaleClickToggleBtn.className = scaleClickEnabled
+                    ? "px-2 py-1 rounded-lg bg-purple-500/25 border border-purple-400/60 text-purple-200 text-[10px] font-bold flex items-center gap-1 active:scale-95 shrink-0"
+                    : "px-2 py-1 rounded-lg bg-slate-800 border border-slate-600 text-slate-400 text-[10px] font-bold flex items-center gap-1 active:scale-95 shrink-0";
+
+                const scaleDef = SCALE_DEFINITIONS[currentScaleType] || SCALE_DEFINITIONS.ionian;
                 const rootPc = KEY_TO_PITCH_CLASS[sharedSelectedKey];
                 const scalePcs = scaleDef.intervals.map(function (iv) { return (rootPc + iv) % 12; });
                 const scaleNotes = scalePcs.map(function (pc) { return NOTE_SHARPS[pc]; });
 
-                scaleTitleLabelEl.textContent = sharedSelectedKey + " " + scaleDef.name;
+                scaleTitleLabelEl.textContent = sharedSelectedKey + " " + scaleDef.short;
                 scaleNotesDisplayEl.textContent = scaleNotes.join(" - ");
                 scaleIntervalsDisplayEl.textContent = scaleDef.degrees.join(" · ");
 
+                // Build Vertical 6-String Fretboard (Frets 0-12 Top to Bottom)
                 scaleFretboardContainerEl.innerHTML = "";
                 const grid = document.createElement("div");
-                grid.className = "w-full h-full grid grid-cols-[40px_repeat(13,minmax(38px,1fr))] grid-rows-[20px_repeat(6,minmax(0,1fr))] gap-0.5 items-center text-center font-mono text-[10px]";
+                grid.className = "w-full grid grid-cols-[26px_repeat(6,minmax(0,1fr))] gap-x-0.5 text-center font-mono text-[10px]";
 
+                // Top Header Row: Str | 6E | 5A | 4D | 3G | 2B | 1E
                 const corner = document.createElement("div");
-                corner.className = "text-purple-300 font-bold";
-                corner.textContent = currentLang === "th" ? "สาย" : "Str";
+                corner.className = "sticky top-0 z-10 bg-studio-bg text-purple-300 font-bold py-1 text-[9px]";
+                corner.textContent = currentLang === "th" ? "เฟรต" : "Fr";
                 grid.appendChild(corner);
 
+                VERTICAL_STRINGS.forEach(function (strObj) {
+                    const hdr = document.createElement("div");
+                    hdr.className = "sticky top-0 z-10 bg-studio-bg text-purple-200 font-extrabold py-1 border-b-2 border-purple-500/40 text-[11px]";
+                    hdr.textContent = strObj.label;
+                    grid.appendChild(hdr);
+                });
+
+                // Fret Rows (0 to 12)
                 for (let f = 0; f <= 12; f++) {
-                    const header = document.createElement("div");
-                    header.className = "text-slate-400 leading-none";
-                    const marker = [3, 5, 7, 9, 12].indexOf(f) !== -1 ? "•" : "";
-                    header.textContent = String(f) + marker;
-                    grid.appendChild(header);
-                }
+                    const fretLbl = document.createElement("div");
+                    const hasInlay = [3, 5, 7, 9, 12].indexOf(f) !== -1;
+                    fretLbl.className = "h-8 flex items-center justify-center font-bold text-[10px] " + (hasInlay ? "text-amber-300" : "text-slate-400");
+                    fretLbl.textContent = String(f) + (f === 12 ? "•" : "");
+                    grid.appendChild(fretLbl);
 
-                FRETBOARD_STRINGS.forEach(function (strObj) {
-                    const strCell = document.createElement("div");
-                    strCell.className = "text-purple-200 font-bold h-full max-h-7 flex items-center justify-center bg-purple-950/50 border border-purple-500/30 rounded-md text-[10px]";
-                    strCell.textContent = strObj.label;
-                    grid.appendChild(strCell);
-
-                    for (let f = 0; f <= 12; f++) {
+                    VERTICAL_STRINGS.forEach(function (strObj, sIdx) {
                         const midi = strObj.openMidi + f;
                         const pc = ((midi % 12) + 12) % 12;
                         const idxInScale = scalePcs.indexOf(pc);
                         const freq = midiToFrequency(midi);
+
+                        const cell = document.createElement("div");
+                        const stringLineWidth = sIdx < 2 ? "border-r-2 border-amber-500/40" : "border-r border-slate-600/60";
+                        cell.className = "relative h-8 flex items-center justify-center " + (f === 0 ? "border-b-4 border-slate-300/70 bg-slate-900/60" : "border-b border-slate-700/80");
+
+                        // Vertical string line in center
+                        const strWire = document.createElement("span");
+                        strWire.className = "absolute inset-y-0 left-1/2 -translate-x-1/2 pointer-events-none " + (sIdx < 2 ? "w-[2px] bg-amber-300/45" : (sIdx < 4 ? "w-[1.5px] bg-slate-300/45" : "w-[1px] bg-slate-200/45"));
+                        cell.appendChild(strWire);
 
                         if (idxInScale !== -1) {
                             const isRoot = pc === rootPc;
@@ -2208,39 +2382,34 @@
                             dotBtn.dataset.pc = String(pc);
                             dotBtn.title = NOTE_SHARPS[pc] + " (" + scaleDef.degrees[idxInScale] + ")";
                             dotBtn.className = isRoot
-                                ? "scale-note-dot h-6 w-6 sm:h-7 sm:w-7 mx-auto rounded-full bg-gradient-to-br from-amber-400 to-rose-500 text-slate-950 font-extrabold text-[10px] sm:text-[11px] shadow shadow-rose-950/60 hover:scale-110 transition flex items-center justify-center"
-                                : "scale-note-dot h-6 w-6 sm:h-7 sm:w-7 mx-auto rounded-full bg-gradient-to-br from-purple-500 to-cyan-400 text-slate-950 font-extrabold text-[10px] sm:text-[11px] shadow hover:scale-110 transition flex items-center justify-center";
+                                ? "scale-note-dot relative z-10 h-6 w-6 rounded-full bg-gradient-to-br from-amber-400 to-rose-500 text-slate-950 font-extrabold text-[10px] shadow shadow-rose-950/60 hover:scale-110 transition flex items-center justify-center"
+                                : "scale-note-dot relative z-10 h-6 w-6 rounded-full bg-gradient-to-br from-purple-500 to-cyan-400 text-slate-950 font-extrabold text-[10px] shadow hover:scale-110 transition flex items-center justify-center";
                             dotBtn.textContent = label;
                             dotBtn.addEventListener("click", function () {
                                 synthesizeGuitarString(freq, 0.9, 0.35, 0.994);
                             });
-                            grid.appendChild(dotBtn);
-                        } else {
-                            const emptyCell = document.createElement("div");
-                            emptyCell.className = "h-full flex items-center justify-center border-b border-slate-800/80 text-slate-700";
-                            emptyCell.textContent = "·";
-                            grid.appendChild(emptyCell);
+                            cell.appendChild(dotBtn);
                         }
-                    }
-                });
+
+                        grid.appendChild(cell);
+                    });
+                }
 
                 scaleFretboardContainerEl.appendChild(grid);
             }
 
             function setScaleFretLabelMode(mode) {
                 scaleFretLabelMode = mode;
-                const activeCls = "px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold bg-gradient-to-r from-purple-600 to-pink-600 text-white";
-                const inactiveCls = "px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold bg-slate-800 text-slate-300";
+                const activeCls = "px-2 py-0.5 rounded text-[10px] font-bold bg-gradient-to-r from-purple-600 to-pink-600 text-white";
+                const inactiveCls = "px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300";
                 scaleLabelNoteBtn.className = mode === "note" ? activeCls : inactiveCls;
                 scaleLabelIntervalBtn.className = mode === "interval" ? activeCls : inactiveCls;
-                scaleLabelNoteBtnMobile.className = mode === "note" ? activeCls : inactiveCls;
-                scaleLabelIntervalBtnMobile.className = mode === "interval" ? activeCls : inactiveCls;
                 renderScaleExplorer();
             }
 
             function playScaleSequence(includeDescending) {
                 clearScalePlaybackTimers();
-                const scaleDef = SCALE_DEFINITIONS[currentScaleType];
+                const scaleDef = SCALE_DEFINITIONS[currentScaleType] || SCALE_DEFINITIONS.ionian;
                 const rootPc = KEY_TO_PITCH_CLASS[sharedSelectedKey];
                 const baseMidi = 48 + rootPc;
 
@@ -2253,39 +2422,100 @@
                     sequence = sequence.concat(descMidis);
                 }
 
+                const stepMs = Math.max(180, Math.round(60000 / scalePracticeBpm));
                 sequence.forEach(function (midi, step) {
                     const timerId = setTimeout(function () {
                         const freq = midiToFrequency(midi);
+                        const beatIdx = step % 4;
+                        updateScaleBeatLed(beatIdx);
+                        playScaleClickSound(beatIdx === 0);
                         synthesizeGuitarString(freq, 0.65, 0.34, 0.993);
 
                         const targetPc = ((midi % 12) + 12) % 12;
                         const allDots = scaleFretboardContainerEl.querySelectorAll(".scale-note-dot");
                         allDots.forEach(function (dot) {
                             if (parseInt(dot.dataset.pc, 10) === targetPc) {
-                                dot.classList.add("ring-2", "ring-white", "scale-110");
+                                dot.classList.add("ring-2", "ring-white", "scale-125");
                                 setTimeout(function () {
-                                    dot.classList.remove("ring-2", "ring-white", "scale-110");
-                                }, 260);
+                                    dot.classList.remove("ring-2", "ring-white", "scale-125");
+                                }, Math.max(140, stepMs - 60));
                             }
                         });
-                    }, step * 310);
+
+                        if (step === sequence.length - 1) {
+                            setTimeout(function () { updateScaleBeatLed(-1); }, stepMs);
+                        }
+                    }, step * stepMs);
                     scalePlaybackTimers.push(timerId);
                 });
             }
 
-            scaleTypeSelectEl.addEventListener("change", function () {
-                clearScalePlaybackTimers();
-                currentScaleType = scaleTypeSelectEl.value;
-                renderScaleExplorer();
-            });
             scaleLabelNoteBtn.addEventListener("click", function () { setScaleFretLabelMode("note"); });
             scaleLabelIntervalBtn.addEventListener("click", function () { setScaleFretLabelMode("interval"); });
-            scaleLabelNoteBtnMobile.addEventListener("click", function () { setScaleFretLabelMode("note"); });
-            scaleLabelIntervalBtnMobile.addEventListener("click", function () { setScaleFretLabelMode("interval"); });
+            scaleBpmMinus5Btn.addEventListener("click", function () {
+                scalePracticeBpm = Math.max(40, scalePracticeBpm - 5);
+                scaleBpmDisplayEl.textContent = scalePracticeBpm + " BPM";
+                safeStorage.set({ scaleBpm: scalePracticeBpm });
+            });
+            scaleBpmPlus5Btn.addEventListener("click", function () {
+                scalePracticeBpm = Math.min(200, scalePracticeBpm + 5);
+                scaleBpmDisplayEl.textContent = scalePracticeBpm + " BPM";
+                safeStorage.set({ scaleBpm: scalePracticeBpm });
+            });
+            scaleClickToggleBtn.addEventListener("click", function () {
+                scaleClickEnabled = !scaleClickEnabled;
+                safeStorage.set({ scaleClick: scaleClickEnabled });
+                renderScaleExplorer();
+            });
             playScaleAscBtn.addEventListener("click", function () { playScaleSequence(false); });
             playScaleUpDownBtn.addEventListener("click", function () { playScaleSequence(true); });
 
             // =========================================================================
+            // 7B. THEME MANAGER (DAY / NIGHT / SYSTEM)
+            // =========================================================================
+            const themeButtons = document.querySelectorAll(".theme-btn");
+            let currentThemeMode = safeStorage.get("themeMode", "dark");
+
+            function applyThemeMode(mode, persist) {
+                currentThemeMode = mode;
+                if (persist) {
+                    safeStorage.set({ themeMode: mode });
+                }
+                const root = document.documentElement;
+                let resolved = mode;
+                if (mode === "system") {
+                    resolved = (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+                }
+                if (resolved === "light") {
+                    root.classList.remove("dark");
+                    root.classList.add("light");
+                } else {
+                    root.classList.remove("light");
+                    root.classList.add("dark");
+                }
+                themeButtons.forEach(function (btn) {
+                    if (btn.dataset.theme === mode) {
+                        btn.classList.add("active");
+                    } else {
+                        btn.classList.remove("active");
+                    }
+                });
+            }
+
+            themeButtons.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    applyThemeMode(btn.dataset.theme, true);
+                });
+            });
+            if (window.matchMedia) {
+                window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", function () {
+                    if (currentThemeMode === "system") {
+                        applyThemeMode("system", false);
+                    }
+                });
+            }
+            applyThemeMode(currentThemeMode, false);
+
             // 8. TAB 4: CHORD LIBRARY, CAGED SYSTEM & DIATONIC PROGRESSIONS
             // =========================================================================
             const CHORD_QUALITIES = {
@@ -3153,8 +3383,6 @@
                 document.getElementById("fretDisplayLabel").textContent = t("fretDisplayLabel");
                 scaleLabelNoteBtn.textContent = t("noteBtn");
                 scaleLabelIntervalBtn.textContent = t("intervalBtn");
-                scaleLabelNoteBtnMobile.textContent = t("noteBtn");
-                scaleLabelIntervalBtnMobile.textContent = t("intervalBtn");
                 document.getElementById("scaleNotesHeading").textContent = t("scaleNotesHeading");
                 document.getElementById("playScaleText").textContent = t("playScale");
                 document.getElementById("playScaleUpDownText").textContent = t("playScaleUpDown");
