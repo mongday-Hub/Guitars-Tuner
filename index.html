@@ -206,15 +206,23 @@
       appearance: none;
       -webkit-appearance: none;
       background-color: var(--input-bg);
-      color: var(--input-text);
+      color: #020617;
       border: 1.5px solid var(--input-border);
       border-radius: 12px;
       padding: 9px 34px 9px 12px;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.1px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: geometricPrecision;
       cursor: pointer;
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    html.dark .tuning-select {
+      color: #ffffff;
     }
 
     .tuning-select:hover {
@@ -228,8 +236,12 @@
 
     .tuning-select option {
       background-color: var(--input-bg);
-      color: var(--input-text);
-      font-weight: 600;
+      color: #020617;
+      font-weight: 700;
+    }
+
+    html.dark .tuning-select option {
+      color: #ffffff;
     }
 
     .select-chevron {
