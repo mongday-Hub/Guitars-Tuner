@@ -1,4 +1,4 @@
-const CACHE_NAME = 'Guitars-Tuner-v7';
+const CACHE_NAME = 'Guitars-Tuner-v8';
 const ASSETS = [
   './',
   './index.html',
