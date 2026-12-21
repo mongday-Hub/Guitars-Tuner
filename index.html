@@ -114,26 +114,29 @@
             box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
         }
 
-        /* Day / Night / System Theme Support */
+        /* High-Contrast Day Theme Overrides */
         html.light body {
             background:
-                radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.12), transparent 36%),
-                radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.12), transparent 38%),
-                radial-gradient(circle at 50% 92%, rgba(14, 165, 233, 0.10), transparent 42%),
-                #f1f5f9;
+                radial-gradient(circle at 12% 10%, rgba(5, 150, 105, 0.10), transparent 36%),
+                radial-gradient(circle at 88% 12%, rgba(124, 58, 237, 0.10), transparent 38%),
+                radial-gradient(circle at 50% 92%, rgba(2, 132, 199, 0.09), transparent 42%),
+                #eef2f6;
             color: #0f172a;
         }
         html.light header h1 {
-            filter: brightness(0.65) saturate(1.25);
+            filter: brightness(0.55) saturate(1.35);
         }
         html.light #headerSubtitle {
-            color: #475569;
+            color: #334155;
+            font-weight: 600;
         }
+
+        /* Surfaces & Cards */
         html.light .bg-studio-panel,
         html.light .bg-studio-panel\/95,
         html.light .bg-studio-panel\/90,
         html.light .bg-\[\#0f172a\]\/90 {
-            background: rgba(255, 255, 255, 0.92) !important;
+            background: rgba(255, 255, 255, 0.96) !important;
             border-color: #cbd5e1 !important;
             color: #0f172a;
         }
@@ -141,8 +144,10 @@
         html.light .bg-studio-card\/90,
         html.light .bg-studio-card\/85,
         html.light .bg-studio-card\/80,
-        html.light .bg-\[\#131d33\] {
-            background: #f8fafc !important;
+        html.light .bg-\[\#131d33\],
+        html.light #stringButtonsGrid > div,
+        html.light .prog-chord-card {
+            background: #ffffff !important;
             border-color: #cbd5e1 !important;
             color: #0f172a !important;
         }
@@ -157,39 +162,114 @@
         html.light #tab-metronome > div,
         html.light #tab-scale > div,
         html.light #tab-chord > div {
-            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
-            border-color: #cbd5e1 !important;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+            border-color: #94a3b8 !important;
         }
+
+        /* Text Contrast (fix .text-white colliding with light cards) */
         html.light .text-slate-100,
         html.light .text-slate-200,
         html.light .text-slate-300 {
-            color: #1e293b !important;
-        }
-        html.light .text-white {
-            color: #ffffff !important;
-        }
-        html.light .bg-slate-800.text-slate-300 {
-            background-color: #e2e8f0 !important;
-            color: #1e293b !important;
-        }
-        html.light .scale-note-dot {
-            color: #090d16 !important;
+            color: #0f172a !important;
         }
         html.light .text-slate-400 {
             color: #475569 !important;
         }
+        html.light #stringButtonsGrid .text-white,
+        html.light .prog-chord-card .text-white,
+        html.light #scaleNotesDisplay.text-white,
+        html.light #tuningSelect {
+            color: #0f172a !important;
+        }
+        /* Keep white text on solid gradient action buttons */
+        html.light #micToggleBtn,
+        html.light #metronomeToggleBtn,
+        html.light #strumChordBtn,
+        html.light #strumCagedBtn,
+        html.light #playProgressionBtn,
+        html.light #playScaleAscBtn,
+        html.light #scaleModeButtons button.bg-gradient-to-r,
+        html.light #scaleKeyButtons button.bg-gradient-to-r,
+        html.light #chordKeyButtons button.bg-gradient-to-r {
+            color: #ffffff !important;
+        }
+
+        /* Tuner & Status Colors Darkened for Daylight */
+        html.light #noteName.text-emerald-400,
+        html.light #freqDisplay,
+        html.light #chordNotesList,
+        html.light #progTitleText,
+        html.light #a4ValueDisplay {
+            color: #047857 !important;
+        }
+        html.light #noteName.text-amber-300,
+        html.light #centsDisplay,
+        html.light #bpmDisplay,
+        html.light #progBpmDisplay,
+        html.light #scaleBpmDisplay {
+            color: #b45309 !important;
+        }
+        html.light #noteName.text-rose-400 {
+            color: #be123c !important;
+        }
+        html.light #tuningAdvice {
+            background: #e2e8f0 !important;
+            color: #0f172a !important;
+            border-color: #64748b !important;
+        }
+        html.light #targetModeBadge {
+            background: #d1fae5 !important;
+            color: #065f46 !important;
+            border-color: #059669 !important;
+        }
+
+        /* Bottom Nav Active Tabs in Day Mode */
+        html.light nav {
+            background: rgba(255, 255, 255, 0.98) !important;
+            border-color: #cbd5e1 !important;
+        }
+        html.light .nav-tab-btn[data-tab="tuner"].active {
+            background: #d1fae5;
+            border-color: #059669;
+            color: #064e3b;
+            box-shadow: none;
+        }
+        html.light .nav-tab-btn[data-tab="metronome"].active {
+            background: #fef3c7;
+            border-color: #d97706;
+            color: #78350f;
+            box-shadow: none;
+        }
+        html.light .nav-tab-btn[data-tab="scale"].active {
+            background: #f3e8ff;
+            border-color: #9333ea;
+            color: #581c87;
+            box-shadow: none;
+        }
+        html.light .nav-tab-btn[data-tab="chord"].active {
+            background: #e0f2fe;
+            border-color: #0284c7;
+            color: #0c4a6e;
+            box-shadow: none;
+        }
+
+        /* Controls & Fretboard */
         html.light select {
             background: #ffffff !important;
             color: #0f172a !important;
-            border-color: #cbd5e1 !important;
+            border-color: #94a3b8 !important;
         }
-        html.light nav {
-            background: rgba(255, 255, 255, 0.95) !important;
-            border-color: #cbd5e1 !important;
+        html.light .bg-slate-800.text-slate-300 {
+            background-color: #e2e8f0 !important;
+            color: #0f172a !important;
+        }
+        html.light .scale-note-dot {
+            color: #090d16 !important;
         }
         html.light #scaleFretboardContainer {
-            background: #e2e8f0;
+            background: #f1f5f9;
         }
+
         .theme-btn.active {
             background: linear-gradient(135deg, #10b981, #06b6d4);
             color: #0f172a;
@@ -2531,6 +2611,10 @@
                 } else {
                     root.classList.remove("light");
                     root.classList.add("dark");
+                }
+                const metaTheme = document.querySelector('meta[name="theme-color"]');
+                if (metaTheme) {
+                    metaTheme.setAttribute("content", resolved === "light" ? "#eef2f6" : "#0b1120");
                 }
                 themeButtons.forEach(function (btn) {
                     if (btn.dataset.theme === mode) {
