@@ -7,31 +7,6 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Pro Guitar Studio - ตั้งสายกีตาร์ • เมโทรนอม • สเกล • คอร์ด</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Prompt', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        studio: {
-                            bg: '#0b1120',
-                            panel: '#131d33',
-                            card: '#1a2744',
-                            border: '#2b3e63'
-                        }
-                    }
-                }
-            }
-        };
-    </script>
     <style>
         html, body {
             height: 100dvh;
@@ -198,6 +173,7 @@
             box-shadow: 0 1px 4px rgba(0,0,0,0.25);
         }
     </style>
+    <link rel="manifest" href="./manifest.webmanifest">
 </head>
 <body class="h-[100dvh] max-h-[100dvh] overflow-hidden flex flex-col justify-between items-center px-2.5 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
 
