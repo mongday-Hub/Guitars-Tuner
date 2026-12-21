@@ -6,6 +6,29 @@
     <meta name="theme-color" content="#0b1120">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Prompt', 'sans-serif'] },
+                    colors: {
+                        studio: {
+                            bg: '#0b1120',
+                            panel: '#111827',
+                            card: '#1e293b',
+                            border: '#334155'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
     <title>Pro Guitar Studio - ตั้งสายกีตาร์ • เมโทรนอม • สเกล • คอร์ด</title>
     <style>
         html, body {
@@ -896,7 +919,7 @@
                     promptPluck: "ดีดสายกีตาร์ทีละสายได้เลย...",
                     listeningSignal: "กำลังจับเสียงสายกีตาร์...",
                     inTuneHolding: "กำลังล็อกเสียงตรงคีย์...",
-                    inTuneMsg: "สายตรง key แล้ว! (In Tune)",
+                    inTuneMsg: "ตั้งสายตรงแล้ว! (In Tune)",
                     tightenStrong: "เสียงต่ำไปมาก — หมุนลูกบิดให้ตึงขึ้น",
                     tightenSlightly: "ต่ำไปเล็กน้อย — หมุนตึงขึ้นอีกนิด",
                     loosenStrong: "เสียงสูงไปมาก — หมุนลูกบิดให้หย่อนลง",
@@ -1162,6 +1185,27 @@
                 return 69 + 12 * Math.log2(freq / referenceA4Hz);
             }
 
+            let activeAudioNodes = [];
+
+            function stopAllSynthesizedNotes() {
+                try {
+                    const ctx = (typeof audioCtx !== "undefined" && audioCtx) ? audioCtx : null;
+                    const now = ctx ? ctx.currentTime : 0;
+                    activeAudioNodes.forEach(function (entry) {
+                        try {
+                            if (entry.gain && ctx) {
+                                entry.gain.gain.cancelScheduledValues(now);
+                                entry.gain.gain.setTargetAtTime(0.0001, now, 0.02);
+                            }
+                            if (entry.source) {
+                                entry.source.stop(now + 0.08);
+                            }
+                        } catch (e) {}
+                    });
+                } catch (e) {}
+                activeAudioNodes = [];
+            }
+
             function synthesizeGuitarString(frequency, durationSeconds, gainLevel, dampingFactor) {
                 try {
                     const ctx = ensureAudioContext();
@@ -1198,6 +1242,12 @@
 
                     const masterGain = ctx.createGain();
                     const now = ctx.currentTime;
+                    const activeEntry = { source: source, gain: masterGain };
+                    activeAudioNodes.push(activeEntry);
+                    source.onended = function () {
+                        const idx = activeAudioNodes.indexOf(activeEntry);
+                        if (idx !== -1) activeAudioNodes.splice(idx, 1);
+                    };
                     masterGain.gain.setValueAtTime(vol, now);
                     masterGain.gain.setValueAtTime(vol, now + dur * 0.72);
                     masterGain.gain.exponentialRampToValueAtTime(0.0005, now + dur);
@@ -1263,6 +1313,9 @@
             });
             dismissErrorBtn.addEventListener("click", function () {
                 errorBoxEl.classList.add("hidden");
+                    if (typeof stopMetronome === "function" && typeof isMetronomePlaying !== "undefined" && isMetronomePlaying) stopMetronome();
+                    if (typeof stopProgressionPlayback === "function" && typeof isProgressionPlaying !== "undefined" && isProgressionPlaying) stopProgressionPlayback();
+                    if (typeof clearScalePlaybackTimers === "function") clearScalePlaybackTimers();
             });
 
             function showAppError(msg) {
@@ -2224,6 +2277,7 @@
             let scalePracticeBpm = safeStorage.get("scaleBpm", 90);
             let scaleClickEnabled = safeStorage.get("scaleClick", true);
             let scalePlaybackTimers = [];
+                stopAllSynthesizedNotes();
 
             function clearScalePlaybackTimers() {
                 scalePlaybackTimers.forEach(function (id) { clearTimeout(id); });
@@ -2710,6 +2764,7 @@
             let progNextBeatTime = 0;
             let progGlobalBeatCounter = 0;
             let progPendingUiTimers = [];
+                stopAllSynthesizedNotes();
 
             function strumFretArrayAtTime(fretsArr, startTime) {
                 try {
